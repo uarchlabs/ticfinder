@@ -881,6 +881,91 @@ PATTERN_ROWS = [
      "The case is a mispredict of a branch no slot held, so the fix is "
      "small."),
 
+    # -- zero_object_relative: failure kinds from the TF-016 development
+    # set (pool, blogs, arXiv pre), each seen at least twice. Synthetic.
+    # A main verb after a pronoun read as the head, then a participle
+    # (33 of 53 misses): 'we use the model based on'
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "To cut misses, we use the cache model based on the trace."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "Let's compare the effort required, assuming each key has a cost."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "The tools, which extend the base library shipped with the kit, run "
+     "first."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "We describe the design workflow used throughout the study and give "
+     "details later."),
+    # the same after a noun subject
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "To speed up the search, the authors introduce an operation called "
+     "fused add that replaces two steps."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "Although the table is small, the offset lists maintain the order "
+     "required for interleaving."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "Diagrams used in this note follow the format defined in the "
+     "appendix."),
+    # a noun tagged as the clause verb after a pronoun and a main verb
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "To compare the tools, we group the accuracy results by tool."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "Many works propose methods that reorder the matrices dataset, and "
+     "others tune the kernels."),
+    # a main verb read as the head, then a complement clause
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "To reduce misses, we assume the input activations reside in the "
+     "cache."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "We note this constraint implies, among other things, that loads "
+     "cannot stall."),
+    # an embedded question
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "The paper does not say which pointers a branch saves, beyond one "
+     "per branch."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "No matter what policy a cache uses, misses stay high."),
+    # a fronted phrase before the main clause, with no comma
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "In the early sessions the user contributed known configurations and "
+     "data."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "In a posit number this field starts after the sign bit and is set "
+     "by the encoder."),
+    # 'There are no X defined'
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "There are no management objects defined in these modules that have "
+     "a write clause."),
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "The cost is high when events are raised but there are no hooks "
+     "attached."),
+    # a subordinate clause with no comma
+    ("OBJECT_RELATIVE", "zero_object_relative", False,
+     "If this raises an error the error propagates up."),
+    # real object relatives near each guard's edge: a verb-tagged head
+    # after 'each' or 'every', a noun before a verb-tagged head with a
+    # verb at the end, 'whatever', a fronted phrase ended by a comma, and
+    # a subordinate clause with a comma or a second verb
+    ("OBJECT_RELATIVE", "zero_object_relative", True,
+     "Each defect the checks missed got a new test."),
+    ("OBJECT_RELATIVE", "zero_object_relative", True,
+     "Every signal the decoder produces is computed from the slot bits."),
+    ("OBJECT_RELATIVE", "zero_object_relative", True,
+     "Note the count of the array write the last primitive triggered."),
+    ("OBJECT_RELATIVE", "zero_object_relative", True,
+     "Use whatever machinery the tool provides."),
+    ("OBJECT_RELATIVE", "zero_object_relative", True,
+     "In the table the loop writes, every entry is zero."),
+    ("OBJECT_RELATIVE", "zero_object_relative", True,
+     "For the cluster boundary this range extends, see the first post."),
+    ("OBJECT_RELATIVE", "zero_object_relative", True,
+     "If the core reads the value the loop wrote, the test passes."),
+    ("OBJECT_RELATIVE", "zero_object_relative", True,
+     "If the core reads the value the loop wrote and the flag is set, the "
+     "test passes."),
+    ("OBJECT_RELATIVE", "zero_object_relative", True,
+     "Some of the issues this document discusses include the size of the "
+     "header."),
+
     # -- aux_object_relative: the verb after an auxiliary (TF-015,
     # orc note s.5): 'a pop the p3 type does not have'
     ("OBJECT_RELATIVE", "aux_object_relative", True,
@@ -918,6 +1003,10 @@ PATTERN_ROWS = [
     # the finite forms stay with zero_object_relative
     ("OBJECT_RELATIVE", "aux_object_relative", False,
      "Drop every entry the cache holds."),
+    # TF-016: an embedded question, which the shared guard drops
+    ("OBJECT_RELATIVE", "aux_object_relative", False,
+     "As the port knows which destinations a master can access, it flags "
+     "the rest."),
 
     # -- as_parenthetical: an 'as' clause whose verb needs an object and
     # has none (TF-015, orc note s.5): 'as the planning documents use'
@@ -949,6 +1038,24 @@ PATTERN_ROWS = [
      "Use the same names as the planning documents use."),
     ("OBJECT_RELATIVE", "as_parenthetical", False,
      "Store as many entries as the table holds."),
+    # TF-016 reading (20 arXiv, 3 pool, none real): a causal or temporal
+    # 'as' whose verb goes on, after an adverb or a particle
+    ("OBJECT_RELATIVE", "as_parenthetical", False,
+     "The miss rate rose as the table has only four ways."),
+    ("OBJECT_RELATIVE", "as_parenthetical", False,
+     "Only the registers are saved as the system uses only flash as its "
+     "memory."),
+    ("OBJECT_RELATIVE", "as_parenthetical", False,
+     "The cost fell as the scheme provides slightly higher hit rates."),
+    ("OBJECT_RELATIVE", "as_parenthetical", False,
+     "The saving is small as the DRAM energy takes up a fifth of the "
+     "total."),
+    ("OBJECT_RELATIVE", "as_parenthetical", False,
+     "The state is known to the firmware as the unit carries out the "
+     "change."),
+    # the gap with a conjunction after the verb
+    ("OBJECT_RELATIVE", "as_parenthetical", True,
+     "Name the states as the reference model uses and keep the order."),
 ]
 
 # PATTERN_ROWS that fail before a fix lands (TF-010), keyed by

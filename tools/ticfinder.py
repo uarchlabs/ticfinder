@@ -1874,6 +1874,75 @@ def _complement_clause(doc, sent, np_start, v):
     return False
 
 
+# TF-016: guards for the zero and aux forms, one per failure kind of the
+# development set (roadmap s.23). They never touch that_object_relative.
+# The set is a module constant so a measurement can turn one off.
+_ZERO_GUARDS = frozenset({"pronoun_verb_head", "noun_verb_head",
+                          "copula_head", "wh_question", "fronted_phrase",
+                          "subordinate_no_comma"})
+_SUBORD_GUARD = {"when", "if", "while", "because", "after", "before",
+                 "once", "until", "since", "unless", "whenever", "where",
+                 "although", "though"}
+
+
+def _zero_guard(doc, sent, np_start, h, v, guards=None):
+    """TF-016: the name of the first guard that rejects a zero or aux
+    match, or "". `h` is the head, `v` the clause verb.
+
+    pronoun_verb_head: a verb-tagged head after 'we', 'they', 'which' or
+        'that' is the main verb of that pronoun: 'we use the model based
+        on', 'we assume the design has'.
+    noun_verb_head: a verb-tagged head after a noun, with a participle
+        that takes its own phrase: 'the authors introduce an operation
+        called X'. 'the array write the primitive triggered' has nothing
+        after the verb.
+    copula_head: 'There are no objects defined' reads 'are' as the head.
+    wh_question: 'which' or 'what' opens an embedded question: 'say which
+        pointers a branch saves'.
+    fronted_phrase: a sentence that opens with a preposition and has no
+        verb before the match, where another verb follows the matched one
+        with no punctuation between: 'In the early sessions the user
+        contributed known configurations'. A comma after the verb keeps
+        it: 'In the table the loop writes, every entry is zero.'
+    subordinate_no_comma: a subordinate clause with no comma before the
+        match and no verb after it: 'If this raises an error the error
+        propagates up.'
+    """
+    guards = _ZERO_GUARDS if guards is None else guards
+    head, first = doc[h], doc[np_start]
+    nxt = doc[v.i + 1] if v.i + 1 < sent.end else None
+    if "pronoun_verb_head" in guards and head.pos_ == "VERB" \
+            and first.tag_ in ("PRP", "WDT", "WP") \
+            and first.lower_ not in ("whatever", "whichever"):
+        return "pronoun_verb_head"
+    if "noun_verb_head" in guards and head.pos_ == "VERB" \
+            and h > sent.start \
+            and doc[h - 1].pos_ in ("ADJ", "NOUN", "PROPN", "NUM") \
+            and v.tag_ == "VBN" and nxt is not None \
+            and nxt.pos_ in ("ADP", "VERB"):
+        return "noun_verb_head"
+    if "copula_head" in guards and head.lemma_.lower() == "be":
+        return "copula_head"
+    if "wh_question" in guards and first.lower_ in ("which", "what"):
+        return "wh_question"
+    before = doc[sent.start:np_start]
+    if "fronted_phrase" in guards and doc[sent.start].pos_ == "ADP" \
+            and not any(t.pos_ in ("VERB", "AUX") for t in before):
+        for t in doc[v.i + 1:sent.end]:
+            if t.pos_ == "PUNCT":
+                break
+            if t.pos_ in ("VERB", "AUX"):
+                return "fronted_phrase"
+    if "subordinate_no_comma" in guards:
+        subs = [t.i for t in before
+                if t.lower_ in _SUBORD_GUARD and t.pos_ == "SCONJ"]
+        if subs and not any(t.text == "," for t in doc[max(subs):v.i]) \
+                and not any(t.pos_ in ("VERB", "AUX")
+                            for t in doc[v.i + 1:sent.end]):
+            return "subordinate_no_comma"
+    return ""
+
+
 def _object_relatives(doc, with_relativiser, after_aux=False):
     """Shared core for the OBJECT_RELATIVE patterns.
 
@@ -1997,6 +2066,10 @@ def _object_relatives(doc, with_relativiser, after_aux=False):
             # TF-015: 'the rule that a defect found is fixed' has no gap
             if has_rel and _complement_clause(doc, sent, np_start, v):
                 continue
+            # TF-016: the zero and aux forms only
+            if with_relativiser is not True \
+                    and _zero_guard(doc, sent, np_start, h, v):
+                continue
             prev = doc[np_start - 1] if np_start > sent.start else None
             nested = prev is not None and prev.pos_ == "ADP"
             stacked = (h - 1 >= k and doc[h - 1].pos_ in ("NOUN", "PROPN")) \
@@ -2116,6 +2189,11 @@ def as_parenthetical(doc, nlp):
                 continue
             if nxt is not None and (nxt.pos_ in OBJ_START
                                     or nxt.lower_ == "so"):
+                continue
+            # TF-016: the gap ends the clause. An adverb or particle after
+            # the verb is a causal or temporal 'as' that goes on: 'as the
+            # table has only four ways', 'as the energy takes up'
+            if nxt is not None and nxt.pos_ not in ("PUNCT", "CCONJ"):
                 continue
             out.append((doc[t.i:v.i + 1], lemma, "low"))
     return out
