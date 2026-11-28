@@ -15,12 +15,16 @@ Usage:
       --out eval/labels.jsonl [--by-subtype]
   eval/harvest.py --summary-only eval/labels.jsonl [--by-subtype]
   eval/harvest.py ... --json PATH
+  eval/harvest.py ... --no-code-mask
 
 --summary-only regroups an existing labels file without running ticfinder
 or reading REPO. --by-subtype splits each pattern row by subtype (see
 subtype()). --json PATH also writes the summary rows as JSON, at both
 pattern and subtype level whatever --by-subtype says (schema:
 eval/TICFINDER_ROADMAP.md s.15). The text output does not change.
+--no-code-mask turns ticfinder's code-line masker off for this run, in
+the findings and in the final-version sentences rewrites are matched
+against, as ticfinder's own --no-code-mask does.
 """
 
 import argparse
@@ -205,6 +209,9 @@ def main():
                          "runs no ticfinder and writes nothing")
     ap.add_argument("--json", metavar="PATH",
                     help="also write the summary rows as JSON")
+    ap.add_argument("--no-code-mask", action="store_true",
+                    help="turn ticfinder's code-line masker off for "
+                         "this run")
     args = ap.parse_args()
 
     if args.summary_only:
@@ -219,6 +226,8 @@ def main():
         ap.error("REPO and --docs are required unless --summary-only "
                  "is given")
     load_tf()
+    if args.no_code_mask:
+        tf.CODE_MASK = False
 
     nlp = tf.load_model(args.model)
     extra = []
@@ -239,7 +248,8 @@ def main():
         f_final = run(nlp, final, extra)
         final_ids = {f.fp for f in f_final}
         final_sents = [" ".join(s.text.split()).lower()
-                       for s in nlp(tf.mask_markdown(final)).sents]
+                       for s in nlp(tf.mask_markdown(
+                           final, None, tf.CODE_MASK)).sents]
 
         def row(f, label, version):
             return {"doc": doc, "version": version, "fp": f.fp,

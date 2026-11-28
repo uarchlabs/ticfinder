@@ -1879,6 +1879,43 @@ def test_cli():
             check("cli", "md_masked_pct reported",
                   "md_masked_pct" in split[True])
 
+        # harvest.py --no-code-mask: a throwaway git repo whose one doc has
+        # a tricolon in prose and one on a code-like line. With the code
+        # masker on, harvest sees only the prose one; with the flag, both.
+        hv = HERE.parent / "eval" / "harvest.py"
+        hr = d / "hrepo"
+        (hr / "w").mkdir(parents=True)
+        (hr / "h.md").write_text(
+            "The parser is fast, correct, and easy to extend.\n\n"
+            "mode = fast, correct, and easy; // cfg = {a, b, c};\n",
+            encoding="utf-8")
+        (hr / "w" / "h.waivers.json").write_text("{}", encoding="utf-8")
+        g = ["git", "-C", str(hr), "-c", "user.name=t",
+             "-c", "user.email=t@example.invalid"]
+        gr = subprocess.run(g[:3] + ["init", "-q"], capture_output=True)
+        if gr.returncode == 0:
+            subprocess.run(g + ["add", "h.md"], capture_output=True)
+            subprocess.run(g + ["commit", "-q", "-m", "d"],
+                           capture_output=True)
+        n_tri = {}
+        for flag in ([], ["--no-code-mask"]):
+            lo = d / "h.labels.jsonl"
+            r = subprocess.run(
+                [sys.executable, str(hv), str(hr), "--waiver-dir", "w",
+                 "--out", str(lo), "--docs", "h.md", *flag],
+                capture_output=True, text=True, env=env, cwd=str(d))
+            check("cli", f"harvest runs with {flag or ['(none)']}",
+                  r.returncode == 0, r.stderr[-300:])
+            if r.returncode == 0 and lo.exists():
+                n_tri[bool(flag)] = sum(
+                    1 for ln in lo.read_text().splitlines()
+                    if ln.strip() and _json.loads(ln)["construction"]
+                    == "TRICOLON" and _json.loads(ln)["version"] == "final")
+        check("cli", "harvest masks the code line by default",
+              n_tri.get(False) == 1, str(n_tri))
+        check("cli", "harvest --no-code-mask keeps the code line",
+              n_tri.get(True) == 2, str(n_tri))
+
         # analyse() takes the input type from the suffix: indented prose is
         # markdown-masked in a .md file and kept in a .txt file (TF-003).
         ind = (prose + "    In the first mode the tags are compared in "

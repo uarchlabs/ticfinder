@@ -152,7 +152,7 @@ meaning outside this project.
 | rewritten share | rewritten over rewritten plus open; used where no finding is waived, so there is no prec*; open findings stand in for findings left in place by the editor | TF-014 phase 3 |
 | complement-clause guard | the check that stops `that_object_relative` firing on a `that` clause that states what a noun says ("the rule that a defect found is fixed"): such a clause has no gap, so nothing waits for its verb | TF-015 phase 1 |
 | aux form | `aux_object_relative`: an object relative whose verb follows `do`, `does`, `did`, `can`, `could`, `will` or `would`, with or without `not` ("a branch the table does not hold") | TF-015 phase 1 |
-| as-parenthetical | `as_parenthetical`: an `as` clause whose verb needs an object and has none ("named as the planning documents use"); verbs that allow the gap, such as `know`, are left out | TF-015 phase 1 |
+| as-parenthetical | `as_parenthetical`: an `as` clause whose verb needs an object and has none ("named as the planning documents use"); verbs that allow the gap, such as `know`, are left out. Removed in TF-017: no real case was found in any corpus | TF-015 phase 1, removed TF-017 |
 | load group | the zero form's loads summed into two rows, 0 to 1 and 2 or more, so each has enough findings to rate | TF-015 phase 2 |
 | zero to `that` ratio | the `zero_object_relative` rate over the `that_object_relative` rate in one corpus, both from the same bootstrap draw, so the interval is paired | TF-015 phase 2 |
 | ratio of ratios (TF-015) | one corpus's zero to `that` ratio over another's, dividing draws of the same index: arXiv post over pre, and the LLM corpus over the pool; distinct from the TF-005 body over abstract sense | TF-015 phase 2 |
@@ -163,5 +163,5 @@ meaning outside this project.
 | verb-tagged head | a head word the matcher took as the relative clause's noun but `md` tagged as a verb, usually the main verb of a pronoun before it (`we use the cache model based on the trace`); the `pronoun_verb_head` and `noun_verb_head` guards drop these | TF-016 phase 2 |
 | fronted phrase | a phrase that opens the sentence before its main clause with no comma (`In the early sessions the user contributed`), so the main clause's subject and verb look like an object relative | TF-016 phase 2 |
 | keep bar | the share of real held-out findings a guard must keep to stay in the code: 90% in each corpus | TF-011, TF-016 phase 2 |
-| clause-end guard | the `as_parenthetical` check that its verb is followed by punctuation, a conjunction or nothing, so a verb that goes on (`as the table has only four ways`) is not reported | TF-016 phase 2 |
+| clause-end guard | the `as_parenthetical` check that its verb is followed by punctuation, a conjunction or nothing, so a verb that goes on (`as the table has only four ways`) is not reported. Removed with the pattern in TF-017 | TF-016 phase 2, removed TF-017 |
 | relcl check on real sentences | the parse agreement count run on labelled corpus findings, each sentence parsed alone, in place of test rows: a model keeps a finding when it gives the `relcl` arc | TF-016 phase 1 |

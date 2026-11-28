@@ -1594,9 +1594,11 @@ def tricolon(doc, nlp):
             widths.append(max(1, hi - lo + 1))
 
         # Structural parallelism, per the classical definition of isocolon:
-        # members of the same length and the same internal shape. Morari's
-        # threshold is that matching POS pairs must cover at least 55% of
-        # the span for a valid isocolon; below that it is an ordinary list.
+        # members of the same length and the same internal shape. ticfinder
+        # once also required matching POS pairs to cover at least 55% of
+        # the span. That threshold was ticfinder's own, from no published
+        # source, and the test was removed (see README); the signals below
+        # are what remains.
         score = 0
         if len(chain) > 3:
             score += 1                      # a catalogue, not a triad

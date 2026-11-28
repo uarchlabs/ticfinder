@@ -192,9 +192,9 @@ a hint, not a verdict.
 
 Structural isomorphism was tried as a signal and removed. The classical
 definition of isocolon is members of equal length and identical shape, and
-Morari proposes a 55% POS-match threshold, but neither separates figure from
-enumeration in technical prose: ordinary lists are parallel too -- that is what
-makes them lists -- and POS mistags break identity for genuinely parallel
+ticfinder tried its own 55% POS-match threshold, but neither separates figure
+from enumeration in technical prose: ordinary lists are parallel too -- that is
+what makes them lists -- and POS mistags break identity for genuinely parallel
 figures. The determiner and cue-word signals discriminate better.
 
 A high `TRICOLON` count is expected rather than alarming. A 2026 study of
