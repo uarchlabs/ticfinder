@@ -391,7 +391,7 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11 and 14 to 17. Planned: steps 12 and 13. The list stays in step
+Done: steps 1 to 11 and 14 to 18. Planned: steps 12 and 13. The list stays in step
 order, so the numbers render as written.
 
 1. Drop `harvest.py` into `ticfinder/eval/`, run it, and confirm the
@@ -552,13 +552,12 @@ order, so the numbers render as written.
        suggestion on a `whose` head.
 
     Left after TF-015: every pattern stays at `low`, and levels for the
-    new patterns wait on a decision by the user; a precision fix for
-    the zero form in human specs (embedded questions, a participle
-    after a pronoun, `There are no X defined`); `as_parenthetical`,
-    which found 0 real of 3 in the pool and nothing in the LLM corpus,
-    needs a fix or a null result; a dependency path with `trf`, timed
-    on the blogs; and accepted labels, which come only from blogs
-    edited and waived after this step. The surprisal prototype, a
+    new patterns wait on a decision by the user; a dependency path with
+    `trf`, timed on the blogs; and accepted labels, which come only
+    from blogs edited and waived after this step. Closed by TF-016
+    (step 18): the precision fix for the zero form in human specs,
+    `as_parenthetical` (a null result, the pattern now finds nothing in
+    the corpora), and the CPU `trf` parse of the readings. The surprisal prototype, a
     checker for comments in source code, and new entries in the
     CLAUDE.md used for generation stay out of this step.
 16. **Precision fixes for the spec register** (TF-010). Done.
@@ -589,6 +588,21 @@ order, so the numbers render as written.
     `ticfinder.py` is unchanged from 494e4dd, so the spec baseline and
     the arXiv full run were not rerun, and the concessive test rows stay
     pending. Results in section 18.
+18. **Zero-form precision and the `trf` readings** (TF-016). Done. Six
+    guards in `_zero_guard()` drop a zero or aux form match whose verb
+    is the main verb of a pronoun or noun before it, whose head is a
+    form of `be`, that opens with `which` or `what`, or that sits after
+    a fronted phrase or a subordinate clause with no comma. On held-out
+    readings they drop 71% of the human findings read as not real and
+    keep 95% of the real ones; in the LLM corpus they keep 97%. A
+    fresh pool reading finds 15 of 20 real, up from 9 of 20, and the
+    zero form's LR over the pool rose from 8.70 to 14.28 (7.41 to
+    27.86), which set C would band `high`. `as_parenthetical` found no
+    real case in 23 read; it now needs its verb to end the clause and
+    finds nothing in the corpora. `trf` keeps 95% of the real human
+    findings and drops 98% of the false ones, but keeps only 81% in
+    the LLM corpus, and parses about 20 times slower than `md`. Every
+    level stays at `low`. Results in section 23.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -600,7 +614,9 @@ changed no code, so 8 reads the TF-010 reports. Both parts of 8 are done,
 so 15 can start at levels set from measured LRs. 12 needs new labels from blog editing, so
 it goes when they exist. 13 comes after 8. 15 comes after 8, so its
 levels come from measured LRs. It is done (TF-014, TF-015), with
-every pattern at `low` until the user sets levels from section 22.
+every pattern at `low` until the user sets levels from section 23.
+18 went after 15 and fixed the zero form's precision before any level
+is set.
 12's blog editing also collects accepted labels for the new
 constructions. Step 13's mining can also
 check whether it finds reduced object relatives without being told, since its
@@ -610,8 +626,8 @@ toward them.
 Technical debt outside the steps is in `planning/PROJECT_STATUS.md`.
 Item 4 comes from TF-015: whether `en_core_web_trf` raises precision
 on real text, and whether it needs a GPU. Its first part, a CPU parse
-of the TF-015 readings, can go with the zero form's precision fix. A
-GPU option waits until `trf` would parse whole documents.
+of the readings, was done with the zero form's precision fix (step
+18). A GPU option waits until `trf` would parse whole documents.
 
 ## 8. TF-001 results (2026-11-17)
 
@@ -3312,3 +3328,276 @@ documents and for all three corpora. H3 holds for arXiv and has too few
 findings for the LLM corpus. H4 fails as stated: the zero form would
 be `high`, and `TRAILING_LIGHT_VERB` has too few findings. H5 holds:
 `trf` gives the arc on 88% of positive rows against 58% for `md`.
+
+## 23. TF-016 results (2026-11-28)
+
+Step 18: a precision fix for `zero_object_relative` in human text, a
+fix or null result for `as_parenthetical`, and part (1) of technical
+debt item 4, a `trf` parse of real findings. Three phases, each
+committed: the measurement (no code change), 4b6204e (the guards) and
+the corpus runs with these records. Every sentence read stays in
+`private/tf016/`; test rows are synthetic.
+
+### Phase 1: labelled sets and the `trf` parse
+
+**Preconditions.** `make regress` passed and ticfinder was at
+0aa23656bb24. The current tables rebuild the three TF-015 reports with
+every JSON row and every markdown line unchanged (168, 1,028 and 67
+rows). `en_core_web_trf` 3.8.0 loads on the CPU; there is no CUDA.
+
+**Labelled sets.** 218 findings, labelled `real` or `not real` with a
+failure kind, in `private/tf016/labels.jsonl`. The development set was
+used to design the guards. The held-out set was labelled before any
+guard was written and was used only to score them.
+
+| set | corpus | n | real |
+|---|---|---|---|
+| development | pool (TF-015 draw) | 20 | 8 |
+| development | blogs (seed 14014) | 20 | 16 |
+| development | arXiv pre | 40 | 3 |
+| held-out | pool (the other 37) | 37 | 19 |
+| held-out | arXiv pre | 40 | 2 |
+| held-out | LLM corpus | 41 | 36 |
+| aux form | arXiv pre | 20 | 13 |
+
+The pool development reading gives 8 of 20 against TF-015's 9; the
+difference is one finding whose span ends on a noun read as the verb,
+counted here as a broken span. The blog draw reproduces TF-014's 16
+of 20. In arXiv pre-window bodies almost every zero-form finding is a
+false hit, so the arXiv held-out set has only 2 real findings and the
+90% keep bar is read on pool and arXiv together.
+
+Failure kinds of the zero form over all sets:
+
+| failure kind | n | in the development set |
+|---|---|---|
+| a main verb read as the head, then a participle (`we use the cache model based on the trace`) | 67 | 33 |
+| a noun or modifier tagged as the clause verb (`we group the accuracy results by tool`) | 15 | 7 |
+| a main verb read as the head, then a complement clause (`we assume the input activations reside in the cache`) | 10 | 4 |
+| an embedded question (`say which pointers a branch saves`) | 8 | 2 |
+| a fronted phrase before the main clause, with no comma | 7 | 2 |
+| `There are no X defined` | 4 | 2 |
+| a subordinate clause with no comma | 3 | 2 |
+| a broken span | 2 | 1 |
+| a reduced passive participle read as the clause verb | 2 | 0 |
+
+In the aux set the misses are complement clauses after a noun or a verb
+(4), embedded questions (2) and a subject relative before the main
+verb (1).
+
+**The `trf` parse (H2, debt item 4 part 1).** Each labelled sentence
+was parsed alone with `md` and with `trf` at nice 19 on one thread. A
+model keeps a finding when it gives a `relcl` arc from a noun in the
+span before the matched verb to that verb. The two models tokenise all
+218 sentences the same way.
+
+| held-out | real kept, `md` | real kept, `trf` | not real dropped, `md` | not real dropped, `trf` |
+|---|---|---|---|---|
+| human (pool and arXiv pre) | 16 / 21 | 20 / 21 (95%) | 54 / 56 | 55 / 56 (98%) |
+| LLM corpus | 22 / 36 | 29 / 36 (81%) | 5 / 5 | 5 / 5 |
+
+On the aux set `trf` keeps 12 of 13 real findings and drops all 7 not
+real. `md` took 0.031 s a sentence (1.1 ms a word) and `trf` 0.63 s
+(23.4 ms a word), about 20 times slower, with the machine's load
+average near 30 from other jobs.
+
+### Phase 2: the guards
+
+**Preconditions.** The before set (README 24, `notes/` 51 and blogs
+1,182 findings) was written to the scratchpad. Harvest on a migrated
+copy of `$PACINO/waivers` gave 132 accepted, 54 rewritten, 303 deleted
+and 9 open, as in TF-015 phase 1.
+
+**Test rows first.** 18 negative zero-form rows, one or more for each
+failure kind the development set shows at least twice; 9 positive rows
+near each guard's edge; 1 negative aux row; 5 negative and 1 positive
+`as_parenthetical` rows. All 24 negative rows failed before the change
+and the 10 positive rows passed.
+
+**Guards.** Six guards in `_zero_guard()`, applied to the zero and aux
+forms and never to `that_object_relative`:
+- `pronoun_verb_head`: a verb-tagged head after `we`, `they`, `which`
+  or `that` is that pronoun's main verb.
+- `noun_verb_head`: a verb-tagged head after a noun, with a participle
+  after it that takes its own phrase, such as `called` and a name.
+- `copula_head`: a form of `be` read as the head (`There are no X
+  defined`).
+- `wh_question`: `which` or `what` opens the match.
+- `fronted_phrase`: the sentence opens with a preposition, no verb
+  comes before the match, and another verb follows the matched one with
+  no punctuation between.
+- `subordinate_no_comma`: a subordinate word before the match, no comma
+  between it and the verb, and no verb after.
+
+Scored on each labelled sentence parsed alone with `md` (not real
+dropped, real kept):
+
+| guard | development | held-out human | held-out LLM | aux set |
+|---|---|---|---|---|
+| `pronoun_verb_head` | 35 / 53, 27 / 27 | 31 / 56, 21 / 21 | 0 / 5, 36 / 36 | 3 / 7, 12 / 13 |
+| `noun_verb_head` | 4 / 53, 27 / 27 | 3 / 56, 21 / 21 | 0 / 5, 36 / 36 | 0 / 7, 13 / 13 |
+| `copula_head` | 2 / 53, 27 / 27 | 2 / 56, 21 / 21 | 0 / 5, 36 / 36 | 0 / 7, 13 / 13 |
+| `wh_question` | 4 / 53, 27 / 27 | 6 / 56, 21 / 21 | 1 / 5, 36 / 36 | 2 / 7, 13 / 13 |
+| `fronted_phrase` | 5 / 53, 27 / 27 | 5 / 56, 21 / 21 | 1 / 5, 36 / 36 | 0 / 7, 13 / 13 |
+| `subordinate_no_comma` | 2 / 53, 26 / 27 | 2 / 56, 20 / 21 | 0 / 5, 35 / 36 | 0 / 7, 12 / 13 |
+| all six | 46 / 53, 26 / 27 | 40 / 56, 20 / 21 (95%) | 2 / 5, 35 / 36 (97%) | 4 / 7, 11 / 13 |
+| `trf` `relcl` arc | | 55 / 56, 20 / 21 | 5 / 5, 29 / 36 | 7 / 7, 12 / 13 |
+
+Every guard keeps at least 90% of the real held-out findings in each
+corpus, so none was reverted. Ten held-out human findings were not
+found again when their sentence was parsed alone; they count as kept.
+
+**H1: holds in human text, fails in the LLM corpus.** Together the
+guards drop 40 of 56 held-out human findings labelled not real (71%)
+and keep 20 of 21 real ones (95%). In the LLM corpus they keep 35 of 36
+real findings but drop only 2 of the 5 not real, under half.
+
+**H2: holds in human text, fails in the LLM corpus.** `trf` drops 55 of
+56 and keeps 20 of 21 in human text, but keeps only 29 of 36 real LLM
+findings (81%). On the 56 human findings labelled not real, the guards
+and `trf` both drop 39; the guards alone drop 1 and `trf` alone 16.
+Each drops one real human finding, and not the same one. In the LLM
+corpus the guards drop one real finding and `trf` seven, none in
+common.
+
+**`subordinate_no_comma`, a variant left out.** The guard drops as many
+real findings as false ones: a relative at the end of a mid-sentence
+`because` or `where` clause (`because it reads the value the loop
+wrote`). Its false hits open the sentence (`If this raises an error the
+error propagates up`). A variant that needs the subordinate word to
+open the sentence would keep those real findings. It was designed after
+the held-out result was read, so under the TF-011 rule it is recorded
+here and left out of the code.
+
+**`as_parenthetical` (H5): null result.** On the console, 20 arXiv
+findings (seed `16016-as-arxiv`, of 27) and the 3 pool findings. None is
+a real as-parenthetical. The `as` is causal or temporal and its verb
+goes on, after an adverb or an object (`as the table has only four
+ways`), a particle (`takes up`, `carries out`) or an `-ing`
+complement, or the `as` is a preposition (`as a whole`). The
+pattern now needs its verb to end the clause, followed by punctuation
+or a conjunction. This removes all 30 stored corpus findings. Whether
+to remove the pattern is the user's decision.
+
+**Measure.** `make regress` passes; ticfinder is at 4e1a292ac4ea.
+- H3, phase 2 part, holds. Every finding outside the changed patterns
+  is identical in README (24), `notes/` (47) and the blogs (1,139),
+  every `that_object_relative` finding among them. Gone: 6 blog
+  `zero_object_relative` findings (load 1: 2, load 2: 4), 1 blog
+  `aux_object_relative` finding (zero, load 1) and 1 `as_parenthetical`
+  finding in `notes/`. None added. Four of the 6 zero-form findings are
+  in the blog reading: 3 not real and 1 real, the case
+  `subordinate_no_comma` drops.
+- Harvest after: 132 accepted, 54 rewritten, 300 deleted and 8 open.
+  Only `zero_object_relative` moved (deleted 9 to 6, open 6 to 5,
+  rewritten 2); every other pattern and subtype row is unchanged.
+
+### Phase 3: the corpus pass
+
+**Runs.** The TF-015 tables were copied with checksum files to
+`private/specs-tf016/`, `private/arxiv/bodies-tf016/` and
+`private/llm-specs-tf016/`. `spec_baseline.py` and `llm_specs.py`
+now pin 4e1a292ac4ea and read the 2026-11-28 tables;
+`arxiv_bodies.py` takes its output names on the command line and
+needed no change. Each run went at nice 19 on one thread at
+4b6204e:
+
+| run | load average at start | time |
+|---|---|---|
+| arXiv full (`--seed 8008`) | 1.97 | 6,459 s |
+| spec baseline | 1.29 | 1,241 s |
+| LLM corpus | 1.09 | 111 s |
+
+**H3, corpus part: holds.** In every document of the pool (602), the
+author's files (36), the arXiv bodies (1,556) and the LLM corpus (70),
+every construction and pattern row outside the changed patterns has
+the TF-015 count and word count. `eval/jsoncheck.py` gives MATCH on
+the three reports (165, 1,017 and 66 rows). They have 3, 11 and 1
+fewer rows than the TF-015 reports; every row gone is a changed
+pattern that fell under a 20-finding cut. Findings of the changed
+patterns:
+
+| corpus | `zero_object_relative` | `aux_object_relative` | `as_parenthetical` |
+|---|---|---|---|
+| pool | 57 to 32 | 23 to 19 | 3 to 0 |
+| author's files | 4 to 1 | unchanged | none |
+| arXiv bodies, all sections | 777 to 159 | 95 to 68 | 27 to 0 |
+| LLM corpus | 41 to 37 | 12 to 10 | none |
+
+**H4: holds.** The zero form before (TF-015) and after:
+
+| row | TF-015 | TF-016 |
+|---|---|---|
+| pool findings, rate | 57, 0.03 | 32, 0.02 (0.01 to 0.03) |
+| LLM findings, rate | 41, 0.29 | 37, 0.26 (0.15 to 0.37) |
+| LR over the pool | 8.70 (5.06 to 14.01) | 14.28 (7.41 to 27.86) |
+| arXiv post over pre, all sections | 1.08 (0.90 to 1.29) | 2.52 (1.51 to 4.10) |
+| load 0 to 1: LLM, pool | 30, 33 | 27, 25 |
+| load 0 to 1: LR | 12.49 (6.94 to 22.69) | 16.52 (8.66 to 34.49) |
+| load 0 to 1: arXiv ratio | 1.20 (0.90 to 1.61) | 3.16 (1.75 to 5.90) |
+| load 2 or more: LLM, pool | 11, 24 | 10, 7 (too few) |
+| load 2 or more: arXiv ratio | 0.98 (0.79 to 1.22) | 1.65 (0.85 to 3.14) |
+
+Zero to `that` ratios:
+
+| corpus | TF-015 | TF-016 |
+|---|---|---|
+| pool, equal-weight | 1.87 (1.16 to 3.20) | 1.03 (0.56 to 1.77) |
+| arXiv pre, all sections | 2.89 (2.36 to 3.59) | 0.37 (0.25 to 0.50) |
+| arXiv post, all sections | 4.59 (3.49 to 6.19) | 1.36 (0.89 to 1.95) |
+| arXiv post over pre | 1.59 (1.12 to 2.27) | 3.73 (2.19 to 6.16) |
+| LLM corpus | too few (1 `that`) | too few (1 `that`) |
+
+The guards removed most of the arXiv pre-window zero findings (411 to
+52) and fewer of the post-window ones (340 to 101), so the arXiv ratio
+now rises clearly where in TF-015 it was flat. The phase 1 reading
+found only 5 of 80 arXiv pre findings real, so the TF-015 ratio was
+mostly false hits in both windows. In human text the zero form is now
+about as common as the `that` form; in TF-015 it seemed almost twice
+as common.
+
+A fresh pool reading (seed `16016-pool-after`, 20 of 32) finds 15
+real, against 9 of 20 in TF-015. The 5 not real: two fronted phrases
+with no comma (as in `In the early sessions the user contributed`), a reduced
+passive participle with no subject of its own, a broken span across
+an indirect object, and a span that ends on a noun before the clause's verb, read as a broken span. A
+fresh LLM reading (seed `16016-llm-after`, 20 of 37) finds 18 real,
+against 17 of 20 in TF-015: one match runs across a sentence break,
+and one is a main verb with a participle after it. The LR's lower end,
+7.41, is above 3.
+
+**Proposed levels.** No level was changed. Set C from the TF-016 LRs,
+next to the readings and the blog harvest after phase 2 (rewritten,
+deleted, open):
+
+| row | set C | pool reading | LLM reading | blog reading | blog harvest |
+|---|---|---|---|---|---|
+| `zero_object_relative`, load 0 to 1 | high | | | | 2, 3, 4 |
+| `zero_object_relative`, load 2 or more | low (too few) | | | | 0, 3, 1 |
+| `zero_object_relative`, all | high | 15 / 20 | 18 / 20 | 16 / 20 before, 3 of the 4 dropped were not real | 2, 6, 5 |
+| `that_object_relative` | low (too few) | 14 / 20 (TF-015) | 1 / 1 | 2 / 2 | none |
+| `aux_object_relative` | low (too few) | 13 / 20 before the guards | 10 / 12 before | about 12 / 14 | 0, 1, 0 before, none after |
+| `as_parenthetical` | none to band | 0 / 3 | none | none | none |
+| `TRAILING_LIGHT_VERB` | low (too few) | 2 / 5 | none | 2 / 2 | 0, 1, 0 |
+
+The zero form is still the one row set C would raise, now with pool
+precision near the LLM reading's. Its LR rests on 37 findings from one
+steered corpus. The load 2 or more group has too few pool findings
+for an LR. `as_parenthetical` has no findings left in any corpus;
+keeping it as a pattern that finds nothing, or removing it, is the
+user's decision.
+
+**README.** The `OBJECT_RELATIVE` passage says what the zero form now
+skips, gives the new pool reading and LR, and says `as_parenthetical`
+found no real case. `make` reports the same 20 findings as before the
+edit.
+
+**Verdict.** H1 holds in human text and fails in the LLM corpus,
+where only 5 findings were not real and the guards dropped 2. H2 holds
+in human text and fails in the LLM corpus: `trf` keeps 81% of the real
+LLM findings. Together the guards and `trf` drop 39 of the same 56
+false human findings; `trf` drops 16 more, at 20 times the parse time.
+H3 holds for the test documents, the blogs and every corpus. H4
+holds: 15 of 20 pool findings are real and the LR's lower end is 7.41.
+H5 is a null result. Debt item 4 part (1) is done; parts (2), a
+`trf` check in ticfinder, and (3), a GPU option, are left open.

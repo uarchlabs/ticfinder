@@ -17,9 +17,12 @@ TF-012).
                table. --json PATH also writes every report row as JSON.
                --sample KEY prints random LLM-corpus findings (console only).
 
-The human side is pinned: the TF-015 spec and author tables in
-private/specs/ and the TF-015 arXiv full tables in private/arxiv/bodies/,
-both written by ticfinder 22cf4fa (sha256 0aa23656bb24). TF-012 read the
+The human side is pinned: the TF-016 spec and author tables in
+private/specs/ and the TF-016 arXiv full tables in private/arxiv/bodies/,
+both written by ticfinder 4b6204e (sha256 4e1a292ac4ea). TF-015 read its
+own tables (ticfinder 22cf4fa, sha256 0aa23656bb24), now in
+private/specs-tf016/, private/arxiv/bodies-tf016/ and
+private/llm-specs-tf016/. TF-012 read the
 TF-010 tables (private/specs-tf010/, private/arxiv/bodies-tf010/, ticfinder
 494e4dd, sha256 f0fc55a44f37); its own LLM tables are kept in
 private/llm-specs-tf015/. The pool bootstrap is rebuilt exactly as spec_baseline.py
@@ -82,16 +85,16 @@ PLACEHOLDER_DIRS = tuple(f"docs/{d}/" for d in (
 WANT_KEPT = (70, 234_602)        # files, raw words (wc -w) at the pin
 
 LLM_SEED = 12012
-# TF-015: the tables the TF-015 reruns wrote (TF-012: specs-tf010,
-# bodies-tf010 and f0fc55a44f37)
+# TF-016: the tables the TF-016 reruns wrote (TF-015: 0aa23656bb24;
+# TF-012: specs-tf010, bodies-tf010 and f0fc55a44f37)
 POOL_TABLES = AR.ROOT / "private" / "specs"
 ARXIV_TABLES = AR.ROOT / "private" / "arxiv" / "bodies"
-ARXIV_SHA = "0aa23656bb24"
+ARXIV_SHA = "4e1a292ac4ea"
 POOL_SEED, ARXIV_SEED, DRAWS = 9009, 8008, 2000
 MIN_N = SB.MIN_N
 LR_LEVELS = ("construction", "pattern")
-SPEC_JSON = AR.HERE / "spec-baseline-2026-11-27.json"     # TF-015
-ARXIV_JSON = AR.HERE / "arxiv-bodies-full-2026-11-27.json"
+SPEC_JSON = AR.HERE / "spec-baseline-2026-11-28.json"     # TF-016
+ARXIV_JSON = AR.HERE / "arxiv-bodies-full-2026-11-28.json"
 FLAGGED = "CORRECTIVE_CONTRAST"   # 49% real in the pool (TF-010, TF-011)
 SMALL_N = 50
 
@@ -476,7 +479,7 @@ def logvar(d):
 
 def pin_checks(MB, AX, keys):
     """The rebuilt pool and arXiv bootstraps against the JSON of the
-    reports they pin (TF-015: the 2026-11-27 reruns)."""
+    reports they pin (TF-016: the 2026-11-28 reruns)."""
     out = []
     sj = json.loads(SPEC_JSON.read_text(encoding="utf-8"))
     ok = bad = 0

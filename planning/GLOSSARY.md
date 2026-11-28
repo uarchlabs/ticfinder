@@ -2,7 +2,7 @@
 
 Terms used in the ticfinder roadmap, task files and notes, grouped by
 where they come from. Table 1 holds standard terms. Table 2 holds
-ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-015, which have no
+ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-016, which have no
 meaning outside this project.
 
 ## Table 1. Standard terms, used in their usual sense
@@ -67,7 +67,7 @@ meaning outside this project.
 | waiver, stale waiver | a fingerprint the editor marked as acceptable; stale when no current finding matches it | a detector fix can make a waiver stale without invalidating it; `--prune-stale` removes it |
 | all sections, body sections | in TF-005, all four section types together, against the `body` section type alone | the TF-005 `HOLLOW_BOOSTER` ratio 3.31 is body sections; all sections give 2.98 |
 
-## Table 3. Terms from TF-003 to TF-015 with no outside standing
+## Table 3. Terms from TF-003 to TF-016 with no outside standing
 
 | term | meaning | where |
 |---|---|---|
@@ -159,3 +159,9 @@ meaning outside this project.
 | light-verb closure | an object relative that ends on a light verb (`made`, `did`), the shape `TRAILING_LIGHT_VERB` reports; counted in the sanity readings | TF-015 phase 2 |
 | relcl arc | a dependency arc labelled `relcl` from a head noun to the verb of the relative clause that describes it; the parse agreement check counts it per model | TF-015 phase 3 |
 | parse agreement | whether a parser gives the arc a detector's match implies, here `relcl` from the head noun to the clause verb, counted on the test rows for `md` and `trf` | roadmap 5.6, TF-015 phase 3 |
+| zero-form guards | six checks in `_zero_guard()` that drop a `zero_object_relative` or `aux_object_relative` match the parser got wrong; `that_object_relative` never passes through them | TF-016 phase 2 |
+| verb-tagged head | a head word the matcher took as the relative clause's noun but `md` tagged as a verb, usually the main verb of a pronoun before it (`we use the cache model based on the trace`); the `pronoun_verb_head` and `noun_verb_head` guards drop these | TF-016 phase 2 |
+| fronted phrase | a phrase that opens the sentence before its main clause with no comma (`In the early sessions the user contributed`), so the main clause's subject and verb look like an object relative | TF-016 phase 2 |
+| keep bar | the share of real held-out findings a guard must keep to stay in the code: 90% in each corpus | TF-011, TF-016 phase 2 |
+| clause-end guard | the `as_parenthetical` check that its verb is followed by punctuation, a conjunction or nothing, so a verb that goes on (`as the table has only four ways`) is not reported | TF-016 phase 2 |
+| relcl check on real sentences | the parse agreement count run on labelled corpus findings, each sentence parsed alone, in place of test rows: a model keeps a finding when it gives the `relcl` arc | TF-016 phase 1 |
