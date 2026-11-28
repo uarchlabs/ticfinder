@@ -861,6 +861,8 @@ VOCAB = {"BORROWED_RIGOUR", "ABSTRACT_ADVERB", "LLM_DICTION"}
 # file at 494e4dd, with the per-finding levels that differ from it.
 # TF-015: TRICOLON and EMPHATIC_REFLEXIVE moved to their TF-013 levels, and
 # the TF-014/TF-015 constructions added at low.
+# TF-017: zero_object_relative at high (set C, TF-016 LR); as_parenthetical
+# removed from ticfinder.
 CURRENT = {
     "CORRECTIVE_CONTRAST": ("high", ""),
     "CORRECTIVE_CONTRAST|cc_negated_apposition": ("high", ""),
@@ -875,10 +877,9 @@ CURRENT = {
     "ABSTRACT_ADVERB": ("high", ""),
     "LLM_DICTION": ("low", "three forms med"),
     "OBJECT_RELATIVE": ("low", ""),
-    "OBJECT_RELATIVE|zero_object_relative": ("low", ""),
+    "OBJECT_RELATIVE|zero_object_relative": ("high", ""),
     "OBJECT_RELATIVE|that_object_relative": ("low", ""),
     "OBJECT_RELATIVE|aux_object_relative": ("low", ""),
-    "OBJECT_RELATIVE|as_parenthetical": ("low", ""),
     "TRAILING_LIGHT_VERB": ("low", ""),
 }
 # Candidate cut sets over the raw LR (the user chose raw over shrunk).

@@ -2078,10 +2078,11 @@ def _object_relatives(doc, with_relativiser, after_aux=False):
             final = nxt is None or nxt.text in (".", ";", ":", "!", "?",
                                                 ")", ",")
             load = sum((nested, stacked, long_subj, final))
-            # TF-014: every load reports low until measured LRs set the
-            # levels (roadmap step 15); the label keeps the load so
-            # harvest can group by it
-            conf = "low"
+            # TF-017: high at every load, from the zero form's TF-016 LR
+            # under set C (roadmap s.24). Only zero_object_relative()
+            # passes it through; the other patterns report low. The label
+            # keeps the load so harvest can group by it
+            conf = "high"
             span = doc[np_start:v.i + 1]
             # no suggestion after an auxiliary: 'does not have' has no
             # simple passive
@@ -2125,78 +2126,6 @@ def aux_object_relative(doc, nlp):
     return [(s, f"{'that' if rel else 'zero'}, {sub}", "low")
             for s, sub, conf, rel in
             _object_relatives(doc, with_relativiser=None, after_aux=True)]
-
-
-# TF-015: verbs that need an object, for as_parenthetical. An allow-list,
-# because most verbs also run intransitive ('as the cache grows'), and
-# reporting verbs allow the gap ('as the manual describes').
-_AS_NEEDS_OBJECT = {
-    "use", "have", "hold", "contain", "include", "need", "assign", "take",
-    "give", "put", "produce", "cover", "carry", "store", "keep", "build",
-    "call", "name", "reference", "cite", "adopt", "employ", "provide",
-    "enforce", "implement", "expose", "emit", "own", "lack", "place",
-    "apply", "choose", "pick", "select", "prefer", "accept", "reject",
-}
-# Never reported, though some are in no list above: the gap is natural.
-_AS_GAP_OK = {"know", "say", "expect", "see", "note", "describe",
-              "mention", "show", "explain", "state", "suggest", "predict",
-              "define", "specify", "require", "intend", "report",
-              "discuss", "indicate", "recall", "assume", "claim"}
-
-
-@pattern("OBJECT_RELATIVE")
-def as_parenthetical(doc, nlp):
-    """TF-015: an 'as' clause whose verb needs an object and has none: 'as
-    the planning documents use'. POS tags only, like the patterns above:
-
-        as  DET [ADJ|NOUN]* NOUN  VERB  (no object follows)
-
-    The verb must be on an allow-list of verbs that need an object.
-    Comparisons ('the same names as the documents use', 'as many entries
-    as the table holds') allow the gap and are skipped."""
-    OBJ_START = {"DET", "NOUN", "PROPN", "PRON", "ADJ", "NUM", "PART"}
-    NP_MOD = {"ADJ", "NOUN", "PROPN", "NUM"}
-    out = []
-    for sent in doc.sents:
-        for t in sent:
-            if t.lower_ != "as":
-                continue
-            if any(x.lower_ in ("as", "same", "such")
-                   for x in doc[max(sent.start, t.i - 6):t.i]):
-                continue
-            j = t.i + 1
-            if j >= sent.end or doc[j].pos_ != "DET" or doc[j].lower_ in (
-                    "whose", "which", "what", "whichever"):
-                continue
-            k = j + 1
-            while k < sent.end and doc[k].pos_ in NP_MOD:
-                k += 1
-            if k == j + 1 or k >= sent.end \
-                    or doc[k - 1].pos_ not in ("NOUN", "PROPN"):
-                continue
-            v = doc[k]
-            lemma = v.lemma_.lower()
-            if v.tag_ not in ("VBD", "VBP", "VBZ"):
-                continue
-            nxt = doc[k + 1] if k + 1 < sent.end else None
-            # 'has' after 'as' is often tagged AUX; it is the main verb
-            # unless a verb follows
-            if v.pos_ != "VERB" and not (
-                    lemma == "have" and v.pos_ == "AUX" and (
-                        nxt is None or nxt.pos_ not in ("VERB", "AUX"))):
-                continue
-            if lemma in _AS_GAP_OK or lemma not in _AS_NEEDS_OBJECT:
-                continue
-            if nxt is not None and (nxt.pos_ in OBJ_START
-                                    or nxt.lower_ == "so"):
-                continue
-            # TF-016: the gap ends the clause. An adverb or particle after
-            # the verb is a causal or temporal 'as' that goes on: 'as the
-            # table has only four ways', 'as the energy takes up'
-            if nxt is not None and nxt.pos_ not in ("PUNCT", "CCONJ"):
-                continue
-            out.append((doc[t.i:v.i + 1], lemma, "low"))
-    return out
 
 
 # ------------------------------------------------- lexical / phrasal layer

@@ -69,7 +69,7 @@ EXPECTED = {
     "DISGUISE_METAPHOR": ["disguise_metaphor"],
     "TRAILING_LIGHT_VERB": ["trailing_light_verb"],
     "OBJECT_RELATIVE": ["zero_object_relative", "that_object_relative",
-                        "aux_object_relative", "as_parenthetical"],
+                        "aux_object_relative"],
 }
 
 EXPECTED_PHRASE = ["FRAME_MARKER", "HOLLOW_BOOSTER", "CLOSER", "HEDGE_STACK"]
@@ -458,11 +458,15 @@ PATTERN_CASES = [
     # TF-014: object relatives and light verbs start at low, every load
     # included, until measured LRs set them (roadmap step 15). The adv1
     # patch had load 2 or more at med and TRAILING_LIGHT_VERB at med, by
-    # judgement. The first row is load 3, the second load 1.
+    # judgement.
+    # TF-017: the zero form reports at high at every load, from its TF-016
+    # LR under set C (roadmap s.24). The rows are load 3, 0 and 2.
     ("OBJECT_RELATIVE", "Check every register the decode stage writes.",
-     {"zero_object_relative": "low"}),
+     {"zero_object_relative": "high"}),
     ("OBJECT_RELATIVE", "We reviewed the code the intern wrote yesterday.",
-     {"zero_object_relative": "low"}),
+     {"zero_object_relative": "high"}),
+    ("OBJECT_RELATIVE", "Flush the buffer the new worker thread fills.",
+     {"zero_object_relative": "high"}),
     ("OBJECT_RELATIVE", "Check every register that the decode stage writes.",
      {"that_object_relative": "low"}),
     ("TRAILING_LIGHT_VERB",
@@ -470,11 +474,9 @@ PATTERN_CASES = [
      {"trailing_light_verb": "low"}),
     ("TRAILING_LIGHT_VERB", "The decision the team made was final.",
      {"trailing_light_verb": "low"}),                          # collocate
-    # TF-015: the two gap patterns start at low too
+    # TF-015: the aux pattern starts at low too
     ("OBJECT_RELATIVE", "Drop every entry the cache does not hold.",
      {"aux_object_relative": "low"}),
-    ("OBJECT_RELATIVE", "The fields are named as the planning documents "
-                        "use.", {"as_parenthetical": "low"}),
 ]
 
 # Rewrite suggestions (OBJECT_RELATIVE). Need lemminflect; skipped without.
@@ -1007,55 +1009,6 @@ PATTERN_ROWS = [
     ("OBJECT_RELATIVE", "aux_object_relative", False,
      "As the port knows which destinations a master can access, it flags "
      "the rest."),
-
-    # -- as_parenthetical: an 'as' clause whose verb needs an object and
-    # has none (TF-015, orc note s.5): 'as the planning documents use'
-    ("OBJECT_RELATIVE", "as_parenthetical", True,
-     "The fields are named as the planning documents use."),
-    ("OBJECT_RELATIVE", "as_parenthetical", True,
-     "Name the states as the reference model uses."),
-    ("OBJECT_RELATIVE", "as_parenthetical", True,
-     "Order the bits as the spec table has, then check them."),
-    # verbs that allow the gap
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "As you know, the cache is small."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "The field is set as the manual describes."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "The bits are ordered as the spec explains."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "The run fails as the design note says."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "The count rose, as the model expected."),
-    # 'as' clauses with an object, an intransitive verb, and a comparison
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "The names are kept as the planning documents use them."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "As the core uses the bus, the cache waits."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "As the cache grows, misses fall."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "Use the same names as the planning documents use."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "Store as many entries as the table holds."),
-    # TF-016 reading (20 arXiv, 3 pool, none real): a causal or temporal
-    # 'as' whose verb goes on, after an adverb or a particle
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "The miss rate rose as the table has only four ways."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "Only the registers are saved as the system uses only flash as its "
-     "memory."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "The cost fell as the scheme provides slightly higher hit rates."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "The saving is small as the DRAM energy takes up a fifth of the "
-     "total."),
-    ("OBJECT_RELATIVE", "as_parenthetical", False,
-     "The state is known to the firmware as the unit carries out the "
-     "change."),
-    # the gap with a conjunction after the verb
-    ("OBJECT_RELATIVE", "as_parenthetical", True,
-     "Name the states as the reference model uses and keep the order."),
 ]
 
 # PATTERN_ROWS that fail before a fix lands (TF-010), keyed by

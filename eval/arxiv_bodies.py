@@ -1412,6 +1412,7 @@ def verdict(n, lo, hi):
 # TF-015: object relatives and light verbs, shared by the three analysis
 # scripts. (name, level, key); a load group's key is a tuple of subtype
 # keys, counted as their sum. The zero form's load runs from 0 to 4.
+# TF-017: as_parenthetical dropped with its removal from ticfinder.
 ORC = "OBJECT_RELATIVE"
 ORC_ZERO = f"{ORC}|zero_object_relative"
 ORC_THAT = f"{ORC}|that_object_relative"
@@ -1420,7 +1421,7 @@ ORC_ROWS = (
     [(ORC, "construction", ORC)]
     + [(f"{ORC}|{x}", "pattern", f"{ORC}|{x}") for x in (
         "zero_object_relative", "that_object_relative",
-        "aux_object_relative", "as_parenthetical")]
+        "aux_object_relative")]
     + [(f"{ORC_ZERO}|{name}", "subtype",
         tuple(f"{ORC_ZERO}|load {i}" for i in loads))
        for name, loads in ORC_LOADS]
