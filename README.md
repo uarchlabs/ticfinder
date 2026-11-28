@@ -218,11 +218,6 @@ It skips a `that` clause that states what a noun such as `rule` or
 `aux_object_relative` finds the same clause when its verb follows
 `does`, `did`, `can`, `could`, `will` or `would`, with or without
 `not`: `a branch the table does not hold`.
-`as_parenthetical` finds an `as` clause whose verb needs an object,
-has none and ends the clause, as in `named as the planning documents
-use`. Verbs that
-can stand alone after `as`, such as `know`, `describe` and `expect`,
-are left out.
 `TRAILING_LIGHT_VERB` finds a phrase whose real action has become a
 noun and whose last word is a light verb, an empty verb such as `made`
 or `did`: `the array write the last primitive made`.
@@ -233,15 +228,17 @@ noun or is a verb used as a noun, the clause's subject is three or more
 words, and the verb ends the clause. A short one with a pronoun subject
 ("the file you sent") is ordinary English and is not reported.
 
-Both constructions report at low confidence for now. In a reading of
-the pacino blogs, 16 of 20 `zero_object_relative` findings were real
-object relatives. The zero form now skips a match whose verb is the
-sentence's main verb, or that opens with `which` or `what`. With those
-checks, 15 of 20 of its findings in the human specs are real, up from 9
-of 20, and it is about 14 times as common in LLM specs as in human
-specs. Its level is set in a later step. No `as_parenthetical` finding
-read so far was real, and the pattern now finds none in the corpora.
-The other patterns have too few findings in the LLM specs to measure.
+`zero_object_relative` reports at high confidence at every load. The
+other `OBJECT_RELATIVE` patterns and `TRAILING_LIGHT_VERB` report at
+low. In a reading of the pacino blogs, 16 of 20 `zero_object_relative`
+findings were real object relatives. The zero form skips a match whose
+verb is the sentence's main verb, or that opens with `which` or
+`what`. With those checks, 15 of 20 of its findings in the human specs
+are real, and it is about 14 times as common in LLM specs as in human
+specs. The other patterns have too few findings in the LLM specs to
+measure, so they stay at low. An earlier pattern for an `as` clause
+with a missing object (`named as the planning documents use`) was
+removed after no real case turned up in any corpus.
 
 ## Working through a document
 

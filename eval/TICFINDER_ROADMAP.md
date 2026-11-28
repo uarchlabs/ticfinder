@@ -391,7 +391,7 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11 and 14 to 18. Planned: steps 12 and 13. The list stays in step
+Done: steps 1 to 11 and 14 to 19. Planned: steps 12 and 13. The list stays in step
 order, so the numbers render as written.
 
 1. Drop `harvest.py` into `ticfinder/eval/`, run it, and confirm the
@@ -557,7 +557,10 @@ order, so the numbers render as written.
     from blogs edited and waived after this step. Closed by TF-016
     (step 18): the precision fix for the zero form in human specs,
     `as_parenthetical` (a null result, the pattern now finds nothing in
-    the corpora), and the CPU `trf` parse of the readings. The surprisal prototype, a
+    the corpora), and the CPU `trf` parse of the readings. Closed by
+    TF-017 (step 19): the levels. `zero_object_relative` reports at
+    `high`, the other patterns and `TRAILING_LIGHT_VERB` stay at `low`,
+    and `as_parenthetical` was removed. The surprisal prototype, a
     checker for comments in source code, and new entries in the
     CLAUDE.md used for generation stay out of this step.
 16. **Precision fixes for the spec register** (TF-010). Done.
@@ -603,6 +606,17 @@ order, so the numbers render as written.
     findings and drops 98% of the false ones, but keeps only 81% in
     the LLM corpus, and parses about 20 times slower than `md`. Every
     level stays at `low`. Results in section 23.
+19. **Object relative levels** (TF-017). Done. Under set C,
+    `zero_object_relative` went from `low` to `high` at every load, from
+    its TF-016 LR of 14.28 (7.41 to 27.86). The load stays in the label
+    only. `that_object_relative`, `aux_object_relative` and
+    `TRAILING_LIGHT_VERB` stay at `low`, too few LLM findings to band,
+    and so does the construction's declared level. `as_parenthetical`
+    was removed, with its word lists, test rows and analysis rows,
+    after no real case in 23 read. No other finding changed in the
+    blogs or README; in `notes/` the one finding removed is a quoted
+    example of the pattern. Harvest labels are unchanged, and prec* at
+    `high` rose from 0.290 to 0.333. Results in section 24.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -616,7 +630,7 @@ it goes when they exist. 13 comes after 8. 15 comes after 8, so its
 levels come from measured LRs. It is done (TF-014, TF-015), with
 every pattern at `low` until the user sets levels from section 23.
 18 went after 15 and fixed the zero form's precision before any level
-is set.
+is set. 19 went after 18 and set the levels from its LR.
 12's blog editing also collects accepted labels for the new
 constructions. Step 13's mining can also
 check whether it finds reduced object relatives without being told, since its
@@ -3601,3 +3615,94 @@ H3 holds for the test documents, the blogs and every corpus. H4
 holds: 15 of 20 pool findings are real and the LR's lower end is 7.41.
 H5 is a null result. Debt item 4 part (1) is done; parts (2), a
 `trf` check in ticfinder, and (3), a GPU option, are left open.
+
+## 24. TF-017 results (2026-11-28)
+
+Step 19: the levels for the object relatives, under set C, and the
+removal of `as_parenthetical`. ticfinder started at b08b78d (sha256
+4e1a292ac4ea) and is now at ed4fa5c (sha256 9f3bdb45ad91). No other
+detector logic, phrase list entry, pattern name or fingerprint changed.
+No corpus was rerun, so the TF-016 reports stand.
+
+### Phase 1: the change
+
+**Preconditions.** `make regress` passed and ticfinder matched its pin.
+No waiver in `waivers/` or `$PACINO/waivers` names `as_parenthetical`.
+The before set was written to the scratchpad: README 24, `notes/` 50
+and the blogs 1,175 findings, waived findings shown. Harvest on a
+migrated copy of `$PACINO/waivers` in the scratchpad (19 waivers
+rekeyed) gave 132 accepted, 54 rewritten, 300 deleted and 8 open, the
+TF-016 phase 2 totals.
+
+**Test rows first.** The two `zero_object_relative` level rows (load 3
+and load 0) now expect `high`, and a new row at load 2 does too. All
+three failed before the change, on the level alone. The
+`that_object_relative` and `aux_object_relative` level rows expect
+`low` and passed before and after. The old comment called the load 0
+row load 1; it was corrected.
+
+**Levels.** `_object_relatives()` now gives `high`, and only
+`zero_object_relative()` passes it through. The other two patterns
+give `low` in their own code. `OBJECT_RELATIVE` keeps `low` as its declared level,
+so a pattern added later starts there. The load stays in the label.
+
+**Removal.** `as_parenthetical`, `_AS_NEEDS_OBJECT` and `_AS_GAP_OK`
+were deleted from `ticfinder.py`, with the pattern's 22 detector rows,
+its level row and its registry entry in `tests.py`. `eval/llm_specs.py`
+drops it from `CURRENT` and gives the zero form `high`;
+`eval/arxiv_bodies.py` drops it from `ORC_ROWS`. No selftest row named
+it.
+
+**Measure.** `make regress` passed, with the `spec_baseline.py` (58 of
+58) and `llm_specs.py` (15 of 15) selftests. `eval/jsoncheck.py` gives
+MATCH on the three TF-016 reports, which were not regenerated.
+
+**H1 holds.** Before and after, finding by finding:
+
+| input | files | findings before / after | other than confidence | zero form low to high |
+|---|---|---|---|---|
+| `README.md` | 1 | 24 / 24 | 0 differ | 0 |
+| `notes/*.md` | 4 | 50 / 49 | 1 gone (H2) | 2 |
+| pacino blogs | 33 | 1,175 / 1,175 | 0 differ | 22 |
+
+Construction, pattern, span, subtype and fingerprint are identical for
+every other finding, and no other confidence moved. The waived,
+disabled and stale counts are the same, and `waivers/` is unchanged.
+
+**H2 fails on one finding.** `notes/ticfinder-orc-context.md` had one
+`as_parenthetical` finding, unwaived: the note quotes the construction
+as its own example (`"as the planning documents use"`). It goes with
+the pattern, and that file's count falls from 21 to 20 (13.7 to 13.1
+per 1,000 words). The blogs and README had none. No waiver names the
+pattern, so none goes stale. The user accepted the change and asked
+for it to be recorded here.
+
+**H3 holds.** Harvest after gives the same labels, totals, and pattern
+and subtype rows. 13 `zero_object_relative` rows moved from `low` to
+`high`: 2 rewritten, 6 deleted and 5 open, none accepted.
+
+| prec* (rewritten / accepted, findings) | before | after |
+|---|---|---|
+| at high | 0.290 (9 / 22, 74) | 0.333 (11 / 22, 87) |
+| at med | 0.283 (39 / 99, 368) | 0.283 (39 / 99, 368) |
+| at low | 0.353 (6 / 11, 52) | 0.267 (4 / 11, 39) |
+| at med or above | 0.284 (48 / 121, 442) | 0.292 (50 / 121, 455) |
+
+Prec* at `high` rises by 0.043 and at `med` or above by 0.008. The
+rise rests on 2 rewritten blog findings; the blogs give the zero form
+no accepted label, so harvest cannot yet say how often an editor keeps
+one.
+
+### Phase 2: records
+
+The README's `OBJECT_RELATIVE` passage gives the zero form at high and
+the other patterns at low, and says the `as` clause pattern was removed
+after no real case turned up. `make` reports the same 20 findings as
+before the edit. The glossary marks the as-parenthetical and
+clause-end guard rows removed in TF-017; no new term was needed.
+
+**Verdict.** H1 and H3 hold. H2 fails on one quoted example in
+`notes/`, which the removal takes with it. The zero form's level now
+follows its LR. Two limits from TF-016 stand: the LR rests on 37 LLM
+findings from one steered corpus, and the load 2 or more group has too
+few pool findings for its own LR, so it takes the pattern's level.
