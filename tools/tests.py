@@ -1439,6 +1439,117 @@ MASK_TYPED = [
     ("markdown: indented prose still blanked by the markdown rule",
      "Intro.\n\n    In the first mode the tags are compared.\n\nOutro.\n",
      True, ["Intro", "Outro"], ["first mode"], "md"),
+
+    # TF-018: kinds of code the masker kept after TF-003 (debt 1). Written
+    # by hand; no spec text. Whole-line comments and rule lines.
+    ("plain: whole-line // comment",
+     "The loader runs first.\n\n"
+     "// reset the queue pointers before the first request\n\n"
+     "Done.\n", False,
+     ["The loader runs first.", "Done."], ["queue pointers"], "code"),
+    ("plain: // comment after an unpunctuated label",
+     "Example\n// walk the free list from the head\n", False,
+     ["Example"], ["free list"], "code"),
+    ("plain: # comment line",
+     "Setup follows.\n\n# clear the scoreboard and restart the sweep\n\n"
+     "Done.\n", False, ["Setup follows.", "Done."], ["scoreboard"], "code"),
+    ("plain: # rule lines",
+     "Setup follows.\n\n# ------------------------------\n"
+     "# ++++++++++++++++++++++++++++++\n##############################\n\n"
+     "Done.\n", False, ["Done."], ["------", "++++++", "######"], "code"),
+    ("plain: // rule line",
+     "Setup follows.\n\n//==============================\n\nDone.\n", False,
+     ["Done."], ["======"], "code"),
+    ("plain: /* */ block comment lines",
+     "Setup follows.\n\n/* scratch area, not used by the loader\n"
+     "   until the second pass */\n\nDone.\n", False,
+     ["Done."], ["scratch area"], "code"),
+    ("plain: preprocessor lines",
+     "Setup follows.\n\n#ifndef FAST_PATH\n#define FAST_PATH\n#endif\n\n"
+     "Done.\n", False, ["Done."], ["FAST_PATH"], "code"),
+    ("plain: ; comment line",
+     "The grammar is below.\n\n; the remaining fields are reserved\n\n"
+     "Done.\n", False, ["Done."], ["remaining fields"], "code"),
+    ("plain: -- comment line",
+     "The grammar is below.\n\n-- note: the counter saturates at seven\n\n"
+     "Done.\n", False, ["Done."], ["saturates"], "code"),
+    # Assembly lines: a mnemonic and comma-separated register operands.
+    ("plain: assembly lines",
+     "The prologue is:\n\n  li   t0, 64\n  slli t1, t0, 3   # scale by eight\n"
+     "  sd   t1, 16(sp)\n  bnez t1, .Lloop\n\nDone.\n", False,
+     ["Done."], ["slli", "16(sp)", ".Lloop", "scale by eight"], "code"),
+    ("plain: assembly after an unpunctuated label",
+     "Listing A\n  mv a1, a0\n", False, ["Listing A"], ["mv a1"], "code"),
+    # Bit-encoding rows: binary fields among field names and a mnemonic.
+    ("plain: bit-encoding rows",
+     "Encodings\n1011000   00011 ra   010  rd   0001111  MYOP\n"
+     "1011001   ra2   ra   110  rd   0001111  MYOPX\n\nDone.\n", False,
+     ["Encodings", "Done."], ["MYOP", "1011001"], "code"),
+    # Pseudocode: a control word opening a line with an operator, and
+    # lone block keywords.
+    ("plain: pseudocode lines",
+     "The update rule:\n\n    if credits == 0 and queue_full\n"
+     "        hold the request\n    else\n        grant = next_req\n"
+     "    end if\n\nDone.\n", False,
+     ["Done."], ["credits ==", "grant", "end if"], "code"),
+    ("plain: pseudocode in a bullet",
+     "On a miss:\n\n  - if age_ctr >= 3 -> evict\n\nDone.\n", False,
+     ["Done."], ["age_ctr"], "code"),
+
+    # Prose that looks close to those kinds: kept, and the code masker
+    # blanks nothing. Markdown structure keeps its own handling: the
+    # markdown rules already blank a horizontal rule.
+    ("markdown: heading kept",
+     "# Overview\n\nThe cache has two modes.\n", True,
+     ["# Overview", "two modes"], [], "none"),
+    ("plain: sentence ending in a colon kept",
+     "The reset sequence has three steps:\n\n"
+     "Each one waits for the previous one.\n", False,
+     ["The reset sequence has three steps:"], [], "none"),
+    ("plain: numbered steps kept",
+     "Setup follows.\n\n1. Clear the valid bits in every way of the set.\n"
+     "2) Wait for the done flag before the first fetch.\n", False,
+     ["Clear the valid bits", "Wait for the done flag"], [], "none"),
+    ("plain: one inline identifier kept",
+     "Setup follows.\n\n"
+     "The fill_req signal rises one cycle after the miss is seen.\n", False,
+     ["The fill_req signal rises"], [], "none"),
+    ("markdown: horizontal rules kept",
+     "The cache has two modes.\n\n---\n\nThe second mode is slower.\n\n"
+     "***\n", True, ["two modes", "second mode"], [], "none"),
+    # Found in the TF-018 measurement: a plain-text file with markdown-style
+    # headings. A rule line or a comment sentence is still blanked.
+    ("plain: markdown-style headings kept",
+     "# Low Cost Cache Repair\n\nThe cache has two modes.\n\n"
+     "## 2 Introduction\n\nThe second mode is slower.\n", False,
+     ["Low Cost Cache Repair", "2 Introduction"], [], "none"),
+    ("plain: # comment sentence and base64 line still blanked",
+     "Setup follows.\n\n# Clear the scoreboard before the sweep.\n"
+     "# MIIGlwYJKoZIhvcNAQcCoIIGiDCCBoQCAQMxDTALBglg\n\nDone.\n", False,
+     ["Done."], ["scoreboard", "MIIGlw"], "code"),
+    ("plain: #. enumeration kept",
+     "Steps follow.\n\n#. Install the package before the first run.\n", False,
+     ["Install the package"], [], "none"),
+    ("plain: issue references kept",
+     "Steps follow.\n\n#2385 and #2306 cover the same case.\n", False,
+     ["#2385 and #2306"], [], "none"),
+    ("plain: wrapped dash aside kept",
+     "The change waits for a second look\n"
+     "-- after the first review -- and then it lands.\n", False,
+     ["after the first review"], [], "none"),
+    ("plain: prose condition with an operator kept",
+     "Steps follow.\n\nIf mode = 2, the fetch unit waits for the fill.\n",
+     False, ["If mode = 2, the fetch unit"], [], "none"),
+    ("plain: prose opening with for example kept",
+     "Steps follow.\n\nFor example, using limit = 4 keeps the queue short.\n",
+     False, ["For example, using limit = 4"], [], "none"),
+    ("plain: wrapped line opening with a directive name kept",
+     "Steps follow.\n\n"
+     "  #ifdef DEBUG   blocks are removed in release builds.\n", False,
+     ["blocks are removed"], [], "none"),
+    ("plain: prose naming two registers kept",
+     "Steps follow.\n\nCopy a0, a1 and a2 to the save area first.\n", False,
+     ["Copy a0, a1 and a2"], [], "none"),
 ]
 
 # File type from the suffix: markdown suffixes get markdown syntax rules.
@@ -1496,6 +1607,9 @@ def test_masking():
         elif by == "md":
             check("masking", f"{name}: blanked by the markdown rule",
                   st.get("md_masked_chars", 0) > 0, str(st))
+        elif by == "none":
+            check("masking", f"{name}: code masker blanks nothing",
+                  st.get("code_masked_chars", 0) == 0, str(st))
     # harvest.py calls mask_markdown(text) with no type: markdown is the
     # default, so its behaviour for .md files is unchanged.
     src = "Intro.\n\n    In the first mode the tags are compared.\n"

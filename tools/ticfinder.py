@@ -238,7 +238,148 @@ def code_like(line: str) -> bool:
     return any(_like(s) for s in _variants(line))
 
 
-def mask_code_lines(text: str, code_spans=()) -> str:
+# Line shapes the token features miss (TF-018, debt 1). Each was found in
+# the TF-003 spot-check of the author's specs and checked against the
+# public spec pool, where the close prose forms are RST enumerations
+# ("#. Install"), issue numbers ("#2385"), command options ("--prefix"),
+# dash asides ("-- after review --"), wrapped lines that open with an
+# inline literal ("#ifdef X   blocks are ...") and conditions in prose
+# ("If mode = 2, the ...").
+#
+# Whole-line comments. "//" and "/*" open no prose line, so they are
+# blanked wherever they sit; so is a line that is only "*/".
+_COMMENT_DENSE_RE = re.compile(r"^(?://|/\*|\*/\s*$)")
+# "#" with whitespace, the end of the line or a rule run after it. Plain
+# text only: in markdown it is a heading.
+_COMMENT_HASH_RE = re.compile(r"^#(?:\s|$|[#=*+~_-]{3,})")
+# A plain-text line in markdown heading form ("# Introduction") is kept:
+# a capital or digit first, at most HEADING_MAX_TOKENS tokens, one plain
+# word or more, no code symbols, no rule run and no closing punctuation.
+# Found in the TF-018 measurement (a committed sample uses it); comment
+# sentences and base64 lines still go.
+_PLAIN_HEADING_RE = re.compile(r"^#{1,6}\s+[A-Z0-9][^;{}=<>()\[\]]*$")
+_RULE_RUN_RE = re.compile(r"([-=*+~_#])\1{2,}")
+HEADING_MAX_TOKENS = 12
+
+
+def _plain_heading(s):
+    toks = s.split()[1:]
+    return (bool(_PLAIN_HEADING_RE.match(s))
+            and len(toks) <= HEADING_MAX_TOKENS
+            and any(_PROSE_RE.match(t) for t in toks)
+            and not _RULE_RUN_RE.search(s)
+            and not s.endswith((".", ":", ";", ",")))
+# "--" and ";" comments (VHDL, SQL, ASN.1, ABNF) with whitespace or the
+# end of the line after them; a line ending "*/" closes a block comment.
+_COMMENT_OTHER_RE = re.compile(r"^(?:--|;)(?:\s|$)|\*/\s*$")
+# C preprocessor lines, with no lowercase prose word after the directive.
+_PREPROC_RE = re.compile(
+    r"^#\s*(?:if|ifdef|ifndef|elif|elseif|else|endif|define|undef"
+    r"|include|pragma)\b(.*)$")
+_PROSE_LOWER_RE = re.compile(r"(?<![\w.])[a-z]{3,}(?![\w(])")
+# Assembly: a mnemonic, then two or more comma-separated operands, at least
+# one of them a register. Operands are registers (x5, a0, t1, sp), numbers,
+# offset(reg), local labels (.L2) and relocations (%hi(sym)).
+_ASM_REG = r"(?:[A-Za-z]{1,2}\d{1,2}|sp|ra|gp|tp|fp|zero)"
+_ASM_IMM = r"-?(?:0x[0-9a-fA-F]+|\d+)"
+_ASM_OPND = (rf"(?:{_ASM_REG}|{_ASM_IMM}|{_ASM_IMM}?\({_ASM_REG}\)"
+             r"|\.[A-Za-z_]\w*|%\w+\(\w+\))")
+_ASM_RE = re.compile(
+    rf"^[A-Za-z][A-Za-z0-9]{{0,7}}(?:\.[A-Za-z0-9]+)*\s+{_ASM_OPND}"
+    rf"(?:\s*,\s*{_ASM_OPND})+\s*$")
+_ASM_HAS_REG = re.compile(rf"(?:^|[\s,(]){_ASM_REG}(?:$|[\s,)])")
+# Bit-encoding rows: binary fields (x and _ allowed) among field names and
+# a mnemonic. At least two fields, a quarter of the tokens, eight digits
+# in all, at most one plain word of four letters or more, and no full stop
+# at the end.
+_BITS_TOKEN = re.compile(r"^[01xX_?]*[01][01xX_?]*$")
+BITS_MIN_FIELDS = 2
+BITS_FIELD_SHARE = 0.25
+BITS_MIN_DIGITS = 8
+# Pseudocode: a control word opening the line with a comparison or an
+# assignment in it, at most this share of plain words, no full stop at the
+# end and no comma followed by a plain word ("If x = 0, the ..."). "for",
+# "do", "then" and "case" open too much prose to count.
+_PSEUDO_CTRL_RE = re.compile(
+    r"^(?:if|else|elif|elsif|while|foreach|return|until|repeat|switch)\b",
+    re.I)
+_PSEUDO_OP_RE = re.compile(
+    r"==|!=|<=|>=|:=|<-|->|&&|\|\||\+=|-=|(?<![<>=!:+-])=(?!=)")
+_COMMA_PROSE_RE = re.compile(r",\s+[A-Za-z][a-z]+\b")
+PSEUDO_PROSE_MAX = 0.6
+# A lone block keyword. The ones that are also English words (end, begin,
+# done) are judged by position like other code-like lines; the rest are
+# blanked wherever they sit.
+_BLOCK_DENSE_RE = re.compile(
+    r"^(?:else|endif|end\s+if|fi|endcase|endfor|endwhile|end\s+for"
+    r"|end\s+while|endfunction|endmodule)\s*;?$", re.I)
+_BLOCK_WORD_RE = re.compile(r"^(?:end|begin|done)\s*;?$", re.I)
+# A bare assignment, "grant = next_req", at most half plain words.
+_ASSIGN_RE = re.compile(
+    r"^[A-Za-z_][\w.\[\]:]*\s*(?:=|<=|:=|<-|\+=|-=)\s*\S")
+ASSIGN_PROSE_MAX = 0.5
+
+
+def _prose_share(toks):
+    return sum(1 for t in toks if _PROSE_RE.match(t)) / max(len(toks), 1)
+
+
+def code_shape(line: str, markdown: bool = True):
+    """(kind, anywhere) for a line in one of the TF-018 shapes, else None.
+
+    kind is "comment", "asm", "bits", "pseudo" or "assign". anywhere is
+    True for shapes blanked wherever they sit; the others follow the
+    position rule in mask_code_lines(). Markdown headings and list marks
+    keep their handling: a heading is never a shape, and a list mark is
+    stripped before the code shapes are tried.
+    """
+    s = line.strip()
+    if not s or (markdown and _HEADING_RE.match(s)):
+        return None
+    if _COMMENT_DENSE_RE.match(s):
+        return "comment", True
+    m = _PREPROC_RE.match(s)
+    if m:
+        rest = _code_part(m.group(1))
+        if not _PROSE_LOWER_RE.search(rest):
+            return "comment", False
+        return None
+    if not markdown and _COMMENT_HASH_RE.match(s):
+        return None if _plain_heading(s) else ("comment", False)
+    if _COMMENT_OTHER_RE.search(s) and not (
+            s.startswith("--") and " -- " in s[2:]):
+        if s.startswith(("--", ";")) or s.endswith("*/"):
+            return "comment", False
+    body = _LIST_MARK_RE.sub("", s).strip()
+    code = _code_part(body).rstrip()
+    if _ASM_RE.match(code) and _ASM_HAS_REG.search(code):
+        return "asm", True
+    toks = code.split()
+    if not toks:
+        return None
+    bits = [t for t in toks if _BITS_TOKEN.match(t) and len(t) >= 3]
+    if (len(bits) >= BITS_MIN_FIELDS
+            and len(bits) / len(toks) >= BITS_FIELD_SHARE
+            and sum(len(t) for t in bits) >= BITS_MIN_DIGITS
+            and sum(1 for t in toks if _PROSE_RE.match(t)
+                    and len(t.strip(".,;:")) >= 4) <= 1
+            and not code.endswith(".")):
+        return "bits", True
+    if _BLOCK_DENSE_RE.match(code):
+        return "pseudo", True
+    if _BLOCK_WORD_RE.match(code):
+        return "pseudo", False
+    if code.endswith(".") or _COMMA_PROSE_RE.search(code):
+        return None
+    if (_PSEUDO_CTRL_RE.match(code) and _PSEUDO_OP_RE.search(code)
+            and _prose_share(toks) <= PSEUDO_PROSE_MAX):
+        return "pseudo", False
+    if _ASSIGN_RE.match(code) and _prose_share(toks) <= ASSIGN_PROSE_MAX:
+        return "assign", False
+    return None
+
+
+def mask_code_lines(text: str, code_spans=(), markdown: bool = True) -> str:
     """Blank code-like lines that are not part of a prose sentence.
 
     Works on runs of non-blank lines (blocks). A code-like line is blanked
@@ -247,6 +388,12 @@ def mask_code_lines(text: str, code_spans=()) -> str:
     runs on into a prose line that starts lower-case is kept. Lines that
     contain inline code are kept: the author marked up the code there, and
     inline code keeps its text (see unquote in mask_markdown).
+
+    The TF-018 shapes (code_shape) join in: whole-line comments, assembly,
+    bit-encoding rows and pseudocode. Those marked anywhere are blanked
+    like dense lines; the rest follow the position rule. A comment or
+    pseudocode line is not kept for running on into prose: its next line
+    is its body, not the rest of a sentence.
     """
     lines = text.split("\n")
     offs, o = [], 0
@@ -258,7 +405,10 @@ def mask_code_lines(text: str, code_spans=()) -> str:
         a, b = offs[i], offs[i] + len(lines[i])
         return any(s < b and e > a for s, e in code_spans)
 
-    like = [code_like(ln) and not has_inline(i) for i, ln in enumerate(lines)]
+    shape = [None if has_inline(i) else code_shape(ln, markdown)
+             for i, ln in enumerate(lines)]
+    like = [(code_like(ln) or shape[i] is not None) and not has_inline(i)
+            for i, ln in enumerate(lines)]
     out = list(lines)
     prev_blank = True        # start of file is a block boundary
     prev_masked = False
@@ -267,10 +417,13 @@ def mask_code_lines(text: str, code_spans=()) -> str:
         if not s:
             prev_blank, prev_masked = True, False
             continue
-        dense = like[i] and code_dense(ln)
+        dense = like[i] and (code_dense(ln)
+                             or (shape[i] is not None and shape[i][1]))
         ok = like[i] and (dense or prev_blank or prev_masked
                           or lines[i - 1].rstrip().endswith(_LINE_CLOSES))
-        if (ok and not dense and not s.endswith(_LINE_CLOSES)
+        runs_on = shape[i] is None or shape[i][0] not in ("comment",
+                                                          "pseudo")
+        if (ok and not dense and runs_on and not s.endswith(_LINE_CLOSES)
                 and i + 1 < len(lines)):
             nxt = lines[i + 1].strip()
             if nxt and not like[i + 1] and nxt[0].islower():
@@ -373,7 +526,7 @@ def mask_markdown(text: str, stats: dict = None,
         text = re.sub(pat, fn, text, flags=flags)
     md_nonws = _nonws(text)
     if code_mask:
-        text = mask_code_lines(text, code_spans)
+        text = mask_code_lines(text, code_spans, markdown)
     if stats is not None:
         stats["code_spans"] = code_spans
         # Non-whitespace characters, so blanking in place is counted
