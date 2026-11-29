@@ -1163,7 +1163,8 @@ MIN_N = AB.MIN_N
 LEVELS = AB.LEVELS
 AUTHOR_TABLE = SPECS / "author.jsonl"   # per-file counts, no text
 TMP = SPECS / "tmp"
-ARXIV_PIN = "4e1a292ac4ea"  # the TF-016 full tables (ticfinder 4b6204e);
+ARXIV_PIN = "572d579f6330"  # the TF-018 full tables (ticfinder 5c20e24);
+#   TF-016 used 4e1a292ac4ea, now in private/arxiv/bodies-tf018/;
 #   TF-015 used 0aa23656bb24, now in private/arxiv/bodies-tf016/;
 #   TF-010 to TF-014 used f0fc55a44f37, now in private/arxiv/bodies-tf015/;
 #   TF-008/TF-009 used 81ade1e30516, now in private/arxiv/bodies-tf008/
