@@ -391,7 +391,7 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11 and 14 to 19. Planned: steps 12 and 13. The list stays in step
+Done: steps 1 to 11 and 14 to 20. Planned: steps 12 and 13. The list stays in step
 order, so the numbers render as written.
 
 1. Drop `harvest.py` into `ticfinder/eval/`, run it, and confirm the
@@ -617,6 +617,20 @@ order, so the numbers render as written.
     blogs or README; in `notes/` the one finding removed is a quoted
     example of the pattern. Harvest labels are unchanged, and prec* at
     `high` rose from 0.290 to 0.333. Results in section 24.
+20. **Code masking, harvest flag and citation** (TF-018). Done. The
+    code masker now blanks whole-line comments and rule lines,
+    preprocessor lines, assembly, bit-encoding rows, pseudocode and
+    bare assignments; of 40 lines it newly blanks in the author's
+    specs, 39 are code, and of 40 kept lines with a code signal, 8
+    are code, down from 17. `harvest.py --no-code-mask` turns the
+    masker off for one run. No source gives the 55% isocolon
+    threshold, so the attribution was removed. The
+    `subordinate_no_comma` variant could not be tested: its fresh
+    held-out set has 4 real findings, under 10, so the guard stays.
+    The corpus reruns change counts only where the masked text
+    changed; the zero form's LR is 14.32 (7.43 to 27.90) and set C
+    gives every row its TF-016 band. Debt rows 1 to 4 are closed.
+    Results in section 25.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -630,18 +644,23 @@ it goes when they exist. 13 comes after 8. 15 comes after 8, so its
 levels come from measured LRs. It is done (TF-014, TF-015), with
 every pattern at `low` until the user sets levels from section 23.
 18 went after 15 and fixed the zero form's precision before any level
-is set. 19 went after 18 and set the levels from its LR.
+is set. 19 went after 18 and set the levels from its LR. 20 went after
+19 and closed the debt rows. Step 13 is split in two. TF-019 does
+density (5.4): its null is the spec pool rate, its test set is the
+blog harvest, and the register mismatch is recorded as a limit.
+TF-020 then does subtree mining (5.5).
 12's blog editing also collects accepted labels for the new
 constructions. Step 13's mining can also
 check whether it finds reduced object relatives without being told, since its
 corpora do not depend on the detector, as long as the miner is not tuned
 toward them.
 
-Technical debt outside the steps is in `planning/PROJECT_STATUS.md`.
-Item 4 comes from TF-015: whether `en_core_web_trf` raises precision
-on real text, and whether it needs a GPU. Its first part, a CPU parse
-of the readings, was done with the zero form's precision fix (step
-18). A GPU option waits until `trf` would parse whole documents.
+Technical debt outside the steps is in `planning/PROJECT_STATUS.md`,
+and closed rows are in `planning/CLOSED_TECH_DEBT.md`. TF-018 closed
+rows 1 to 4. Item 4, from TF-015, asked whether `en_core_web_trf`
+raises precision on real text and whether it needs a GPU: its CPU
+parse of the readings was done in step 18, no `trf` check is built,
+and no GPU option is needed while `md` is the document model.
 
 ## 8. TF-001 results (2026-11-17)
 
@@ -3706,3 +3725,179 @@ clause-end guard rows removed in TF-017; no new term was needed.
 follows its LR. Two limits from TF-016 stand: the LR rests on 37 LLM
 findings from one steered corpus, and the load 2 or more group has too
 few pool findings for its own LR, so it takes the pattern's level.
+
+## 25. TF-018 results (2026-11-29)
+
+Step 20: debt rows 1 to 3 (code masking, the isocolon citation,
+`harvest.py --no-code-mask`), the `subordinate_no_comma` variant and
+the corpus reruns. ticfinder started at 592feb7 (sha256 9f3bdb45ad91)
+and is now at 5c20e24 (sha256 572d579f6330). Only the masker changed.
+No detector, phrase list entry, pattern name, level or fingerprint
+changed. All sentences read stay under `private/tf018/` and the
+scratchpad; test rows are synthetic.
+
+### Phase 1: the harvest flag and the citation
+
+**Preconditions.** `make regress` passed and ticfinder matched its pin.
+The before set, waived findings shown: README 24, `notes/` 49 and the
+blogs 1,175. Harvest on a migrated copy of `$PACINO/waivers` (19
+waivers rekeyed) gave 132 accepted, 54 rewritten, 300 deleted and 8
+open.
+
+**H1 holds.** `harvest.py --no-code-mask` sets `ticfinder.CODE_MASK`
+off for its own run, and its final-sentence masking now follows that
+flag. Without the flag the summary and `labels.jsonl` are
+byte-identical. With it, the totals and every row are the same on the
+blogs. A new `cli` test runs harvest on a temporary git repo whose
+document has a prose tricolon and one on a code line: 1 `TRICOLON` by
+default, 2 with the flag.
+
+**H5 holds.** No published source gives a 55% POS-match threshold.
+Al-Khatib, Morari and Stein (ArgMining 2020) define isocolon as
+similarly structured elements of the same length, with no figure. A
+2024 survey reports a 75% figure from Java (2015), not validated. The
+comment in `tricolon()` and the README now call the threshold
+ticfinder's own. No code changed.
+
+### Phase 2: the masker
+
+**Test rows first.** 15 positive masking rows (whole-line `//`, `#`,
+`;` and `--` comments, rule lines, `/* */` blocks, preprocessor lines,
+assembly, bit-encoding rows, pseudocode, and a comment line after a
+label) and 13 negative rows that the code masker must leave alone
+(markdown and plain-text headings, a colon sentence, numbered steps,
+one inline identifier, horizontal rules, `#.` lists, issue numbers, a
+dash aside, prose conditions with `=`, a wrapped line starting
+`#ifdef`, and prose naming registers). All were written by hand.
+
+**The change.** `code_shape()` reads each line's kind of code, and
+`mask_code_lines()` treats a shaped line as code-like. `//`, `/*`,
+assembly and bit-encoding lines are blanked anywhere; the other shapes
+follow the position rule. A comment or pseudocode line is not kept
+for running on into prose. In plain text a `#` line is a comment
+unless it is in heading form; that guard was added after the masker
+blanked headings in `samples/sample1.txt`, with a test row first.
+
+**Newly blanked lines.**
+
+| corpus | lines | comment | bits | asm | assign | pseudo | next to code |
+|---|---|---|---|---|---|---|---|
+| author's specs | 590 | 368 | 154 | 20 | 8 | 7 | 33 |
+| spec pool | 1,649 | 612 | 5 | 0 | 848 | 35 | 149 |
+
+The pool's lines are mostly IETF (1,526) and PEPs (118).
+
+**H2 holds.** Spot-checks of 40, seed 20261128:
+
+| sample | code | lone identifiers | layout | prose |
+|---|---|---|---|---|
+| author, newly blanked | 39 | - | - | 1 |
+| pool, newly blanked | 40 | - | - | 0 |
+| author, kept with a code signal, before | 17 | 5 | 1 | 17 |
+| author, kept with a code signal, after | 8 | 11 | 2 | 19 |
+| pool, kept with a code signal, before | 16 | 1 | 2 | 21 |
+| pool, kept with a code signal, after | 12 | 2 | 2 | 24 |
+
+The one prose line newly blanked is an all-caps note written as `#`
+comments. Kept words fell from 89,740 to 87,704 in the author's specs
+(2.3%) and from 1,946,578 to 1,940,237 in the pool (0.3%). The median
+per-file code-masked share in the author's specs rose from 0.8% to
+2.5%. One author file is narrative prose written as `//` lines, about
+150 words, and is now fully masked; no guard was added for it after
+seeing the data. What the masker still keeps: lines of one identifier
+(the largest kind left), and XML, JSON, YANG, hex dump and base64
+lines in the pool.
+
+In README, `notes/`, the blogs and `samples/`, the masked text is
+unchanged in all 40 files, the findings are identical, no waiver goes
+stale, and harvest is byte-identical.
+
+### Phase 3: the `subordinate_no_comma` variant
+
+The variant would drop a match only when the subordinate word opens
+the sentence. A wrapper turned that guard alone off and collected the
+findings it drops: 15 in all (pool 3, arXiv bodies 7, LLM corpus 2,
+blogs 3). 7 were already in the TF-016 sets, which left 8 fresh ones,
+labelled before any code: 4 real (arXiv 1, LLM 1, blogs 2) and 4 not
+real (arXiv 4).
+
+**H3: too few.** 4 real findings is under the 10 the TF-011 rule
+needs, so the variant was not written, and the current guard stays.
+Unscored observations: all 4 real findings sit after a mid-sentence
+`because`, `where` or `unless` clause; 3 of the 4 not real open the
+sentence with `until`, `when` or `while`; the fourth opens "Therefore,
+when", which the variant as described would wrongly keep.
+
+### Phase 4: the corpus reruns
+
+**Runs.** The TF-016 tables were copied with checksum files to
+`private/specs-tf018/`, `private/arxiv/bodies-tf018/` and
+`private/llm-specs-tf018/`. `spec_baseline.py` and `llm_specs.py` pin
+572d579f6330 and the 2026-11-29 reports, dated a day on because the
+TF-016 reports hold 2026-11-28. Each ran at nice 19 on one thread at
+5c20e24:
+
+| run | load average at start | time |
+|---|---|---|
+| arXiv full (`--seed 8008`) | 0.89 | 7,671 s |
+| spec baseline | 25.24 (other jobs) | 1,807 s |
+| LLM corpus | 25.30 (other jobs) | 213 s |
+
+The arXiv run ended before midnight, so its report says it was
+generated on 2026-11-28. `eval/jsoncheck.py` gives MATCH on the three
+reports (1,015, 164 and 65 rows); each lost only its
+`as_parenthetical` rows, removed in TF-017. The LLM report's pin
+checks give 42 of 42 and 47 of 47.
+
+**H4 holds.** Each document was masked with the old and the new
+masker; a changed count is put down to the masker when the masked
+text differs.
+
+| corpus | words before / after | documents masked differently | rows changed |
+|---|---|---|---|
+| pool (602) | 1,816,818 / 1,812,901 | 55 | `tricolon` 4,569 to 4,563 (4 documents), `af_rather_than` 477 to 476 (1) |
+| author's files (36) | 80,788 / 79,702 | 17 | `abstract_adverb`, `cc_negated_apposition`, `tricolon` down 1, `participial_tail` up 1, one file |
+| arXiv bodies (1,556) | 9,103,248 / 9,102,993 | 27 | `tricolon` 35,218 to 35,220 (2), `participial_tail` 24,421 to 24,420 (1) |
+| LLM corpus (70) | 140,849 / 140,384 | 17 | none |
+
+Every changed document is one the masker changed. The pool findings
+lost are all inside code: ABNF `;` comments, an ASN.1 `--` comment, a
+JavaScript comment and a figure legend. The ones gained come from
+sentence breaks moved next to newly blanked lines. In the LLM corpus
+the masker blanks 115 lines, mostly hardware code comments and
+register assignments.
+
+**The zero form** is unchanged in count:
+
+| row | TF-016 | TF-018 |
+|---|---|---|
+| pool findings | 32 | 32 |
+| LLM findings | 37 | 37 |
+| LR over the pool | 14.28 (7.41 to 27.86) | 14.32 (7.43 to 27.90) |
+| load 0 to 1: LR | 16.52 (8.66 to 34.49) | 16.55 (8.67 to 34.59) |
+| load 0 to 1: arXiv ratio | 3.16 (1.75 to 5.90) | 3.16 (1.75 to 5.90) |
+| load 2 or more: LLM, pool | 10, 7 (too few) | 10, 7 (too few) |
+| load 2 or more: arXiv ratio | 1.65 (0.85 to 3.14) | 1.65 (0.85 to 3.14) |
+
+The LR moved only with the LLM corpus's word count. The zero to
+`that` ratios are identical: pool 1.03 (0.56 to 1.77), arXiv pre 0.37,
+arXiv post 1.36, post over pre 3.73 (2.19 to 6.16), LLM too few.
+
+**Proposed levels.** No level was changed. Set C gives every banded
+row its TF-016 band. Two rows differ from their current level, as in
+TF-016: `OBJECT_RELATIVE` (low, set C high) and `PARTICIPIAL_TAIL`
+(high, set C low).
+
+### Phase 5: records
+
+The README's known limits give the code masker's line kinds, its
+costs and `--no-code-mask`; `make` reports the same 20 findings as
+before the edit. The `OBJECT_RELATIVE` passage was left as it is: the
+guard did not change, and its "about 14 times" still holds at 14.32.
+Debt rows 1 to 4 moved to `planning/CLOSED_TECH_DEBT.md`. The
+glossary has five new terms.
+
+**Verdict.** H1, H2, H4 and H5 hold. H3 could not be tested: the
+fresh held-out set has 4 real findings. The masking change moved no
+object relative count in any corpus, so the TF-017 levels stand on
+the same evidence.

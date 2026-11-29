@@ -627,6 +627,16 @@ silently. The tool ran fine and simply stopped reporting them.
   lying entirely inside inline code is then dropped, so naming a construction
   as `not X but Y` does not flag it; one that straddles the boundary still
   reports.
+- Code-line masking blanks lines outside code blocks that read as code:
+  lines dense with code punctuation, whole-line comments (`//`, `/* */`,
+  `--`, `;`, and `#` in plain text), preprocessor lines, assembly,
+  bit-encoding rows, pseudocode and assignments. Offsets are preserved as
+  above. Prose written as comment lines is blanked with the code, and a
+  line holding one identifier, or a line of XML, JSON or a hex dump, is
+  still read as prose. In a check of 40 lines this masker newly blanked in
+  the author's specifications, 39 were code, and of 40 kept lines that
+  show a code signal, 8 are code. `--no-code-mask` turns this layer off
+  and keeps the markdown masking.
 - Quoted text is not suppressed. `"this is not a bug but a feature"` reports,
   because quotation marks do too many jobs to read as a mention marker. Use
   backticks when naming a construction, or fence a long quotation with

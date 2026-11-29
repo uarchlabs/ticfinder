@@ -2,7 +2,7 @@
 
 Terms used in the ticfinder roadmap, task files and notes, grouped by
 where they come from. Table 1 holds standard terms. Table 2 holds
-ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-016, which have no
+ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-018, which have no
 meaning outside this project.
 
 ## Table 1. Standard terms, used in their usual sense
@@ -165,3 +165,8 @@ meaning outside this project.
 | keep bar | the share of real held-out findings a guard must keep to stay in the code: 90% in each corpus | TF-011, TF-016 phase 2 |
 | clause-end guard | the `as_parenthetical` check that its verb is followed by punctuation, a conjunction or nothing, so a verb that goes on (`as the table has only four ways`) is not reported. Removed with the pattern in TF-017 | TF-016 phase 2, removed TF-017 |
 | relcl check on real sentences | the parse agreement count run on labelled corpus findings, each sentence parsed alone, in place of test rows: a model keeps a finding when it gives the `relcl` arc | TF-016 phase 1 |
+| code shape | the kind of code a line has, as `code_shape()` reads it: a whole-line comment or rule line, a preprocessor line, assembly, a bit-encoding row, pseudocode or a bare assignment. The code masker blanks a line with a shape whether or not it has much code punctuation | TF-018 phase 2 |
+| position rule | the code masker's rule for a code-like line that is not dense with code: it is blanked only when it starts its block, follows a sentence end or a colon, or follows another blanked line | TF-003, TF-018 phase 2 |
+| code signal | a mark that a kept line may be code: it opens with a comment marker, holds `;`, a brace, `=`, `<` or `>`, has a run of four repeated rule characters or of bits, or has an identifier with an underscore, an inner capital or a digit, or a hex or Verilog number. The rule was fixed for TF-018; the TF-018 spot-check drew 40 kept lines with one and counted how many were code | TF-018 phase 2 |
+| plain-text heading guard | the check that keeps a plain-text `#` line in markdown heading form instead of blanking it as a `#` comment: up to 12 words after the `#`, starting with a capital or digit, no code punctuation or rule run, and no closing `.`, `:`, `;` or `,` | TF-018 phase 2 |
+| too few (held-out) | the outcome when a held-out set has under 10 real findings: no guard change is scored, and the current code stays | TF-018 phase 3 |
