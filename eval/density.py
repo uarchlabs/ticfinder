@@ -10,7 +10,10 @@
              paragraph table: per paragraph, the document id, the
              paragraph index, the word count and the findings per
              construction. No text. Written under private/density/.
-  harvest    (phase 2) the harvested blogs, draft and final.
+  harvest    ticfinder on the draft (first commit, read with git show)
+             and the final of each harvested blog, their paragraph
+             tables, and the labelled findings matched to the draft by
+             fingerprint (private/tf019/, with text).
   report     the tables of the report from the stored paragraph tables.
 
 The cut (fixed before any label was read):
@@ -563,28 +566,6 @@ def doc_summary(paras, rates):
     return out
 
 
-class DocBoot:
-    """Bootstrap over documents: ratio of sums, percentile interval."""
-
-    def __init__(self, n, draws=DRAWS, seed=BOOT_SEED):
-        import numpy as np
-        self.np = np
-        self.idx = np.random.default_rng(seed).integers(0, n, (draws, n))
-
-    def ratio(self, num, den, scale=100.0):
-        np = self.np
-        num = np.asarray(num, dtype=float)
-        den = np.asarray(den, dtype=float)
-        v = num.sum() / den.sum() * scale if den.sum() else math.nan
-        with np.errstate(invalid="ignore", divide="ignore"):
-            b = num[self.idx].sum(1) / den[self.idx].sum(1) * scale
-        b = b[~np.isnan(b)]
-        lo, hi = (np.percentile(b, [2.5, 97.5]) if len(b) else
-                  (math.nan, math.nan))
-        return {"value": round(float(v), 4), "lo": round(float(lo), 4),
-                "hi": round(float(hi), 4)}
-
-
 SOURCE_NAMES = {"peps": "PEPs", "ietf": "IETF RFCs", "rust": "Rust RFCs",
                 "riscv": "RISC-V", "opentitan": "OpenTitan"}
 
@@ -620,10 +601,9 @@ def h2_rows(rates):
                                if c not in rates}
         base = {"group": gkey, "label": label, "documents": len(sums),
                 "paragraphs": sum(P)}
-        for rd in READINGS:
-            rows.append({"table": "H2: any construction", "key": gkey,
-                         "reading": rd, **base,
-                         "share": B.ratio([x["any"][rd] for x in sums], P)})
+        rows.append({"table": "H2: any construction", "key": gkey, **base,
+                     "share": {rd: B.ratio([x["any"][rd] for x in sums], P)
+                               for rd in READINGS}})
         for c in sorted(fall, key=lambda c: (-fall[c], c)):
             if c not in rates or fall[c] < MIN_FINDINGS:
                 continue
@@ -639,6 +619,367 @@ def h2_rows(rates):
     return rows, metas, unrated
 
 
+# ------------------------------------------------------------- harvest
+
+TF019 = ROOT / "private" / "tf019"
+LABELS = TF019 / "harvest-labels.jsonl"   # harvest.py --out, migrated copy
+LABEL_ROWS = TF019 / "label-rows.jsonl"   # labelled findings, with text
+PLACED = TF019 / "accepted-placed.jsonl"  # sensitivity: dropped accepted
+PLACE_MIN = 0.6                           # harvest.py's rewrite threshold
+BLOG_TABLE = {"draft": OUT / "blogs-draft.jsonl",
+              "final": OUT / "blogs-final.jsonl"}
+OUTCOMES = ("rewritten", "deleted", "accepted")
+ALL_KEY = "all constructions"
+
+
+def pacino():
+    p = os.environ.get("PACINO")
+    if not p or not Path(p).is_dir():
+        sys.exit("PACINO is not set; source tools/setup.sh")
+    return Path(p)
+
+
+def git_read(repo, *a):
+    import subprocess
+    return subprocess.run(["git", "-C", str(repo), *a], check=True,
+                          capture_output=True, text=True).stdout
+
+
+def finding_dense(c, flags, rated, reading):
+    if reading == "all":
+        return rated and ALL in flags
+    return c in flags
+
+
+def cmd_harvest(args):
+    rates, src = load_rates()
+    labels = Path(args.labels)
+    rows = [json.loads(x) for x in labels.read_text(encoding="utf-8")
+            .splitlines() if x.strip()]
+    repo = pacino()
+    load0 = os.getloadavg()
+    t0 = time.monotonic()
+    ver, tf, nlp, extra = tf_setup(args.any_version)
+    tables = {"draft": [], "final": []}
+    out, excl, placed = [], Counter(), []
+    docs_meta = {}
+
+    def place(r, fs, pof, flags):
+        """Sensitivity only, not part of the cut: an accepted finding
+        whose fingerprint is not in the draft, placed at the draft finding
+        of the same construction whose sentence is most similar."""
+        import difflib
+        ctx = " ".join(r["context"].split()).lower()
+        best, bi = 0.0, None
+        for f, i in zip(fs, pof):
+            if f.construction != r["construction"] or i is None:
+                continue
+            sim = difflib.SequenceMatcher(
+                None, ctx, " ".join(f.context.split()).lower()).ratio()
+            if sim > best:
+                best, bi = sim, i
+        rated = r["construction"] in rates
+        return {"doc": Path(r["doc"]).name, "fp": r["fp"],
+                "construction": r["construction"], "similarity":
+                round(best, 2), "para": bi, "rated": rated,
+                "dense": {rd: bi is not None and finding_dense(
+                    r["construction"], flags[rd][bi], rated, rd)
+                    for rd in READINGS}}
+    for doc in sorted({r["doc"] for r in rows}):
+        revs = git_read(repo, "log", "--follow", "--format=%h", "--",
+                        doc).split()
+        first = revs[-1]
+        rrevs = {r["version"] for r in rows
+                 if r["doc"] == doc and r["label"] == "removed"}
+        if rrevs - {first}:
+            sys.exit(f"{doc}: removed rows name {rrevs}, first commit "
+                     f"{first}")
+        texts = {"draft": (git_read(repo, "show", f"{first}:{doc}"), None),
+                 "final": (None, repo / doc)}
+        found = {}
+        name = Path(doc).name
+        for v, (text, path) in texts.items():
+            if text is None:
+                text = path.read_text(encoding="utf-8")
+            fs, st, spans, words, counts, pof, orph = doc_paragraphs(
+                tf, nlp, extra, text, ".md", path, OUT / "tmp")
+            for f in fs:
+                f.fp = tf.fingerprint(f)
+            paras = [{"words": w, "counts": dict(sorted(c.items()))}
+                     for w, c in zip(words, counts)]
+            for i, p in enumerate(paras):
+                tables[v].append({"doc": name, "source": v, "para": i, **p})
+            flags = {rd: dense_flags(paras, rates, rd) for rd in READINGS}
+            found[v] = (fs, pof, flags)
+            excl[f"{v} findings outside a paragraph"] += orph
+        docs_meta[name] = {"draft_commit": first}
+        fs, pof, flags = found["draft"]
+        by_fp = defaultdict(list)
+        for f, i in zip(fs, pof):
+            by_fp[f.fp].append([f, i, False])
+        final_fps = {f.fp for f in found["final"][0]}
+        for r in (r for r in rows if r["doc"] == doc):
+            if r["label"] == "open":
+                excl["open (left out)"] += 1
+                continue
+            outcome = r["removal"] if r["label"] == "removed" else "accepted"
+            if outcome == "accepted" and r["fp"] not in final_fps:
+                sys.exit(f"{doc}: accepted {r['fp']} not in the final")
+            cands = [x for x in by_fp.get(r["fp"], []) if not x[2]]
+            if not cands:
+                excl["accepted, not in the draft (left out)"
+                     if outcome == "accepted" else
+                     "removed, not in the draft (error)"] += 1
+                if outcome == "accepted":
+                    placed.append(place(r, fs, pof, flags))
+                continue
+            if outcome != "accepted":
+                same = [x for x in cands if x[0].line == r["line"]]
+                cands = same or cands
+            x = cands[0]
+            x[2] = True
+            f, i = x[0], x[1]
+            if i is None:
+                excl["in no draft paragraph (left out)"] += 1
+                continue
+            rated = f.construction in rates
+            if not rated:
+                excl[f"no pool rate: {f.construction} (left out)"] += 1
+            out.append({"doc": name, "fp": r["fp"],
+                        "construction": f.construction,
+                        "pattern": f.pattern or "-", "outcome": outcome,
+                        "para": i, "rated": rated,
+                        "dense": {rd: finding_dense(f.construction,
+                                                    flags[rd][i], rated, rd)
+                                  for rd in READINGS},
+                        "text": f.text, "context": f.context})
+    if excl["removed, not in the draft (error)"]:
+        sys.exit("a removed finding is not in its draft")
+    secs = round(time.monotonic() - t0, 1)
+    OUT.mkdir(parents=True, exist_ok=True)
+    TF019.mkdir(parents=True, exist_ok=True)
+    try:
+        (OUT / "tmp").rmdir()
+    except OSError:
+        pass
+    for v, t in tables.items():
+        meta = {"meta": {"corpus": f"blogs-{v}", "tf_sha256": ver["sha256"],
+                         "tf_commit": ver["commit"], "rates": src,
+                         "generated": time.strftime("%Y-%m-%d"),
+                         "documents": len(docs_meta),
+                         "paragraphs": len(t),
+                         "words": sum(r["words"] for r in t),
+                         "docs": docs_meta,
+                         "labels": labels.name,
+                         "labels_sha256": hashlib.sha256(
+                             labels.read_bytes()).hexdigest()[:12],
+                         "load_average_start": [round(x, 2) for x in load0],
+                         "seconds": secs}}
+        BLOG_TABLE[v].write_text("".join(json.dumps(r) + "\n"
+                                         for r in [meta] + t),
+                                 encoding="utf-8")
+    LABEL_ROWS.write_text(json.dumps({"meta": {
+        "tf_sha256": ver["sha256"], "rates": src, "excluded": dict(excl),
+        "labels": labels.name}}) + "\n" + "".join(
+        json.dumps(r) + "\n" for r in out), encoding="utf-8")
+    PLACED.write_text("".join(json.dumps(r) + "\n" for r in placed),
+                      encoding="utf-8")
+    write_sums()
+    print(f"blogs: {len(docs_meta)} documents, {len(out)} labelled "
+          f"findings measured in the draft, {secs:.0f} s", file=sys.stderr)
+    for k, n in sorted(excl.items()):
+        print(f"  {k}: {n}", file=sys.stderr)
+    return 0
+
+
+# -------------------------------------------------------------- report
+
+class Boot:
+    """Bootstrap over units (documents or paragraphs): ratio of sums,
+    percentile interval."""
+
+    def __init__(self, n, draws=DRAWS, seed=BOOT_SEED):
+        import numpy as np
+        self.np = np
+        self.idx = np.random.default_rng(seed).integers(0, n, (draws, n))
+
+    def _pct(self, b):
+        np = self.np
+        b = b[~np.isnan(b)]
+        if not len(b):
+            return math.nan, math.nan
+        lo, hi = np.percentile(b, [2.5, 97.5])
+        return float(lo), float(hi)
+
+    def ratio(self, num, den, scale=100.0):
+        np = self.np
+        num = np.asarray(num, dtype=float)
+        den = np.asarray(den, dtype=float)
+        v = num.sum() / den.sum() * scale if den.sum() else math.nan
+        with np.errstate(invalid="ignore", divide="ignore"):
+            b = num[self.idx].sum(1) / den[self.idx].sum(1) * scale
+        lo, hi = self._pct(b)
+        return jci(v, lo, hi)
+
+    def diff(self, n1, d1, n2, d2):
+        """n1/d1 - n2/d2, each a ratio of sums over the same units."""
+        np = self.np
+        a = [np.asarray(x, dtype=float) for x in (n1, d1, n2, d2)]
+        s = [x.sum() for x in a]
+        v = (s[0] / s[1] - s[2] / s[3]) if s[1] and s[3] else math.nan
+        with np.errstate(invalid="ignore", divide="ignore"):
+            b = [x[self.idx].sum(1) for x in a]
+            bd = b[0] / b[1] - b[2] / b[3]
+        lo, hi = self._pct(bd)
+        return jci(v, lo, hi)
+
+
+DocBoot = Boot
+
+
+def jnum(x, nd=4):
+    return None if x is None or (isinstance(x, float) and math.isnan(x)) \
+        else round(float(x), nd)
+
+
+def jci(v, lo, hi):
+    return {"value": jnum(v), "lo": jnum(lo), "hi": jnum(hi)}
+
+
+def load_label_rows():
+    if not LABEL_ROWS.exists():
+        return None, []
+    lines = LABEL_ROWS.read_text(encoding="utf-8").splitlines()
+    return json.loads(lines[0])["meta"], [json.loads(x) for x in lines[1:]]
+
+
+def side(rows):
+    n = Counter(r["outcome"] for r in rows)
+    rw, de, ac = n["rewritten"], n["deleted"], n["accepted"]
+    return {"rewritten": rw, "deleted": de, "accepted": ac,
+            "prec": jnum(rw / (rw + ac)) if rw + ac else None,
+            "removed": jnum((rw + de) / (rw + de + ac))
+            if rw + de + ac else None}
+
+
+def h1_rows(label_rows):
+    rated = [r for r in label_rows if r["rated"]]
+    nrew = Counter(r["construction"] for r in rated
+                   if r["outcome"] == "rewritten")
+    keys = [ALL_KEY] + sorted((c for c, n in nrew.items() if n >= 10),
+                              key=lambda c: (-nrew[c], c))
+    out = []
+    for key in keys:
+        sel = rated if key == ALL_KEY else \
+            [r for r in rated if r["construction"] == key]
+        units = sorted({(r["doc"], r["para"]) for r in sel})
+        ui = {u: j for j, u in enumerate(units)}
+        for rd in READINGS:
+            cnt = defaultdict(lambda: [0] * len(units))
+            for r in sel:
+                d = "d" if r["dense"][rd] else "n"
+                cnt[d + r["outcome"]][ui[(r["doc"], r["para"])]] += 1
+            g = {k: cnt[k] for k in [s + o for s in "dn" for o in OUTCOMES]}
+            dn = side([r for r in sel if r["dense"][rd]])
+            nd = side([r for r in sel if not r["dense"][rd]])
+            B = Boot(len(units))
+
+            def plus(*ks):
+                return [sum(v) for v in zip(*(g[k] for k in ks))]
+            dprec = B.diff(g["drewritten"], plus("drewritten", "daccepted"),
+                           g["nrewritten"], plus("nrewritten", "naccepted"))
+            drem = B.diff(plus("drewritten", "ddeleted"),
+                          plus("drewritten", "ddeleted", "daccepted"),
+                          plus("nrewritten", "ndeleted"),
+                          plus("nrewritten", "ndeleted", "naccepted"))
+            if dn["rewritten"] < 10 or nd["rewritten"] < 10:
+                verdict = "too few"
+            elif dprec["lo"] is not None and dprec["lo"] > 0:
+                verdict = "holds"
+            else:
+                verdict = "fails"
+            out.append({"table": "H1: prec* by density",
+                        "key": f"{key}|{rd}", "construction": key,
+                        "reading": rd, "paragraphs": len(units),
+                        "dense": dn, "not_dense": nd,
+                        "diff_prec": dprec, "diff_removed": drem,
+                        "verdict": verdict})
+    return out
+
+
+def load_blog(v):
+    p = BLOG_TABLE[v]
+    if not p.exists():
+        return None, None
+    lines = p.read_text(encoding="utf-8").splitlines()
+    docs = defaultdict(list)
+    for x in lines[1:]:
+        r = json.loads(x)
+        docs[r["doc"]].append(r)
+    for d in docs.values():
+        d.sort(key=lambda r: r["para"])
+    return json.loads(lines[0])["meta"], docs
+
+
+def h3_rows(rates):
+    (md, dd), (mf, df) = load_blog("draft"), load_blog("final")
+    if md is None:
+        return []
+    out = []
+    for rd in READINGS:
+        tot = {"draft": [0, 0], "final": [0, 0]}
+        for doc in sorted(md["docs"]):
+            cell = {}
+            for v, docs in (("draft", dd), ("final", df)):
+                paras = docs.get(doc, [])
+                n = sum(1 for f in dense_flags(paras, rates, rd) if f)
+                tot[v][0] += n
+                tot[v][1] += len(paras)
+                cell[v] = {"paragraphs": len(paras), "dense": n,
+                           "share": jnum(100 * n / len(paras))
+                           if paras else None}
+            out.append({"table": "H3: dense paragraphs, draft and final",
+                        "key": f"{doc}|{rd}", "blog": doc, "reading": rd,
+                        **cell, "lower": cell["final"]["share"]
+                        < cell["draft"]["share"]})
+        cell = {v: {"paragraphs": t[1], "dense": t[0],
+                    "share": jnum(100 * t[0] / t[1])} for v, t in tot.items()}
+        out.append({"table": "H3: dense paragraphs, draft and final",
+                    "key": f"total|{rd}", "blog": "total", "reading": rd,
+                    **cell,
+                    "lower": cell["final"]["share"] < cell["draft"]["share"]})
+    return out
+
+
+def register_rows(rates):
+    (md, dd), (mf, df) = load_blog("draft"), load_blog("final")
+    if md is None:
+        return []
+    out = []
+    agg = {}
+    for v, docs in (("draft", dd), ("final", df)):
+        n, w = Counter(), 0
+        for paras in docs.values():
+            for p in paras:
+                n.update(p["counts"])
+                w += p["words"]
+        agg[v] = (n, w)
+    cs = sorted(set(agg["draft"][0]) | set(agg["final"][0]) | set(rates),
+                key=lambda c: (c not in rates, -rates.get(c, 0), c))
+    for c in cs:
+        row = {"table": "Register: blog and pool rates", "key": c,
+               "construction": c, "pool_rate": rates.get(c)}
+        for v, (n, w) in agg.items():
+            row[v] = {"n": n[c], "words": w,
+                      "rate": jnum(1000 * n[c] / w, 4) if w else None}
+        row["draft_over_pool"] = jnum(row["draft"]["rate"] / rates[c]) \
+            if c in rates and rates[c] else None
+        out.append(row)
+    return out
+
+
+# Rendering. eval/jsoncheck.py renders the same rows independently.
+
 def fmt(x, nd=2):
     return "-" if x is None or (isinstance(x, float) and math.isnan(x)) \
         else f"{x:.{nd}f}"
@@ -648,14 +989,49 @@ def ci(d):
     return f"{fmt(d['value'])} ({fmt(d['lo'])} to {fmt(d['hi'])})"
 
 
+def counts3(s):
+    return f"{s['rewritten']} / {s['deleted']} / {s['accepted']}"
+
+
+def render(r):
+    t = r["table"]
+    if t == "H2: any construction":
+        return (f"| {r['label']} | {r['documents']} | {r['paragraphs']} | "
+                + " | ".join(ci(r["share"][rd]) for rd in READINGS) + " |")
+    if t == "H2: per construction":
+        return (f"| {r['group']} / `{r['construction']}` | {r['findings']} "
+                f"| {fmt(r['rate'], 3)} | {ci(r['primary'])} | "
+                f"{ci(r['p05'])} | {ci(r['window3'])} | "
+                f"{ci(r['primary_findings'])} | "
+                f"{ci(r['window3_findings'])} |")
+    if t == "H1: prec* by density":
+        return (f"| `{r['construction']}` | {r['reading']} | "
+                f"{counts3(r['dense'])} | {fmt(r['dense']['prec'])} | "
+                f"{counts3(r['not_dense'])} | {fmt(r['not_dense']['prec'])} "
+                f"| {ci(r['diff_prec'])} | {r['verdict']} | "
+                f"{fmt(r['dense']['removed'])} | "
+                f"{fmt(r['not_dense']['removed'])} | "
+                f"{ci(r['diff_removed'])} |")
+    if t == "H3: dense paragraphs, draft and final":
+        a, b = r["draft"], r["final"]
+        return (f"| {r['blog']} | {r['reading']} | {a['paragraphs']} | "
+                f"{a['dense']} | {fmt(a['share'])} | {b['paragraphs']} | "
+                f"{b['dense']} | {fmt(b['share'])} | "
+                f"{'yes' if r['lower'] else 'no'} |")
+    if t == "Register: blog and pool rates":
+        a, b = r["draft"], r["final"]
+        return (f"| `{r['construction']}` | {fmt(r['pool_rate'], 3)} | "
+                f"{a['n']} | {fmt(a['rate'], 3)} | {b['n']} | "
+                f"{fmt(b['rate'], 3)} | {fmt(r['draft_over_pool'])} |")
+    raise ValueError(t)
+
+
 def h2_verdict(rows):
-    get = {(r["key"], r["reading"]): r["share"]["value"]
+    get = {r["key"]: r["share"]["primary"]["value"]
            for r in rows if r["table"] == "H2: any construction"}
-    pool, auth, llm = (get.get((g, "primary")) for g in
-                       ("pool", "author", "llm"))
+    pool, auth, llm = (get.get(g) for g in ("pool", "author", "llm"))
     lim = 2 * ALPHA * 100
-    parts = []
-    ok = True
+    parts, ok = [], True
     for name, v in (("spec pool", pool), ("author's specs", auth)):
         if v is None:
             parts.append(f"{name}: no table")
@@ -665,88 +1041,179 @@ def h2_verdict(rows):
                      f"{lim:.0f}%")
         ok &= v <= lim
     if pool is not None and llm is not None:
-        parts.append(f"LLM corpus {llm:.2f}% {'>=' if llm >= 2 * pool else '<'}"
-                     f" 2 x pool ({2 * pool:.2f}%)")
+        parts.append(f"LLM corpus {llm:.2f}% "
+                     f"{'>=' if llm >= 2 * pool else '<'} 2 x pool "
+                     f"({2 * pool:.2f}%)")
         ok &= llm >= 2 * pool
     else:
         ok = False
     return ok, parts
 
 
-def report_lines(rates, src, rows, metas, unrated):
-    L = []
-    L.append(f"Null rates: `{src['file']}` ({src['generated']}), table "
-             f"\"{src['table']}\", field `{src['field']}`, "
-             f"{src['constructions']} constructions; written at ticfinder "
-             f"{src['tf_commit']} (sha256 {src['tf_sha256']}).")
+def section(L, title, head, rows, table):
+    L += ["", title, ""] if title else [""]
+    L += head
+    L += [render(r) for r in rows if r["table"] == table]
+
+
+def report_lines(rates, src, ver, rows, metas, unrated, lmeta, bmeta):
+    today = time.strftime("%Y-%m-%d")
+    L = [f"# Construction density against a Poisson null (TF-019)", "",
+         f"Generated {today} by `eval/density.py` at ticfinder "
+         f"{ver['commit']} (sha256 {ver['sha256']}). Null rates: "
+         f"`{src['file']}` ({src['generated']}, sha256 {src['sha256']}), "
+         f"table \"{src['table']}\", field `{src['field']}`, "
+         f"{src['constructions']} constructions, written at ticfinder "
+         f"{src['tf_commit']} (sha256 {src['tf_sha256']}). Every table "
+         "below uses these rates.", "",
+         "Dense: k >= 2 findings of a construction in a paragraph of w "
+         "words, with P(X >= k) <= 0.01 for X ~ Poisson(rate * w / 1000). "
+         "Readings: `primary` (per construction, per paragraph, 0.01), "
+         "`p05` (0.05), `window3` (3 consecutive paragraphs sliding by "
+         "one), `all` (every rated construction together, rates summed). "
+         "Only `primary` decides H1 to H3.", "",
+         "## Setup", "",
+         "| table | ticfinder sha256 | documents | paragraphs | words | "
+         "findings outside a paragraph | load at start | seconds |",
+         "|---|---|---|---|---|---|---|---|"]
     for c, m in metas.items():
-        L.append(f"- `{c}` table: ticfinder {m['tf_commit']} (sha256 "
-                 f"{m['tf_sha256']}), {m['documents']} documents, "
-                 f"{m['paragraphs']:,} paragraphs, {m['words']:,} words, "
-                 f"{m['orphan_findings']} findings outside a paragraph.")
-    L.append("")
-    L.append("### H2: paragraphs with a dense construction (%)")
-    L.append("")
-    L.append(f"Rates: `{src['file']}`; tables at ticfinder "
-             + ", ".join(sorted({m['tf_sha256'] for m in metas.values()}))
-             + f". Bootstrap over documents, seed {BOOT_SEED}, {DRAWS} "
-             "draws.")
-    L.append("")
-    L.append("| corpus | documents | paragraphs | primary | p05 | window3 "
-             "| all |")
-    L.append("|---|---|---|---|---|---|---|")
-    by = defaultdict(dict)
-    for r in rows:
-        if r["table"] == "H2: any construction":
-            by[r["key"]][r["reading"]] = r
-    for g, d in by.items():
-        r0 = d["primary"]
-        L.append(f"| {r0['label']} | {r0['documents']} | "
-                 f"{r0['paragraphs']:,} | "
-                 + " | ".join(ci(d[rd]["share"]) for rd in READINGS) + " |")
-    L.append("")
-    ok, parts = h2_verdict(rows)
-    L.append(f"H2 {'holds' if ok else 'fails'}: " + "; ".join(parts) + ".")
-    L.append("")
-    L.append("### H2 per construction")
-    L.append("")
-    L.append(f"Constructions with {MIN_FINDINGS} or more findings in the "
-             "group. Paragraphs dense for the construction (%), then the "
-             "share of its findings in such a paragraph (%).")
-    L.append("")
-    L.append("| group / construction | findings | rate | primary | p05 | "
-             "window3 | findings dense, primary | findings dense, window3 |")
-    L.append("|---|---|---|---|---|---|---|---|")
-    for r in rows:
-        if r["table"] != "H2: per construction":
-            continue
-        L.append(f"| {r['group']} / `{r['construction']}` | {r['findings']} "
-                 f"| {fmt(r['rate'], 3)} | {ci(r['primary'])} | "
-                 f"{ci(r['p05'])} | {ci(r['window3'])} | "
-                 f"{ci(r['primary_findings'])} | "
-                 f"{ci(r['window3_findings'])} |")
-    L.append("")
-    L.append("Constructions without a pool rate (left out), findings:")
-    L.append("")
+        L.append(f"| {c} | {m['tf_sha256']} | {m['documents']} | "
+                 f"{m['paragraphs']} | {m['words']} | "
+                 f"{m['orphan_findings']} | {m['load_average_start'][0]} | "
+                 f"{m['seconds']:.0f} |")
+    for v, m in (bmeta or {}).items():
+        out = (lmeta or {}).get("excluded", {}).get(
+            f"{v} findings outside a paragraph", 0)
+        L.append(f"| blogs, {v} | {m['tf_sha256']} | {m['documents']} | "
+                 f"{m['paragraphs']} | {m['words']} | {out} | "
+                 f"{m['load_average_start'][0]} | {m['seconds']:.0f} (both) |")
+    L += ["", "Constructions without a pool rate (left out), findings:", ""]
     for c, d in unrated.items():
         L.append(f"- {c}: " + (", ".join(f"`{k}` {n}" for k, n in d.items())
                               or "none"))
+    if lmeta:
+        L += ["", f"Blog labels: `{bmeta['draft']['labels']}` (sha256 "
+              f"{bmeta['draft']['labels_sha256']}), harvest on a migrated "
+              "copy of `$PACINO/waivers`. Left out of H1:", ""]
+        for k, n in sorted(lmeta["excluded"].items()):
+            if "outside a paragraph" not in k:
+                L.append(f"- {k}: {n}")
+    # H2
+    section(L, "## H2: paragraphs with a dense construction (%)",
+            [f"Bootstrap over documents, seed {BOOT_SEED}, {DRAWS} draws.",
+             "", "| corpus | documents | paragraphs | primary | p05 | "
+             "window3 | all |", "|---|---|---|---|---|---|---|"],
+            rows, "H2: any construction")
+    ok, parts = h2_verdict(rows)
+    L += ["", f"H2 {'holds' if ok else 'fails'}: " + "; ".join(parts) + "."]
+    section(L, "### H2 per construction",
+            [f"Constructions with {MIN_FINDINGS} or more findings in the "
+             "group. Paragraphs dense for the construction (%), then the "
+             "share of its findings in such a paragraph (%).", "",
+             "| group / construction | findings | rate | primary | p05 | "
+             "window3 | findings dense, primary | findings dense, window3 |",
+             "|---|---|---|---|---|---|---|---|"],
+            rows, "H2: per construction")
+    if any(r["table"].startswith("H1") for r in rows):
+        section(L, "## H1: prec* by density, measured in the draft",
+                ["Counts are rewritten / deleted / accepted. prec* = "
+                 "rewritten / (rewritten + accepted); removed = (rewritten "
+                 "+ deleted) / all three. Differences are dense minus not "
+                 f"dense, bootstrap over draft paragraphs, seed {BOOT_SEED},"
+                 f" {DRAWS} draws. Too few: under 10 rewritten on a side.",
+                 "", "| construction | reading | dense | prec* | not dense "
+                 "| prec* | difference | H1 | removed, dense | removed, not "
+                 "dense | difference |",
+                 "|---|---|---|---|---|---|---|---|---|---|---|"],
+                rows, "H1: prec* by density")
+        h1 = {r["key"]: r for r in rows if r["table"].startswith("H1")}
+        v = h1.get(f"{ALL_KEY}|primary")
+        if v:
+            L += ["", f"H1 (all constructions, primary): {v['verdict']}."]
+    if any(r["table"].startswith("H3") for r in rows):
+        section(L, "## H3: dense paragraphs, draft and final",
+                ["| blog | reading | draft paragraphs | dense | % | final "
+                 "paragraphs | dense | % | lower in final |",
+                 "|---|---|---|---|---|---|---|---|---|"],
+                rows, "H3: dense paragraphs, draft and final")
+        t = {r["key"]: r for r in rows if r["table"].startswith("H3")}
+        v = t["total|primary"]
+        nl = sum(1 for k, r in t.items() if k.endswith("|primary")
+                 and r["blog"] != "total" and r["lower"])
+        L += ["", f"H3 {'holds' if v['lower'] else 'fails'}: "
+              f"{fmt(v['draft']['share'])}% of draft paragraphs and "
+              f"{fmt(v['final']['share'])}% of final paragraphs have a "
+              f"dense construction (primary); lower in {nl} of "
+              f"{len(t) // len(READINGS) - 1} blogs."]
+    if PLACED.exists() and lmeta:
+        pl = [json.loads(x) for x in PLACED.read_text(
+            encoding="utf-8").splitlines()]
+        ok = [p for p in pl if p["rated"] and p["similarity"] >= PLACE_MIN]
+        h1 = {r["key"]: r for r in rows if r["table"].startswith("H1")}
+        v = h1[f"{ALL_KEY}|primary"]
+        nd = sum(p["dense"]["primary"] for p in ok)
+        d, n = v["dense"], v["not_dense"]
+        p1 = d["rewritten"] / (d["rewritten"] + d["accepted"] + nd)
+        p0 = n["rewritten"] / (n["rewritten"] + n["accepted"] + len(ok)
+                               - nd)
+        be = d["rewritten"] / n["prec"] - d["rewritten"] - d["accepted"] \
+            if n["prec"] else None
+        L += ["", "### H1 sensitivity: accepted findings not in the draft",
+              "", "Not part of the cut and not used to decide H1. Each "
+              "accepted finding whose fingerprint is not in the draft is "
+              "placed at the draft finding of the same construction with "
+              f"the most similar sentence, when the similarity is "
+              f"{PLACE_MIN} or more (harvest.py's rewrite threshold).", "",
+              f"- Left out: {len(pl)}; placed: {len(ok)}; no similar draft "
+              f"finding of the same construction: {len(pl) - len(ok)}.",
+              "- Placed in a dense paragraph: " + ", ".join(
+                  f"{rd} {sum(p['dense'][rd] for p in ok)}"
+                  for rd in READINGS) + ".",
+              f"- With the placed findings added (primary): prec* "
+              f"{p1:.2f} dense, {p0:.2f} not dense.",
+              f"- Accepted findings the dense side would need for its "
+              f"prec* to fall to the not-dense {fmt(n['prec'])}: "
+              f"{fmt(be, 1)}."]
+    if any(r["table"].startswith("Register") for r in rows):
+        section(L, "## Register mismatch: blog and pool rates",
+                ["Findings per 1,000 words over the harvested blogs, against "
+                 "the pool rate the null uses.", "",
+                 "| construction | pool rate | draft findings | draft rate | "
+                 "final findings | final rate | draft / pool |",
+                 "|---|---|---|---|---|---|---|"],
+                rows, "Register: blog and pool rates")
     return L
 
 
 def cmd_report(args):
+    import arxiv_rates as AR
     rates, src = load_rates()
+    ver = AR.tf_version()
     rows, metas, unrated = h2_rows(rates)
-    L = report_lines(rates, src, rows, metas, unrated)
+    lmeta, lrows = load_label_rows()
+    bmeta = None
+    if lmeta:
+        rows += h1_rows(lrows)
+        rows += h3_rows(rates)
+        rows += register_rows(rates)
+        bmeta = {v: load_blog(v)[0] for v in BLOG_TABLE}
+    L = report_lines(rates, src, ver, rows, metas, unrated, lmeta, bmeta)
     text = "\n".join(L) + "\n"
-    print(text)
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
+        print(f"wrote {args.out}", file=sys.stderr)
+    else:
+        print(text)
     if args.json:
         Path(args.json).write_text(json.dumps(
-            {"schema": 1, "kind": "density", "rates": src, "tables": metas,
+            {"schema": 1, "kind": "density", "tf_commit": ver["commit"],
+             "tf_sha256": ver["sha256"], "generated": time.strftime(
+                 "%Y-%m-%d"), "rates": src, "tables": metas,
+             "blog_tables": bmeta,
+             "excluded": (lmeta or {}).get("excluded"),
              "unrated": unrated, "rows": rows}, indent=1) + "\n",
             encoding="utf-8")
+        print(f"wrote {args.json}", file=sys.stderr)
     return 0
 
 
@@ -764,18 +1231,20 @@ def main():
     a.add_argument("corpus", choices=CORPORA)
     a.add_argument("--any-version", action="store_true",
                    help=f"run when ticfinder is not at {TF_PIN}")
-    sub.add_parser("harvest", help="(phase 2) the harvested blogs")
+    h = sub.add_parser("harvest", help="the harvested blogs, draft and "
+                       "final, and the labelled findings")
+    h.add_argument("--labels", default=str(LABELS),
+                   help=f"harvest.py --out file (default {LABELS})")
+    h.add_argument("--any-version", action="store_true")
     r = sub.add_parser("report", help="the report from the stored tables")
     r.add_argument("--out", metavar="PATH", help="also write the text")
     r.add_argument("--json", metavar="PATH", help="also write the rows")
     args = ap.parse_args()
-    if args.cmd == "harvest":
-        sys.exit("harvest is built in phase 2")
     if args.cmd != "selftest" and \
             "private/" not in (ROOT / ".gitignore").read_text():
         sys.exit("private/ is not in .gitignore; refusing to write there")
     rc = {"selftest": cmd_selftest, "analyse": cmd_analyse,
-          "report": cmd_report}[args.cmd](args)
+          "harvest": cmd_harvest, "report": cmd_report}[args.cmd](args)
     sys.exit(rc or 0)
 
 

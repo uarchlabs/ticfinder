@@ -11,7 +11,8 @@ skipped. Also checks that no numeric field holds a string other than
 rows from each side and exits 1.
 
 Handles the "arxiv-rates" (TF-004), "arxiv-bodies" (TF-005 pilot and
-TF-008 full run), "spec-baseline" (TF-009) and "llm-lr" (TF-012) kinds,
+TF-008 full run), "spec-baseline" (TF-009), "llm-lr" (TF-012) and
+"density" (TF-019) kinds,
 and in any of them the TF-015 rows: the zero to `that` ratio, its ratio
 of ratios, and the LR rows for object relatives and light verbs. The
 harvest summary has a different row shape and is not covered.
@@ -122,8 +123,48 @@ def render_orc_llm(r):
             f"{r['interval'] or '-'} | {ax} | {r['band_c'] or '-'} |")
 
 
+READINGS = ("primary", "p05", "window3", "all")
+
+
+def render_density(r):
+    """Rows of the "density" kind (TF-019)."""
+    t = r["table"]
+
+    def f3(x):
+        return "-" if x is None else f"{x:.3f}"
+
+    def three(s):
+        return f"{s['rewritten']} / {s['deleted']} / {s['accepted']}"
+    if t == "H2: any construction":
+        return (f"| {r['label']} | {r['documents']} | {r['paragraphs']} | "
+                + " | ".join(c(r["share"][x]) for x in READINGS) + " |")
+    if t == "H2: per construction":
+        return (f"| {r['group']} / `{r['construction']}` | {r['findings']} "
+                f"| {f3(r['rate'])} | {c(r['primary'])} | {c(r['p05'])} | "
+                f"{c(r['window3'])} | {c(r['primary_findings'])} | "
+                f"{c(r['window3_findings'])} |")
+    if t == "H1: prec* by density":
+        d, n = r["dense"], r["not_dense"]
+        return (f"| `{r['construction']}` | {r['reading']} | {three(d)} | "
+                f"{f(d['prec'])} | {three(n)} | {f(n['prec'])} | "
+                f"{c(r['diff_prec'])} | {r['verdict']} | {f(d['removed'])} "
+                f"| {f(n['removed'])} | {c(r['diff_removed'])} |")
+    if t == "H3: dense paragraphs, draft and final":
+        a, b = r["draft"], r["final"]
+        return (f"| {r['blog']} | {r['reading']} | {a['paragraphs']} | "
+                f"{a['dense']} | {f(a['share'])} | {b['paragraphs']} | "
+                f"{b['dense']} | {f(b['share'])} | "
+                f"{'yes' if r['lower'] else 'no'} |")
+    a, b = r["draft"], r["final"]
+    return (f"| `{r['construction']}` | {f3(r['pool_rate'])} | {a['n']} | "
+            f"{f3(a['rate'])} | {b['n']} | {f3(b['rate'])} | "
+            f"{f(r['draft_over_pool'])} |")
+
+
 def render(kind, r, j=None):
     t = r["table"]
+    if kind == "density":
+        return render_density(r)
     if t.startswith("Zero to that ratio"):
         return render_zt(r)
     if t == "Object relatives and light verbs: LRs":
