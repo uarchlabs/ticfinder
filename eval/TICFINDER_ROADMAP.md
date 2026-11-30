@@ -391,7 +391,8 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11 and 14 to 20. Planned: steps 12 and 13. The list stays in step
+Done: steps 1 to 11 and 14 to 21. Planned: step 12, and the subtree
+mining half of step 13 (step 21 did its density half). The list stays in step
 order, so the numbers render as written.
 
 1. Drop `harvest.py` into `ticfinder/eval/`, run it, and confirm the
@@ -631,6 +632,22 @@ order, so the numbers render as written.
     changed; the zero form's LR is 14.32 (7.43 to 27.90) and set C
     gives every row its TF-016 band. Debt rows 1 to 4 are closed.
     Results in section 25.
+21. **Density with a null model** (TF-019, the density half of step
+    13; 5.4). Done. `eval/density.py` splits the masked text into
+    paragraphs and calls a paragraph dense for a construction when it
+    holds 2 or more of its findings with a Poisson tail of 0.01 or
+    less at the spec pool's equal-weight rate. The null holds on human
+    specs: 0.81% of pool paragraphs and 0.66% of the author's have a
+    dense construction, against 1.92% in the LLM corpus. Measured in
+    the blog drafts, prec* is 1.00 for findings in a dense paragraph
+    (15 rewritten, 0 accepted) and 0.61 elsewhere, a difference of
+    0.39 (0.25 to 0.53); 107 of the 132 accepted findings are not in
+    the draft and are left out. Editing cut the share of dense
+    paragraphs from 4.22% to 0.74%. `ticfinder --density` marks
+    findings in dense paragraphs, reports each paragraph's tic load
+    and draws a heat strip in the HTML report; without the flag the
+    output is byte-identical. The blogs run above the pool rate for
+    several constructions, a recorded limit. Results in section 26.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -645,10 +662,10 @@ levels come from measured LRs. It is done (TF-014, TF-015), with
 every pattern at `low` until the user sets levels from section 23.
 18 went after 15 and fixed the zero form's precision before any level
 is set. 19 went after 18 and set the levels from its LR. 20 went after
-19 and closed the debt rows. Step 13 is split in two. TF-019 does
-density (5.4): its null is the spec pool rate, its test set is the
+19 and closed the debt rows. Step 13 is split in two. TF-019 (step 21)
+did density (5.4): its null is the spec pool rate, its test set is the
 blog harvest, and the register mismatch is recorded as a limit.
-TF-020 then does subtree mining (5.5).
+TF-020 is next and does subtree mining (5.5), the rest of step 13.
 12's blog editing also collects accepted labels for the new
 constructions. Step 13's mining can also
 check whether it finds reduced object relatives without being told, since its
@@ -3901,3 +3918,153 @@ glossary has five new terms.
 fresh held-out set has 4 real findings. The masking change moved no
 object relative count in any corpus, so the TF-017 levels stand on
 the same evidence.
+
+## 26. TF-019 results (2026-11-29)
+
+Step 21: density with a null model (5.4). ticfinder started at 5c20e24
+(sha256 572d579f6330); every measurement below was made there. Phase 3
+added `--density` (ec8fbdc, sha256 b52f0200c5c9); no detector, phrase
+list entry, pattern name, level or fingerprint changed. The report is
+`eval/density-2026-11-29.md` and `.json` (`jsoncheck.py` MATCH, 162
+rows). Paragraph tables are under `private/density/` with a checksum
+file; label rows and sentences are under `private/tf019/`.
+
+### The cut
+
+Fixed before any label was read. A paragraph is a maximal run of lines
+of the ticfinder-masked text that each hold a word character; words
+are `is_alpha` tokens, as ticfinder counts them, and a finding belongs
+to the paragraph holding its start offset. A paragraph of w words with
+k findings of construction c is dense for c when k is 2 or more and
+P(X >= k) <= 0.01 for X ~ Poisson(r * w / 1000), with r the pool's
+equal-weight rate from `eval/spec-baseline-2026-11-29.json` (18
+constructions). Secondary readings: the same at 0.05 (`p05`); windows
+of 3 consecutive paragraphs sliding by one (`window3`); and all rated
+constructions together with their rates summed (`all`). Two details
+the task left open were settled before the labels were read: a
+document with under 3 paragraphs is one window, and a paragraph counts
+as dense under a reading when it holds a finding that is dense under
+that reading.
+
+Four findings start on a line with no word character and so belong to
+no paragraph (pool 1 `TRICOLON`; author's specs 1 `EM_DASH`, 2
+`TRICOLON`); they are left out, as the cut says. Constructions without
+a pool rate: `DISGUISE_METAPHOR` (2 in the pool), `NEG_ESCALATION` (5,
+and 1 in the LLM corpus) and `TRAILING_LIGHT_VERB` (5, and 1 labelled
+blog finding).
+
+### Phase 1: the script and the human null
+
+**Preconditions.** `make regress` passed and ticfinder matched its pin.
+The before set, waived findings shown: README 24, `notes/` 49, blogs
+1,175. Harvest on a migrated copy of `$PACINO/waivers` (19 rekeyed):
+132 accepted, 54 rewritten, 300 deleted, 8 open.
+
+**Selftest.** 47 synthetic rows, written first; all 47 failed against
+stubs, then passed. It runs in `make regress`.
+
+**Runs.** At nice 19 on one thread, one after another:
+
+| corpus | load at start | time | documents | paragraphs | words |
+|---|---|---|---|---|---|
+| spec pool | 25.82 (other jobs) | 1,793 s | 602 | 52,031 | 1,812,901 |
+| author's specs | 6.31 | 64 s | 36 | 4,216 | 79,702 |
+| LLM corpus | 3.75 | 115 s | 70 | 3,489 | 140,384 |
+
+Words match TF-018, the paragraph words sum to ticfinder's count in
+every document, and every document's construction counts match the
+TF-018 per-document tables.
+
+**H2 holds.** Paragraphs with a dense construction (%), bootstrap over
+documents:
+
+| corpus | primary | p05 | window3 | all |
+|---|---|---|---|---|
+| spec pool | 0.81 (0.69 to 0.95) | 1.18 | 2.71 | 0.37 |
+| author's specs | 0.66 (0.18 to 1.58) | 0.88 | 2.37 | 0.43 |
+| LLM corpus | 1.92 (1.31 to 2.61) | 3.50 | 7.71 | 1.09 |
+
+Both human corpora are under 2%, and the LLM corpus is above 2 times
+the pool (1.63%), though its interval reaches 1.31. RISC-V alone is at
+2.74%, and the window reading is above 2% in every human corpus; both
+are outside the decision. `TRICOLON` separates best (pool 0.20%, LLM
+0.95% of paragraphs), then `CORRECTIVE_CONTRAST` (0.02%, 0.46%). Half
+of human `EM_DASH` findings sit in a dense paragraph: dashes cluster in
+human writing too.
+
+### Phase 2: the blog test
+
+Each harvested blog was analysed at its first commit (read with `git
+show`) and at its current version. Removed findings were matched to
+the draft by fingerprint; all 354 were found. Of the 132 accepted
+findings, 107 are not in the draft, since their sentence changed after
+it, and are left out with the 8 open ones. That leaves 379, of which 1
+has no rate.
+
+**H1 holds, on a thin base.** rewritten / deleted / accepted, measured
+in the draft, bootstrap over draft paragraphs:
+
+| reading | dense | prec* | not dense | prec* | difference |
+|---|---|---|---|---|---|
+| primary | 15 / 38 / 0 | 1.00 | 39 / 261 / 25 | 0.61 | 0.39 (0.25 to 0.53) |
+| p05 | 19 / 69 / 5 | 0.79 | 35 / 230 / 20 | 0.64 | 0.16 (-0.11 to 0.39) |
+| window3 | 21 / 87 / 5 | 0.81 | 33 / 212 / 20 | 0.62 | 0.19 (-0.05 to 0.41) |
+| all | 14 / 19 / 1 | 0.93 | 40 / 280 / 24 | 0.62 | 0.31 (0.05 to 0.48) |
+
+The removed share is 1.00 against 0.92 (difference 0.08, 0.05 to
+0.11). `TRICOLON` and `ALTERNATIVE_FRAMING` are the two constructions
+with 10 or more rewritten findings. Neither has 10 on the dense side,
+so both are too few.
+The dense side has no accepted finding, so its prec* sits at the top
+of the scale.
+
+A sensitivity check outside the cut placed each left-out accepted
+finding at the draft finding of the same construction with the most
+similar sentence, at 0.6 or more. 27 could be placed, 2 of them in a
+dense paragraph; with them prec* is 0.88 dense and 0.44 not dense. The
+other 80 have no similar draft finding and were most likely written in
+editing. About 10 accepted findings on the dense side would remove the
+difference.
+
+**H3 holds.** 4.22% of draft paragraphs (24 of 569) have a dense
+construction, against 0.74% of final ones (4 of 544); the share fell in
+6 of 7 blogs, and `bpu_18` went from 0 to 1. The secondary readings
+agree.
+
+**Register mismatch.** Blog draft rates over the pool rate:
+`OBJECT_RELATIVE` 6.67, `ALTERNATIVE_FRAMING` 5.64, `EM_DASH` 4.82,
+`GAPPED_ANTITHESIS` 4.47, `BORROWED_RIGOUR` 2.53, `CORRECTIVE_CONTRAST`
+2.36, `TRICOLON` 2.21; `ABSTRACT_ADVERB` and `LLM_DICTION` run below
+it. A blog paragraph is then more often dense than the 1% level
+suggests, and the test cannot tell register from LLM drafting.
+
+### Phase 3: `--density`
+
+`tools/ticfinder-density-rates.json` holds the 18 pool rates with their
+source and date, written by `eval/density.py rates`; ticfinder reads it
+only with the flag. With `--density`, a finding in a dense paragraph is
+marked `dense`. Each file's report ends with a tic load section: the
+number of dense paragraphs, then up to 5 paragraphs by findings over
+expected. `--json` adds `density` fields and a `paragraphs` list. The
+HTML report gains a heat strip and outlines the dense findings. Density counts waived
+findings too. 13 `cli` rows were written first; 9 failed before the
+code.
+
+**H4 holds.** Without the flag, the JSON, text and HTML output on
+README, `notes/` and the 33 blogs are byte-identical to the before set
+(HTML compared with the committed ticfinder). With it, findings, order,
+fingerprints, levels, stats and waiver states are the same once the
+density fields and sections are removed; the only other change is a
+marked line's text, cut 6 characters earlier to fit the width. Harvest
+is byte-identical. On the 7 final blogs ticfinder and `density.py`
+find the same dense paragraphs. With the flag, 194 of 1,175 blog
+findings and 82 of 2,463 blog paragraphs are dense.
+
+### Phase 4: records
+
+The README has a Density section and a known-limits bullet for the
+register; `make` reports the same 20 findings as before the edit. Two
+debt rows were opened (5 and 6). The glossary has new terms.
+
+**Verdict.** H1 to H4 hold. H1 rests on 25 accepted findings measured
+in the draft and should be rechecked on fresh blog labels (debt row 5).

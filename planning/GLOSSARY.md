@@ -2,7 +2,7 @@
 
 Terms used in the ticfinder roadmap, task files and notes, grouped by
 where they come from. Table 1 holds standard terms. Table 2 holds
-ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-018, which have no
+ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-019, which have no
 meaning outside this project.
 
 ## Table 1. Standard terms, used in their usual sense
@@ -67,7 +67,7 @@ meaning outside this project.
 | waiver, stale waiver | a fingerprint the editor marked as acceptable; stale when no current finding matches it | a detector fix can make a waiver stale without invalidating it; `--prune-stale` removes it |
 | all sections, body sections | in TF-005, all four section types together, against the `body` section type alone | the TF-005 `HOLLOW_BOOSTER` ratio 3.31 is body sections; all sections give 2.98 |
 
-## Table 3. Terms from TF-003 to TF-016 with no outside standing
+## Table 3. Terms from TF-003 to TF-019 with no outside standing
 
 | term | meaning | where |
 |---|---|---|
@@ -170,3 +170,11 @@ meaning outside this project.
 | code signal | a mark that a kept line may be code: it opens with a comment marker, holds `;`, a brace, `=`, `<` or `>`, has a run of four repeated rule characters or of bits, or has an identifier with an underscore, an inner capital or a digit, or a hex or Verilog number. The rule was fixed for TF-018; the TF-018 spot-check drew 40 kept lines with one and counted how many were code | TF-018 phase 2 |
 | plain-text heading guard | the check that keeps a plain-text `#` line in markdown heading form instead of blanking it as a `#` comment: up to 12 words after the `#`, starting with a capital or digit, no code punctuation or rule run, and no closing `.`, `:`, `;` or `,` | TF-018 phase 2 |
 | too few (held-out) | the outcome when a held-out set has under 10 real findings: no guard change is scored, and the current code stays | TF-018 phase 3 |
+| paragraph (density) | a run of lines of the masked text with no blank or fully masked line between them; a list or a table left in the text is one paragraph | TF-019 |
+| dense | a paragraph is dense for a construction when it holds 2 or more of its findings and that many would turn up by chance at most 1% of the time at the spec pool rate for that many words | TF-019 |
+| null rate | the rate a construction would have if nothing unusual were going on; for density, its equal-weight rate in the spec pool | TF-019 |
+| reading (density) | one version of the dense test: `primary` (per paragraph, 1%), `p05` (5%), `window3` (3 paragraphs at a time) or `all` (every construction counted together). Only `primary` decides a hypothesis | TF-019 |
+| tic load | a paragraph's findings divided by the number expected at the pool rate for its length; 1 is ordinary, and higher means findings pile up | TF-019 |
+| measured in the draft | every labelled blog finding judged by its paragraph in the first committed version, so an edited final is never compared with an unedited draft | TF-019 phase 2 |
+| left-out accepted finding | an accepted finding whose sentence changed after the draft, so its fingerprint is not in the draft and it has no draft paragraph; 107 of 132 in TF-019 | TF-019 phase 2 |
+| heat strip | the row of coloured bands in the HTML report with `--density`, one per paragraph, darker where the tic load is higher | TF-019 phase 3 |

@@ -240,6 +240,43 @@ measure, so they stay at low. An earlier pattern for an `as` clause
 with a missing object (`named as the planning documents use`) was
 removed after no real case turned up in any corpus.
 
+## Density
+
+```bash
+python3 ticfinder.py article.md --density
+python3 ticfinder.py posts/*.md --density --html report/
+```
+
+`--density` looks at where findings fall. A paragraph is a run of lines
+of the masked text with no blank line between them, so a list or a table
+counts as one paragraph. A paragraph is dense for a construction when it
+holds two or more of its findings and that many would turn up by chance
+at most 1% of the time in human writing of the same length. The chance
+comes from a Poisson model at the construction's rate in the public spec
+pool. The rates are in `tools/ticfinder-density-rates.json`, written from
+`eval/spec-baseline-2026-11-29.json` by `eval/density.py rates`. At those
+rates one tricolon in a 100-word paragraph is ordinary, and three are
+not.
+
+With the flag, each finding in a dense paragraph is marked `dense`, and
+the report for each file ends with a tic load section. It gives the
+number of dense paragraphs and up to five paragraphs with two or more
+findings, ordered by load: findings over the number expected at the pool
+rate. `--json` adds a `density` field to each finding and a `paragraphs`
+list. The HTML report adds a heat strip with one band per paragraph and
+outlines the findings in dense paragraphs.
+
+The findings and their confidence are the same with the flag as without
+it. Density counts waived findings as well. Waiving a finding leaves the
+dense paragraphs as they were. Three constructions have no pool rate
+and are never dense; the rates file lists the ones that have one.
+
+In the blog edit history, findings in dense paragraphs were rewritten
+more often. Of the findings that were rewritten or kept, all 15 in dense
+paragraphs were rewritten, against 39 of 64 elsewhere (roadmap section
+26). In human specs under 1% of paragraphs are dense; in LLM-written
+specs about 2% are.
+
 ## Working through a document
 
 Rewriting to clear a finding can create another one. Splitting a
@@ -643,6 +680,13 @@ silently. The tool ran fine and simply stopped reporting them.
   `ticfinder_off`.
 - `TRICOLON` and the phrase-list constructions are noisy by design; they are
   rate signals.
+- The `--density` rates come from design and specification documents. Blog
+  drafts run higher for several constructions: `ALTERNATIVE_FRAMING` at
+  about 5.6 times the pool rate and `TRICOLON` at about 2.2 times. More
+  blog paragraphs are then dense than the 1% level suggests, and some of
+  that is the register of a blog, which the test cannot tell apart from
+  LLM drafting. The blog result rests on 25 kept findings measured in the
+  draft.
 - Licensing checks are not implemented. `CORRECTIVE_CONTRAST` cannot yet tell
   you whether X was ever actually claimed earlier in the document. That check
   is the obvious next thing to build and the thing that would most improve
