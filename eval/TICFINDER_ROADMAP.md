@@ -391,8 +391,8 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11 and 14 to 21. Planned: step 12, and the subtree
-mining half of step 13 (step 21 did its density half). The list stays in step
+Done: steps 1 to 11 and 13 to 22. Step 13 was done in two halves:
+density as step 21 and subtree mining as step 22. Planned: step 12. The list stays in step
 order, so the numbers render as written.
 
 1. Drop `harvest.py` into `ticfinder/eval/`, run it, and confirm the
@@ -648,6 +648,21 @@ order, so the numbers render as written.
     and draws a heat strip in the HTML report; without the flag the
     output is byte-identical. The blogs run above the pool rate for
     several constructions, a recorded limit. Results in section 26.
+22. **Subtree mining** (TF-020, the mining half of step 13; 5.5).
+    Done. `eval/mine.py` counts every dependency subtree of 2 to 4
+    words in the spec pool, the author's specs, the LLM corpus and the
+    arXiv bodies, ranks them by G2 on discovery halves and folds
+    near-duplicates. The miner was fixed before any rank was seen. H1
+    fails: no top-100 candidate recovers `zero_object_relative`. Its
+    core shape, `relcl:VERB(<nsubj:NOUN)`, ranks 648 because it also
+    matches every object relative with `that`, and a subtree cannot
+    express a missing word. H2 holds (49 of the top 50 replicate on
+    held-out documents), H3 holds (37 of those 49 rose in arXiv
+    `cs.AR` after LLMs) and H4 holds (37 of 49 not domain). The user
+    chose four groups to take further: semicolon clause joins,
+    `every` and `no` quantifiers, a closing `verb it.` with `its` on a
+    subject, and stacked clauses. No detector was written. Results in
+    section 27.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -665,12 +680,13 @@ is set. 19 went after 18 and set the levels from its LR. 20 went after
 19 and closed the debt rows. Step 13 is split in two. TF-019 (step 21)
 did density (5.4): its null is the spec pool rate, its test set is the
 blog harvest, and the register mismatch is recorded as a limit.
-TF-020 is next and does subtree mining (5.5), the rest of step 13.
-12's blog editing also collects accepted labels for the new
-constructions. Step 13's mining can also
-check whether it finds reduced object relatives without being told, since its
-corpora do not depend on the detector, as long as the miner is not tuned
-toward them.
+TF-020 (step 22) did subtree mining (5.5), the rest of step 13. Its
+blind check did not find reduced object relatives: the miner can only
+describe words that are present, and the zero form is marked by a
+missing `that`. The four candidate groups the user chose go to a later
+task that writes test rows and detectors for them, so they are measured
+by the LR method of step 8 before any level is set. 12's blog editing
+also collects accepted labels for the new constructions.
 
 Technical debt outside the steps is in `planning/PROJECT_STATUS.md`,
 and closed rows are in `planning/CLOSED_TECH_DEBT.md`. TF-018 closed
@@ -4068,3 +4084,130 @@ debt rows were opened (5 and 6). The glossary has new terms.
 
 **Verdict.** H1 to H4 hold. H1 rests on 25 accepted findings measured
 in the draft and should be rechecked on fresh blog labels (debt row 5).
+
+## 27. TF-020 results (2026-11-30)
+
+Step 22: subtree mining (5.5). ticfinder stayed at ec8fbdc (sha256
+b52f0200c5c9) throughout; no detector, phrase list entry, pattern
+name, level or fingerprint changed. The report is
+`eval/mine-2026-11-30.md` and `.json` (`jsoncheck.py` MATCH, 315
+rows, new kind `mine`). Subtree tables, the frozen candidate list and
+a checksum file are under `private/mine/`; the review list with
+example sentences is `private/tf020/review.md`.
+
+### The miner
+
+Fixed in the task file before any rank was seen, and not changed
+after. A node is `dep:POS`, and a closed-class word (determiner,
+preposition, auxiliary, pronoun, conjunction, subordinator, particle,
+punctuation) adds its lemma: `det:DET:every`. A subtree is 2 to 4
+words of one sentence with one root and every other word's head
+inside it. Each child is marked `<` or `>` for before or after its
+head, and children are sorted, so one shape gives one string:
+`ROOT:VERB(>dobj:PRON:it, >punct:PUNCT:.)`. The abstract reading drops
+every lemma and is reported next to the primary one without deciding
+anything.
+
+Each corpus is split in two by a seeded hash of the document id (seed
+20020; the pool within each source). A candidate needs 20 or more
+occurrences in 8 or more LLM discovery documents and an LLM rate above
+the pool's equal-weight rate on the discovery halves. Candidates are
+ranked by G2 and walked from the top; one whose LLM occurrences share
+their root word with a higher representative's in 80% or more of
+cases is folded into it. The top 200 representatives per reading were
+written to `private/mine/candidates.json` before any held-out or arXiv
+number was computed.
+
+Three details the task left open: a candidate can be folded only into a
+representative ranked above it; a finding
+"contains" an occurrence when every word of it is inside the finding
+span; and a construction with no pattern name (`BORROWED_RIGOUR`,
+`LLM_DICTION`) counts as its own pattern for recovery.
+
+### Runs
+
+Each ran at nice 19 on one thread, one after another.
+
+| corpus | documents | words | load at start | time |
+|---|---|---|---|---|
+| spec pool | 602 | 1,812,901 | 3.39 | 1,154 s |
+| author's specs | 36 | 79,702 | 1.11 | 46 s |
+| LLM corpus | 70 | 140,384 | 1.83 | 204 s |
+| arXiv bodies | 1,556 | 8,804,190 | 0.29 | 4,632 s |
+
+Sizes match TF-018. The arXiv figure is bodies only; TF-018's
+9,102,993 includes 298,803 abstract words, and the body words agree
+paper by paper. In the LLM corpus ticfinder's word count equals the
+miner's in every document, and its finding counts match the
+2026-11-29 LR report (37 `zero_object_relative`). Of 2,851 subtrees
+with enough LLM discovery support, 2,210 have a ratio above 1
+(abstract reading: 2,932 of 4,020). Reaching 200 representatives took
+the top 817 (1,370), with 617 (1,170) folded.
+
+### Outcomes
+
+| hypothesis | primary | abstract |
+|---|---|---|
+| H1: top 100 recovers `zero_object_relative` | fails (0) | fails (0) |
+| H1 secondary: `cc_negated_apposition` | not found | not found |
+| H1 secondary: `cc_parallel_sibling` | not found | found, rank 100 |
+| H2: top 50 with held-out lower end above 1 | holds, 49 of 50 | 44 of 50 |
+| H3: replicated top 50 that rose in arXiv | holds, 37 of 49 | 32 of 44 |
+| H4: replicated top 50 not domain | holds, 37 of 49 | 29 of 44 |
+
+**H1 fails, and the reason is structural.** The zero form's core
+shape, a relative-clause verb with a noun subject before it
+(`relcl:VERB(<nsubj:NOUN)`), has LLM support and a ratio of 2.40 but
+ranks 648, and only 6% of its occurrences are zero-form findings: it
+also matches every object relative introduced by `that` or `which`.
+The zero form is defined by the missing relative word, and a subtree
+lists only words that are present. That shape contains 38% of the
+pattern's findings, but only 6% of its own occurrences meet one. The
+subtrees containing more of the findings are generic, such as a subject
+noun with a determiner (49% in the abstract reading), and almost none
+of their occurrences meet a finding. Of the ten patterns with 20 or
+more LLM findings, only `af_rather_than` (rank 153, primary) and
+`cc_parallel_sibling` (rank 100, abstract) are recovered by any of
+the 200 representatives. So the recovery check does fire. A likely
+reason the others are missed, not measured here, is that they span more
+than 4 words or depend on word order and meaning that a dependency
+shape does not record.
+
+**H2 to H4 hold.** The top of the ranking is mostly register and
+layout: noun-headed fragments ending in a full stop, a semicolon before
+the main verb, possessive `'s`, `per`, `at`, `every`, `no`, and
+appositions set off by commas. None overlaps a current ticfinder
+pattern by more than 10% of its occurrences. Of the 12 replicated
+candidates that did not rise in arXiv, several are plain `X is Y`
+sentences that fell there and that the author also uses often. Some
+very common shapes pass H3 with small effects (a verb then a full
+stop rose 1.04, 1.02 to 1.06, on 180,000 occurrences), so the size of
+a rise matters as much as its interval.
+
+### Review and the user's choice
+
+`private/tf020/review.md` lists the 49 replicated top-50 candidates
+with a plain reading, their ratios, the ticfinder pattern each
+overlaps most, and 5 seeded example sentences from the LLM corpus. The
+user chose four groups to name and take further:
+
+- **Semicolon clause joins** (ranks 2, 23): two clauses joined by a
+  semicolon with no linking word. Held-out 8.06 and 10.34; arXiv 2.58
+  and 2.17.
+- **`every` and `no` quantifiers** (ranks 11, 26, 27, 28) on a subject
+  or object. Held-out 6.24 to 11.74; arXiv 1.31 to 1.93; the author's
+  rate for `every` on a subject is 0.
+- **A closing `verb it.`** (rank 25, held-out 16.82, arXiv 1.68) and
+  **`its` on a subject noun** (rank 42, held-out 7.61, arXiv 2.13).
+- **Stacked clauses** (ranks 3, 32, 39, 41, 50): a clause that the
+  parser hangs as a complement of the next one, with no linking word,
+  and a colon in mid-sentence before the full stop. Held-out 4.02 to
+  6.15; arXiv 1.24 to 2.02.
+
+No detector was written. The noun-headed fragments, timing
+prepositions, appositions and number phrases were left as register or
+domain.
+
+**Verdict.** H1 fails; H2, H3 and H4 hold. The miner finds pieces of
+grammar that the LLM corpus overuses and that rose in published
+papers, but it cannot find a construction defined by an absent word.

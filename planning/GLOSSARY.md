@@ -2,7 +2,7 @@
 
 Terms used in the ticfinder roadmap, task files and notes, grouped by
 where they come from. Table 1 holds standard terms. Table 2 holds
-ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-019, which have no
+ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-020, which have no
 meaning outside this project.
 
 ## Table 1. Standard terms, used in their usual sense
@@ -44,6 +44,9 @@ meaning outside this project.
 | light verb | an empty verb that carries an action turned into a noun: "made" in "the write the primitive made" |
 | reduced passive | a passive participle phrase after a noun: "every variable assigned by the loops"; it turns an object relative into a subject relative |
 | complement clause | a `that` clause that gives the content of a noun or verb ("the rule that a defect found is fixed"); it has no gap, so it is not a relative clause |
+| subtree | a few words of one sentence that hang together in the dependency parse: one word at the top and every other word attached to a word in the set |
+| G2 | the log-likelihood ratio: a score for how surprising a count in one corpus is next to the count in another, given their sizes; larger means more unusual |
+| frequent-subtree mining | counting every small subtree in two corpora and listing the ones one side uses far more often, for a person to read |
 
 ## Table 2. Project terms: borrowed words with a ticfinder meaning, defined in CLAUDE.md or the roadmap
 
@@ -67,7 +70,7 @@ meaning outside this project.
 | waiver, stale waiver | a fingerprint the editor marked as acceptable; stale when no current finding matches it | a detector fix can make a waiver stale without invalidating it; `--prune-stale` removes it |
 | all sections, body sections | in TF-005, all four section types together, against the `body` section type alone | the TF-005 `HOLLOW_BOOSTER` ratio 3.31 is body sections; all sections give 2.98 |
 
-## Table 3. Terms from TF-003 to TF-019 with no outside standing
+## Table 3. Terms from TF-003 to TF-020 with no outside standing
 
 | term | meaning | where |
 |---|---|---|
@@ -178,3 +181,12 @@ meaning outside this project.
 | measured in the draft | every labelled blog finding judged by its paragraph in the first committed version, so an edited final is never compared with an unedited draft | TF-019 phase 2 |
 | left-out accepted finding | an accepted finding whose sentence changed after the draft, so its fingerprint is not in the draft and it has no draft paragraph; 107 of 132 in TF-019 | TF-019 phase 2 |
 | heat strip | the row of coloured bands in the HTML report with `--density`, one per paragraph, darker where the tic load is higher | TF-019 phase 3 |
+| node label | how the miner writes one word: its dependency role and part of speech, `nsubj:NOUN`; a small closed-class word such as `the`, `of`, `it` or `;` also carries the word itself, `det:DET:the` | TF-020 |
+| abstract reading | the miner run again with every word left out of the node labels, so `det:DET:the` and `det:DET:a` count as one; reported, never used to decide | TF-020 |
+| discovery half, held-out half | each corpus split in two by a seeded hash of the document id: the ranking is built on the discovery half only, and the held-out half checks it | TF-020 |
+| support (mining) | the minimum a subtree needs to be ranked: 20 uses in 8 or more LLM discovery documents, and more often than in the human specs | TF-020 |
+| representative, folding | walking down the ranking, a subtree whose uses mostly (80%) start at the same word as a higher one's is folded into it; the ones left are representatives, and "top N" counts only them | TF-020 |
+| frozen candidate list | the top 200 representatives per reading, saved before any held-out or arXiv number was computed, so nothing could be tuned toward those results | TF-020 |
+| recovery | a mined subtree recovers a ticfinder pattern when at least half its uses touch one of the pattern's findings and at least a quarter of the findings contain one of its uses | TF-020 |
+| domain flag | set on a mined subtree when the author's pre-LLM specs use it at least half as often as the LLM corpus does, a sign it is hardware-spec writing rather than an LLM habit | TF-020 |
+| replicates (mining) | a candidate's LLM over human rate ratio on the held-out half has a 95% interval entirely above 1 | TF-020 |
