@@ -17,9 +17,12 @@ TF-012).
                table. --json PATH also writes every report row as JSON.
                --sample KEY prints random LLM-corpus findings (console only).
 
-The human side is pinned: the TF-018 spec and author tables in
-private/specs/ and the TF-018 arXiv full tables in private/arxiv/bodies/,
-both written by ticfinder 5c20e24 (sha256 572d579f6330). TF-016 read its
+The human side is pinned: the TF-021 spec and author tables in
+private/specs/ and the TF-021 arXiv full tables in private/arxiv/bodies/,
+both written by ticfinder b62f8c5 (sha256 d35bdf75e9fe). TF-018 read its
+own tables (ticfinder 5c20e24, sha256 572d579f6330), now in
+private/specs-tf021/, private/arxiv/bodies-tf021/ and
+private/llm-specs-tf021/. TF-016 read its
 own tables (ticfinder 4b6204e, sha256 4e1a292ac4ea), now in
 private/specs-tf018/, private/arxiv/bodies-tf018/ and
 private/llm-specs-tf018/. TF-015 read its
@@ -88,17 +91,18 @@ PLACEHOLDER_DIRS = tuple(f"docs/{d}/" for d in (
 WANT_KEPT = (70, 234_602)        # files, raw words (wc -w) at the pin
 
 LLM_SEED = 12012
-# TF-018: the tables the TF-018 reruns wrote (TF-016: 4e1a292ac4ea;
+# TF-021: the tables the TF-021 reruns wrote (TF-018: 572d579f6330;
+# TF-016: 4e1a292ac4ea;
 # TF-015: 0aa23656bb24;
 # TF-012: specs-tf010, bodies-tf010 and f0fc55a44f37)
 POOL_TABLES = AR.ROOT / "private" / "specs"
 ARXIV_TABLES = AR.ROOT / "private" / "arxiv" / "bodies"
-ARXIV_SHA = "572d579f6330"
+ARXIV_SHA = "d35bdf75e9fe"
 POOL_SEED, ARXIV_SEED, DRAWS = 9009, 8008, 2000
 MIN_N = SB.MIN_N
 LR_LEVELS = ("construction", "pattern")
-SPEC_JSON = AR.HERE / "spec-baseline-2026-11-29.json"     # TF-018
-ARXIV_JSON = AR.HERE / "arxiv-bodies-full-2026-11-29.json"
+SPEC_JSON = AR.HERE / "spec-baseline-2026-11-30.json"     # TF-021
+ARXIV_JSON = AR.HERE / "arxiv-bodies-full-2026-11-30.json"
 FLAGGED = "CORRECTIVE_CONTRAST"   # 49% real in the pool (TF-010, TF-011)
 SMALL_N = 50
 
@@ -483,7 +487,7 @@ def logvar(d):
 
 def pin_checks(MB, AX, keys):
     """The rebuilt pool and arXiv bootstraps against the JSON of the
-    reports they pin (TF-018: the 2026-11-29 reruns)."""
+    reports they pin (TF-021: the 2026-11-30 reruns)."""
     out = []
     sj = json.loads(SPEC_JSON.read_text(encoding="utf-8"))
     ok = bad = 0
@@ -576,6 +580,7 @@ def build_rows():
             rows.append(row)
     shrink(rows)
     build_rows.orc = orc_rows(MB, AX, LB)
+    build_rows.heldout = heldout_rows(by, llm, AX)
     return ver, rows, MB, AX, len(llm), int(LB.W.sum()), pin_checks(MB, AX,
                                                                      keys)
 
@@ -625,6 +630,82 @@ def orc_rows(MB, AX, LB):
         r, _, ci = AB.ratio_draws(ra, rb, da, db)
         zt.append(AB.ror_row(a_, b_, r, ci, min(na, nb) >= MIN_N))
     return out, zt
+
+
+# TF-021: the constructions built from the TF-020 mined groups, every
+# pattern listed (semicolon_join is its construction's only pattern)
+HELDOUT_ROWS = [
+    ("construction", "SEMICOLON_JOIN"),
+    ("pattern", "SEMICOLON_JOIN|semicolon_join"),
+    ("construction", "ABSOLUTE_QUANTIFIER"),
+    ("pattern", "ABSOLUTE_QUANTIFIER|every_subject"),
+    ("pattern", "ABSOLUTE_QUANTIFIER|every_object"),
+    ("pattern", "ABSOLUTE_QUANTIFIER|no_subject"),
+    ("pattern", "ABSOLUTE_QUANTIFIER|no_object"),
+    ("construction", "PRONOUN_REFERENCE"),
+    ("pattern", "PRONOUN_REFERENCE|closing_it"),
+    ("pattern", "PRONOUN_REFERENCE|its_subject"),
+]
+
+
+def heldout_rows(by, llm, AX):
+    """TF-021: the LR on the held-out halves of the TF-020 split
+    (`mine.split_of()`, seed 20020): the LLM held-out half over the
+    equal-weight mean of the five pool sources' held-out halves. Bootstrap
+    over documents as `mine.py` draws it: one generator seeded 20020, 2,000
+    draws, the LLM half first and then the sources in pool order, each
+    half's documents sorted by id. Every row is listed; an LR needs MIN_N
+    findings on both sides. The arXiv column is the post over pre ratio of
+    the pinned full run, all sections."""
+    import numpy as np
+    import mine as M
+    C = next(b for b in BANDS if b[0] == "C")
+
+    def half(rows):
+        sp = M.split_of([r["id"] for r in rows])
+        return sorted((r for r in rows if sp[r["id"]] == "held-out"),
+                      key=lambda r: r["id"])
+
+    hl = half(llm)
+    hp = {s: half(by[s]) for s in SB.SOURCES}
+    rng = np.random.default_rng(M.SEED)
+    mats = {"llm": M.boot_weights(len(hl), rng)}
+    for s in SB.SOURCES:
+        mats[s] = M.boot_weights(len(hp[s]), rng)
+    assert mats["llm"].shape[0] == DRAWS
+
+    def side(rows, m, lvl, k):
+        c = np.array([r["counts"].get(lvl, {}).get(k, 0) for r in rows],
+                     dtype=float)
+        w = np.array([r["words"] for r in rows], dtype=float)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            d = (m @ c) / (m @ w) * 1000
+        return c, w, d
+
+    out = []
+    for lvl, k in HELDOUT_ROWS:
+        c, w, d = side(hl, mats["llm"], lvl, k)
+        L = {"n": int(c.sum()), "docs": int((c > 0).sum()),
+             "rate": c.sum() / w.sum() * 1000, "ci": AB.pct(d), "draws": d}
+        srcs = [side(hp[s], mats[s], lvl, k) for s in SB.SOURCES]
+        pd = np.mean([x[2] for x in srcs], axis=0)
+        P = {"n": int(sum(x[0].sum() for x in srcs)),
+             "rate": float(np.mean([x[0].sum() / x[1].sum() * 1000
+                                    for x in srcs])),
+             "ci": AB.pct(pd), "draws": pd}
+        row = {"level": lvl, "key": k, "llm": L, "pool": P,
+               "halves": {"llm": len(hl),
+                          **{s: len(hp[s]) for s in SB.SOURCES}}}
+        if L["n"] >= MIN_N and P["n"] >= MIN_N:
+            row["lr"], row["lr_ci"] = SB.ratio(L["rate"], P["rate"],
+                                               L["draws"], P["draws"])
+            row["band_c"] = band(row, *C[1:])
+        a = AX.stat("all", lvl, k)
+        row["ax_n"] = (a["o"]["pre"]["n"], a["o"]["post"]["n"])
+        if min(row["ax_n"]) >= MIN_N:
+            row["ax"], row["ax_ci"] = a["ratio"], a["ratio_ci"]
+        out.append(row)
+    return out
 
 
 def shrink(rows):
@@ -765,6 +846,11 @@ def cmd_analyse(args):
               f"{r.get('band_c', 'too few'):>7}")
     for j in zt:
         print("  " + AB.zt_line(j))
+    print("\nTF-021 held-out rows (LR over the pool, set C band):")
+    for r in build_rows.heldout:
+        print(f"  {r['key'][:52]:52s} LLM {r['llm']['n']:4d} pool "
+              f"{r['pool']['n']:4d} LR {lr_cell(r):>22} "
+              f"{r.get('band_c', 'too few'):>7}")
     if args.report:
         write_report(args, ver, rows, nfiles, words, checks)
 
@@ -885,6 +971,13 @@ CURRENT = {
     "OBJECT_RELATIVE|that_object_relative": ("low", ""),
     "OBJECT_RELATIVE|aux_object_relative": ("low", ""),
     "TRAILING_LIGHT_VERB": ("low", ""),
+    # TF-021: the mined constructions, declared at low
+    **{k: ("low", "") for k in (
+        "SEMICOLON_JOIN", "SEMICOLON_JOIN|semicolon_join",
+        "ABSOLUTE_QUANTIFIER", "ABSOLUTE_QUANTIFIER|every_subject",
+        "ABSOLUTE_QUANTIFIER|every_object", "ABSOLUTE_QUANTIFIER|no_subject",
+        "ABSOLUTE_QUANTIFIER|no_object", "PRONOUN_REFERENCE",
+        "PRONOUN_REFERENCE|closing_it", "PRONOUN_REFERENCE|its_subject")},
 }
 # Candidate cut sets over the raw LR (the user chose raw over shrunk).
 # (name, statistic, med from, high from); below med is low.
@@ -1139,6 +1232,7 @@ def write_report(args, ver, rows, nfiles, words, checks):
                               for k, a, v in ch) if ch else "") + ".")
         p("")
     orc_report(p, J)
+    heldout_report(p, J)
     out_path.write_text("\n".join(L), encoding="utf-8")
     print(f"wrote {out_path}", file=sys.stderr)
     if args.json:
@@ -1252,6 +1346,52 @@ def orc_report(p, J):
         if j["table"] != "Zero to that ratio":
             J.append(j)
             p(AB.zt_line(j))
+    p("")
+
+
+def heldout_report(p, J):
+    """TF-021: the held-out LRs of the mined constructions."""
+    rows = build_rows.heldout
+    h = rows[0]["halves"]
+    p("## Held-out LRs for the mined constructions")
+    p("")
+    p("TF-021 rows: the three constructions built from the TF-020 mined "
+      "groups and every pattern of each. The LR is the rate on the held-out "
+      "half of the LLM corpus over the equal-weight rate of the held-out "
+      "halves of the five pool sources, split by `mine.split_of()` (seed "
+      f"20020): {h['llm']} LLM files and "
+      + ", ".join(f"{h[s]} {SB.NAMES[s]}" for s in SB.SOURCES)
+      + ". The interval is a bootstrap over documents as `mine.py` draws "
+      f"it (seed 20020, {DRAWS} draws). An LR needs {MIN_N} findings on "
+      "both sides (`too few` otherwise), and so does the arXiv ratio, the "
+      "post over pre ratio on whole papers, all sections. The last column "
+      "is the band set C would give. Whole-corpus LRs for these rows are "
+      "in the tables above.")
+    p("")
+    p("| row | LLM n | LLM rate (95% CI) | pool n | pool rate (95% CI) | "
+      "LR (95% CI) | interval | arXiv post over pre (95% CI) | set C |")
+    p("|---|---|---|---|---|---|---|---|---|")
+    for r in rows:
+        L_, P_ = r["llm"], r["pool"]
+        J.append({"table": "Held-out LRs for the mined constructions",
+                  "level": r["level"], "key": r["key"],
+                  **AR.split_key(r["level"], r["key"]),
+                  "llm": SB.jrate(L_["rate"], L_["ci"], n=L_["n"],
+                                  documents=L_["docs"]),
+                  "pool": SB.jrate(P_["rate"], P_["ci"], n=P_["n"]),
+                  "halves": r["halves"],
+                  "lr": AR.jnum(r.get("lr")),
+                  "lr_lo": AR.jnum(r["lr_ci"][0]) if "lr" in r else None,
+                  "lr_hi": AR.jnum(r["lr_ci"][1]) if "lr" in r else None,
+                  "interval": interval(r["lr_ci"]) if "lr" in r else None,
+                  "arxiv": {"pre_n": r["ax_n"][0], "post_n": r["ax_n"][1],
+                            "ratio": AR.jnum(r.get("ax")),
+                            "lo": AR.jnum(r["ax_ci"][0]) if "ax" in r
+                            else None,
+                            "hi": AR.jnum(r["ax_ci"][1]) if "ax" in r
+                            else None},
+                  "band_c": r.get("band_c")})
+        p(render_orc(J[-1]))
     p("")
 
 

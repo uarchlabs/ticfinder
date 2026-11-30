@@ -14,7 +14,8 @@ Handles the "arxiv-rates" (TF-004), "arxiv-bodies" (TF-005 pilot and
 TF-008 full run), "spec-baseline" (TF-009), "llm-lr" (TF-012),
 "density" (TF-019) and "mine" (TF-020) kinds,
 and in any of them the TF-015 rows: the zero to `that` ratio, its ratio
-of ratios, and the LR rows for object relatives and light verbs. The
+of ratios, and the LR rows for object relatives and light verbs, and
+the TF-021 held-out LR rows, which render the same way. The
 harvest summary has a different row shape and is not covered.
 """
 import json
@@ -202,7 +203,8 @@ def render(kind, r, j=None):
         return render_mine(r)
     if t.startswith("Zero to that ratio"):
         return render_zt(r)
-    if t == "Object relatives and light verbs: LRs":
+    if t in ("Object relatives and light verbs: LRs",
+             "Held-out LRs for the mined constructions"):   # TF-021
         return render_orc_llm(r)
     if kind == "llm-lr":
         return render_llm(r, j["bands"])

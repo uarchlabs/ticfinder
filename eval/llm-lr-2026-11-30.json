@@ -1,0 +1,2695 @@
+{
+ "schema": 1,
+ "kind": "llm-lr",
+ "tf_commit": "b62f8c5",
+ "tf_sha256": "d35bdf75e9fe",
+ "generated": "2026-11-30",
+ "report": "llm-lr-2026-11-30.md",
+ "min_n": 20,
+ "pool_used": "equal",
+ "corpus_pin": "f88a61bd8062c1bde7bd9b6d3c4d51fec42f531a",
+ "analysed_as": ".txt",
+ "bootstrap": {
+  "draws": 2000,
+  "seed": 12012,
+  "pool_seed": 9009,
+  "arxiv_seed": 8008,
+  "interval": "percentile 95%, nearest rank for ratios; LR draws pair the LLM and pool draws by index"
+ },
+ "sample": {
+  "files": 70,
+  "words": 140384,
+  "raw_words": 234602,
+  "masked_share_median": 27.66,
+  "masked_share_over_40": 26
+ },
+ "prior": {
+  "rows": 22,
+  "tau2": 1.748,
+  "mean_offset": 0.6907
+ },
+ "pin_checks": [
+  "pool equal-weight rows equal to spec-baseline-2026-11-30.json: 52 of 52",
+  "arXiv all-section ratio rows equal to arxiv-bodies-full-2026-11-30.json: 57 of 57"
+ ],
+ "bands": [
+  {
+   "set": "A",
+   "statistic": "lr",
+   "med": 1.5,
+   "high": 3.0
+  },
+  {
+   "set": "B",
+   "statistic": "lr",
+   "med": 1.25,
+   "high": 2.0
+  },
+  {
+   "set": "C",
+   "statistic": "lo",
+   "med": 1.0,
+   "high": 3.0
+  }
+ ],
+ "note": "LR = LLM rate over the equal-weight pool rate",
+ "rows": [
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "SEMICOLON_JOIN",
+   "construction": "SEMICOLON_JOIN",
+   "llm": {
+    "n": 583,
+    "documents": 63,
+    "rate": 4.153,
+    "rate_lo": 3.782,
+    "rate_hi": 4.529
+   },
+   "pool": {
+    "n": 834,
+    "rate": 0.414,
+    "rate_lo": 0.3526,
+    "rate_hi": 0.4779
+   },
+   "lr": 10.03,
+   "lr_lo": 8.441,
+   "lr_hi": 12.02,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 1127,
+    "post_n": 2646,
+    "ratio": 3.051,
+    "lo": 2.486,
+    "hi": 3.744
+   },
+   "lr_shrunk": 9.974,
+   "w": 0.9953,
+   "author": {
+    "n": 17
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "PRONOUN_REFERENCE",
+   "construction": "PRONOUN_REFERENCE",
+   "llm": {
+    "n": 174,
+    "documents": 44,
+    "rate": 1.239,
+    "rate_lo": 0.9895,
+    "rate_hi": 1.528
+   },
+   "pool": {
+    "n": 233,
+    "rate": 0.1288,
+    "rate_lo": 0.1018,
+    "rate_hi": 0.1576
+   },
+   "lr": 9.626,
+   "lr_lo": 7.087,
+   "lr_hi": 13.15,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 842,
+    "post_n": 1419,
+    "ratio": 2.19,
+    "lo": 1.918,
+    "hi": 2.4852
+   },
+   "lr_shrunk": 9.4349,
+   "w": 0.9865,
+   "author": {
+    "n": 4
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "ABSOLUTE_QUANTIFIER",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "llm": {
+    "n": 695,
+    "documents": 64,
+    "rate": 4.951,
+    "rate_lo": 4.365,
+    "rate_hi": 5.501
+   },
+   "pool": {
+    "n": 1127,
+    "rate": 0.6331,
+    "rate_lo": 0.5511,
+    "rate_hi": 0.7005
+   },
+   "lr": 7.819,
+   "lr_lo": 6.6646,
+   "lr_hi": 9.342,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 2243,
+    "post_n": 2570,
+    "ratio": 1.489,
+    "lo": 1.272,
+    "hi": 1.7446
+   },
+   "lr_shrunk": 7.7654,
+   "w": 0.9958,
+   "author": {
+    "n": 34
+   },
+   "lr_author": 11.61,
+   "lr_author_lo": 7.68,
+   "lr_author_hi": 30.24,
+   "flag": ""
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "OBJECT_RELATIVE",
+   "construction": "OBJECT_RELATIVE",
+   "llm": {
+    "n": 48,
+    "documents": 21,
+    "rate": 0.3419,
+    "rate_lo": 0.2091,
+    "rate_hi": 0.4702
+   },
+   "pool": {
+    "n": 93,
+    "rate": 0.04882,
+    "rate_lo": 0.0357,
+    "rate_hi": 0.061
+   },
+   "lr": 7.004,
+   "lr_lo": 4.259,
+   "lr_hi": 10.851,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 231,
+    "post_n": 205,
+    "ratio": 1.153,
+    "lo": 0.8102,
+    "hi": 1.581
+   },
+   "lr_shrunk": 6.611,
+   "w": 0.968,
+   "author": {
+    "n": 3
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "CORRECTIVE_CONTRAST",
+   "construction": "CORRECTIVE_CONTRAST",
+   "llm": {
+    "n": 270,
+    "documents": 53,
+    "rate": 1.923,
+    "rate_lo": 1.591,
+    "rate_hi": 2.291
+   },
+   "pool": {
+    "n": 473,
+    "rate": 0.2913,
+    "rate_lo": 0.2569,
+    "rate_hi": 0.3301
+   },
+   "lr": 6.602,
+   "lr_lo": 5.257,
+   "lr_hi": 8.239,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 749,
+    "post_n": 1042,
+    "ratio": 1.808,
+    "lo": 1.544,
+    "hi": 2.101
+   },
+   "lr_shrunk": 6.539,
+   "w": 0.9926,
+   "author": {
+    "n": 14
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": "precision"
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "BORROWED_RIGOUR",
+   "construction": "BORROWED_RIGOUR",
+   "llm": {
+    "n": 56,
+    "documents": 17,
+    "rate": 0.3989,
+    "rate_lo": 0.2069,
+    "rate_hi": 0.6313
+   },
+   "pool": {
+    "n": 244,
+    "rate": 0.1714,
+    "rate_lo": 0.126,
+    "rate_hi": 0.2272
+   },
+   "lr": 2.328,
+   "lr_lo": 1.164,
+   "lr_hi": 4.034,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 1270,
+    "post_n": 1129,
+    "ratio": 1.155,
+    "lo": 0.9894,
+    "hi": 1.355
+   },
+   "lr_shrunk": 2.239,
+   "w": 0.9446,
+   "author": {
+    "n": 6
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": "vocabulary"
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "TRICOLON",
+   "construction": "TRICOLON",
+   "llm": {
+    "n": 806,
+    "documents": 61,
+    "rate": 5.741,
+    "rate_lo": 5.2745,
+    "rate_hi": 6.262
+   },
+   "pool": {
+    "n": 4569,
+    "rate": 2.831,
+    "rate_lo": 2.666,
+    "rate_hi": 2.993
+   },
+   "lr": 2.028,
+   "lr_lo": 1.836,
+   "lr_hi": 2.254,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 16115,
+    "post_n": 17575,
+    "ratio": 1.417,
+    "lo": 1.338,
+    "hi": 1.5
+   },
+   "lr_shrunk": 2.027,
+   "w": 0.9984,
+   "author": {
+    "n": 271
+   },
+   "lr_author": 1.689,
+   "lr_author_lo": 1.407,
+   "lr_author_hi": 2.09,
+   "flag": ""
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "ALTERNATIVE_FRAMING",
+   "construction": "ALTERNATIVE_FRAMING",
+   "llm": {
+    "n": 109,
+    "documents": 28,
+    "rate": 0.7764,
+    "rate_lo": 0.5549,
+    "rate_hi": 0.9846
+   },
+   "pool": {
+    "n": 933,
+    "rate": 0.6475,
+    "rate_lo": 0.5824,
+    "rate_hi": 0.7156
+   },
+   "lr": 1.199,
+   "lr_lo": 0.83,
+   "lr_hi": 1.559,
+   "interval": "spans 1",
+   "arxiv": {
+    "pre_n": 1491,
+    "post_n": 2697,
+    "ratio": 2.351,
+    "lo": 2.105,
+    "hi": 2.636
+   },
+   "lr_shrunk": 1.211,
+   "w": 0.986,
+   "author": {
+    "n": 20
+   },
+   "lr_author": 3.094,
+   "lr_author_lo": 1.812,
+   "lr_author_hi": 5.9147,
+   "flag": ""
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "EMPHATIC_REFLEXIVE",
+   "construction": "EMPHATIC_REFLEXIVE",
+   "llm": {
+    "n": 39,
+    "documents": 24,
+    "rate": 0.2778,
+    "rate_lo": 0.1926,
+    "rate_hi": 0.3699
+   },
+   "pool": {
+    "n": 576,
+    "rate": 0.3171,
+    "rate_lo": 0.278,
+    "rate_hi": 0.3574
+   },
+   "lr": 0.8762,
+   "lr_lo": 0.6016,
+   "lr_hi": 1.179,
+   "interval": "spans 1",
+   "arxiv": {
+    "pre_n": 592,
+    "post_n": 540,
+    "ratio": 1.185,
+    "lo": 0.991,
+    "hi": 1.422
+   },
+   "lr_shrunk": 0.8808,
+   "w": 0.9827,
+   "author": {
+    "n": 0
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "PARTICIPIAL_TAIL",
+   "construction": "PARTICIPIAL_TAIL",
+   "llm": {
+    "n": 54,
+    "documents": 28,
+    "rate": 0.3847,
+    "rate_lo": 0.2619,
+    "rate_hi": 0.5161
+   },
+   "pool": {
+    "n": 1182,
+    "rate": 0.7125,
+    "rate_lo": 0.642,
+    "rate_hi": 0.7912
+   },
+   "lr": 0.5398,
+   "lr_lo": 0.364,
+   "lr_hi": 0.7448,
+   "interval": "below 1",
+   "arxiv": {
+    "pre_n": 6296,
+    "post_n": 16997,
+    "ratio": 3.508,
+    "lo": 3.247,
+    "hi": 3.824
+   },
+   "lr_shrunk": 0.5591,
+   "w": 0.9813,
+   "author": {
+    "n": 66
+   },
+   "lr_author": 0.4645,
+   "lr_author_lo": 0.2709,
+   "lr_author_hi": 0.7646,
+   "flag": ""
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "ABSTRACT_ADVERB",
+   "construction": "ABSTRACT_ADVERB",
+   "llm": {
+    "n": 40,
+    "documents": 21,
+    "rate": 0.2849,
+    "rate_lo": 0.1623,
+    "rate_hi": 0.4409
+   },
+   "pool": {
+    "n": 947,
+    "rate": 0.6318,
+    "rate_lo": 0.5583,
+    "rate_hi": 0.703
+   },
+   "lr": 0.451,
+   "lr_lo": 0.252,
+   "lr_hi": 0.7083,
+   "interval": "below 1",
+   "arxiv": {
+    "pre_n": 2662,
+    "post_n": 3125,
+    "ratio": 1.526,
+    "lo": 1.39,
+    "hi": 1.677
+   },
+   "lr_shrunk": 0.472,
+   "w": 0.9626,
+   "author": {
+    "n": 32
+   },
+   "lr_author": 0.7097,
+   "lr_author_lo": 0.3449,
+   "lr_author_hi": 1.375,
+   "flag": "vocabulary"
+  },
+  {
+   "table": "LRs: construction",
+   "level": "construction",
+   "key": "LLM_DICTION",
+   "construction": "LLM_DICTION",
+   "llm": {
+    "n": 32,
+    "documents": 10,
+    "rate": 0.2279,
+    "rate_lo": 0.0445,
+    "rate_hi": 0.581
+   },
+   "pool": {
+    "n": 1058,
+    "rate": 0.6217,
+    "rate_lo": 0.5124,
+    "rate_hi": 0.7492
+   },
+   "lr": 0.3667,
+   "lr_lo": 0.07123,
+   "lr_hi": 0.9376,
+   "interval": "below 1",
+   "arxiv": {
+    "pre_n": 7283,
+    "post_n": 7684,
+    "ratio": 1.371,
+    "lo": 1.249,
+    "hi": 1.501
+   },
+   "lr_shrunk": 0.4996,
+   "w": 0.7655,
+   "author": {
+    "n": 36
+   },
+   "lr_author": 0.5047,
+   "lr_author_lo": 0.08447,
+   "lr_author_hi": 1.712,
+   "flag": "vocabulary"
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "PRONOUN_REFERENCE|closing_it",
+   "construction": "PRONOUN_REFERENCE",
+   "pattern": "closing_it",
+   "llm": {
+    "n": 48,
+    "documents": 26,
+    "rate": 0.3419,
+    "rate_lo": 0.2345,
+    "rate_hi": 0.4705
+   },
+   "pool": {
+    "n": 20,
+    "rate": 0.007828,
+    "rate_lo": 0.003735,
+    "rate_hi": 0.01225
+   },
+   "lr": 43.68,
+   "lr_lo": 24.26,
+   "lr_hi": 97.4,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 10,
+    "post_n": 22,
+    "ratio": null,
+    "lo": null,
+    "hi": null
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 1
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "CORRECTIVE_CONTRAST|cc_negated_apposition",
+   "construction": "CORRECTIVE_CONTRAST",
+   "pattern": "cc_negated_apposition",
+   "llm": {
+    "n": 213,
+    "documents": 47,
+    "rate": 1.517,
+    "rate_lo": 1.24,
+    "rate_hi": 1.823
+   },
+   "pool": {
+    "n": 132,
+    "rate": 0.07752,
+    "rate_lo": 0.06187,
+    "rate_hi": 0.09487
+   },
+   "lr": 19.57,
+   "lr_lo": 14.68,
+   "lr_hi": 26.18,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 78,
+    "post_n": 301,
+    "ratio": 5.015,
+    "lo": 3.477,
+    "hi": 7.092
+   },
+   "lr_shrunk": 19.25,
+   "w": 0.9876,
+   "author": {
+    "n": 4
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": "precision"
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "OBJECT_RELATIVE|zero_object_relative",
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "zero_object_relative",
+   "llm": {
+    "n": 37,
+    "documents": 17,
+    "rate": 0.2636,
+    "rate_lo": 0.1537,
+    "rate_hi": 0.3753
+   },
+   "pool": {
+    "n": 32,
+    "rate": 0.01841,
+    "rate_lo": 0.01073,
+    "rate_hi": 0.02656
+   },
+   "lr": 14.32,
+   "lr_lo": 7.427,
+   "lr_hi": 27.9,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 52,
+    "post_n": 101,
+    "ratio": 2.524,
+    "lo": 1.513,
+    "hi": 4.101
+   },
+   "lr_shrunk": 12.96,
+   "w": 0.9426,
+   "author": {
+    "n": 1
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "ABSOLUTE_QUANTIFIER|every_subject",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "every_subject",
+   "llm": {
+    "n": 93,
+    "documents": 32,
+    "rate": 0.6625,
+    "rate_lo": 0.4568,
+    "rate_hi": 0.9065
+   },
+   "pool": {
+    "n": 91,
+    "rate": 0.05966,
+    "rate_lo": 0.03989,
+    "rate_hi": 0.08412
+   },
+   "lr": 11.1,
+   "lr_lo": 6.662,
+   "lr_hi": 18.24,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 305,
+    "post_n": 451,
+    "ratio": 1.922,
+    "lo": 1.472,
+    "hi": 2.481
+   },
+   "lr_shrunk": 10.41,
+   "w": 0.9632,
+   "author": {
+    "n": 0
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "CORRECTIVE_CONTRAST|cc_parallel_sibling",
+   "construction": "CORRECTIVE_CONTRAST",
+   "pattern": "cc_parallel_sibling",
+   "llm": {
+    "n": 41,
+    "documents": 26,
+    "rate": 0.2921,
+    "rate_lo": 0.2033,
+    "rate_hi": 0.3884
+   },
+   "pool": {
+    "n": 37,
+    "rate": 0.02967,
+    "rate_lo": 0.01825,
+    "rate_hi": 0.0422
+   },
+   "lr": 9.844,
+   "lr_lo": 5.778,
+   "lr_hi": 17.047,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 44,
+    "post_n": 77,
+    "ratio": 2.274,
+    "lo": 1.455,
+    "hi": 3.553
+   },
+   "lr_shrunk": 9.278,
+   "w": 0.9596,
+   "author": {
+    "n": 3
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": "precision"
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "ABSOLUTE_QUANTIFIER|no_subject",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "no_subject",
+   "llm": {
+    "n": 147,
+    "documents": 43,
+    "rate": 1.047,
+    "rate_lo": 0.8241,
+    "rate_hi": 1.301
+   },
+   "pool": {
+    "n": 204,
+    "rate": 0.1102,
+    "rate_lo": 0.08453,
+    "rate_hi": 0.1303
+   },
+   "lr": 9.502,
+   "lr_lo": 7.157,
+   "lr_hi": 13.42,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 343,
+    "post_n": 437,
+    "ratio": 1.656,
+    "lo": 1.33,
+    "hi": 2.043
+   },
+   "lr_shrunk": 9.264,
+   "w": 0.9855,
+   "author": {
+    "n": 10
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "ABSOLUTE_QUANTIFIER|every_object",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "every_object",
+   "llm": {
+    "n": 170,
+    "documents": 37,
+    "rate": 1.211,
+    "rate_lo": 0.9501,
+    "rate_hi": 1.45
+   },
+   "pool": {
+    "n": 218,
+    "rate": 0.1568,
+    "rate_lo": 0.1228,
+    "rate_hi": 0.1973
+   },
+   "lr": 7.721,
+   "lr_lo": 5.602,
+   "lr_hi": 10.51,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 982,
+    "post_n": 992,
+    "ratio": 1.313,
+    "lo": 1.07,
+    "hi": 1.593
+   },
+   "lr_shrunk": 7.519,
+   "w": 0.98503,
+   "author": {
+    "n": 2
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "PRONOUN_REFERENCE|its_subject",
+   "construction": "PRONOUN_REFERENCE",
+   "pattern": "its_subject",
+   "llm": {
+    "n": 126,
+    "documents": 36,
+    "rate": 0.8975,
+    "rate_lo": 0.6916,
+    "rate_hi": 1.137
+   },
+   "pool": {
+    "n": 213,
+    "rate": 0.1209,
+    "rate_lo": 0.09427,
+    "rate_hi": 0.1494
+   },
+   "lr": 7.422,
+   "lr_lo": 5.312,
+   "lr_hi": 10.56,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 832,
+    "post_n": 1397,
+    "ratio": 2.182,
+    "lo": 1.91,
+    "hi": 2.477
+   },
+   "lr_shrunk": 7.264,
+   "w": 0.9825,
+   "author": {
+    "n": 3
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "ABSOLUTE_QUANTIFIER|no_object",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "no_object",
+   "llm": {
+    "n": 285,
+    "documents": 54,
+    "rate": 2.03,
+    "rate_lo": 1.679,
+    "rate_hi": 2.42
+   },
+   "pool": {
+    "n": 614,
+    "rate": 0.3064,
+    "rate_lo": 0.2595,
+    "rate_hi": 0.3452
+   },
+   "lr": 6.625,
+   "lr_lo": 5.323,
+   "lr_hi": 8.47,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 613,
+    "post_n": 690,
+    "ratio": 1.463,
+    "lo": 1.228,
+    "hi": 1.734
+   },
+   "lr_shrunk": 6.544,
+   "w": 0.9919,
+   "author": {
+    "n": 22
+   },
+   "lr_author": 7.3548,
+   "lr_author_lo": 4.711,
+   "lr_author_hi": 16.45,
+   "flag": ""
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "ALTERNATIVE_FRAMING|af_rather_than",
+   "construction": "ALTERNATIVE_FRAMING",
+   "pattern": "af_rather_than",
+   "llm": {
+    "n": 103,
+    "documents": 27,
+    "rate": 0.7337,
+    "rate_lo": 0.5172,
+    "rate_hi": 0.9372
+   },
+   "pool": {
+    "n": 476,
+    "rate": 0.3244,
+    "rate_lo": 0.2705,
+    "rate_hi": 0.3825
+   },
+   "lr": 2.262,
+   "lr_lo": 1.518,
+   "lr_hi": 3.049,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 509,
+    "post_n": 2045,
+    "ratio": 5.221,
+    "lo": 4.37,
+    "hi": 6.233
+   },
+   "lr_shrunk": 2.2950001,
+   "w": 0.9826,
+   "author": {
+    "n": 19
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "LRs: pattern",
+   "level": "pattern",
+   "key": "TRICOLON|tricolon",
+   "construction": "TRICOLON",
+   "pattern": "tricolon",
+   "llm": {
+    "n": 805,
+    "documents": 61,
+    "rate": 5.734,
+    "rate_lo": 5.268,
+    "rate_hi": 6.258
+   },
+   "pool": {
+    "n": 4563,
+    "rate": 2.829,
+    "rate_lo": 2.664,
+    "rate_hi": 2.992
+   },
+   "lr": 2.027,
+   "lr_lo": 1.834,
+   "lr_hi": 2.2501,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 16112,
+    "post_n": 17573,
+    "ratio": 1.417,
+    "lo": 1.338,
+    "hi": 1.5
+   },
+   "lr_shrunk": 2.026,
+   "w": 0.9984,
+   "author": {
+    "n": 271
+   },
+   "lr_author": 1.686,
+   "lr_author_lo": 1.403,
+   "lr_author_hi": 2.087,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "construction",
+   "key": "CLOSER",
+   "construction": "CLOSER",
+   "llm": {
+    "n": 0,
+    "documents": 0,
+    "rate": 0.0,
+    "rate_lo": 0.0,
+    "rate_hi": 0.0
+   },
+   "pool": {
+    "n": 56,
+    "rate": 0.0315,
+    "rate_lo": 0.02209,
+    "rate_hi": 0.04289
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 346,
+    "post_n": 307,
+    "ratio": 1.153,
+    "lo": 0.9415,
+    "hi": 1.394
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 4
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "construction",
+   "key": "CONSULTANT_REGISTER",
+   "construction": "CONSULTANT_REGISTER",
+   "llm": {
+    "n": 1,
+    "documents": 1,
+    "rate": 0.007123,
+    "rate_lo": 0.0,
+    "rate_hi": 0.02245
+   },
+   "pool": {
+    "n": 258,
+    "rate": 0.1508,
+    "rate_lo": 0.1206,
+    "rate_hi": 0.1898
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 4267,
+    "post_n": 4803,
+    "ratio": 1.463,
+    "lo": 1.3054,
+    "hi": 1.6501
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 11
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "construction",
+   "key": "EMPTY_FRAME",
+   "construction": "EMPTY_FRAME",
+   "llm": {
+    "n": 0,
+    "documents": 0,
+    "rate": 0.0,
+    "rate_lo": 0.0,
+    "rate_hi": 0.0
+   },
+   "pool": {
+    "n": 180,
+    "rate": 0.1098,
+    "rate_lo": 0.08042,
+    "rate_hi": 0.1472
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 436,
+    "post_n": 208,
+    "ratio": 0.62,
+    "lo": 0.4986,
+    "hi": 0.7685
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 0
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "construction",
+   "key": "EM_DASH",
+   "construction": "EM_DASH",
+   "llm": {
+    "n": 0,
+    "documents": 0,
+    "rate": 0.0,
+    "rate_lo": 0.0,
+    "rate_hi": 0.0
+   },
+   "pool": {
+    "n": 139,
+    "rate": 0.1275,
+    "rate_lo": 0.08422,
+    "rate_hi": 0.1773
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 771,
+    "post_n": 3751,
+    "ratio": 6.322,
+    "lo": 4.611,
+    "hi": 8.961
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 133
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "construction",
+   "key": "FRAME_MARKER",
+   "construction": "FRAME_MARKER",
+   "llm": {
+    "n": 0,
+    "documents": 0,
+    "rate": 0.0,
+    "rate_lo": 0.0,
+    "rate_hi": 0.0
+   },
+   "pool": {
+    "n": 106,
+    "rate": 0.06069,
+    "rate_lo": 0.0467,
+    "rate_hi": 0.07728
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 335,
+    "post_n": 172,
+    "ratio": 0.6672,
+    "lo": 0.5256,
+    "hi": 0.8391
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 0
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "construction",
+   "key": "GAPPED_ANTITHESIS",
+   "construction": "GAPPED_ANTITHESIS",
+   "llm": {
+    "n": 2,
+    "documents": 2,
+    "rate": 0.01425,
+    "rate_lo": 0.0,
+    "rate_hi": 0.03535
+   },
+   "pool": {
+    "n": 36,
+    "rate": 0.02427,
+    "rate_lo": 0.0118,
+    "rate_hi": 0.03991
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 81,
+    "post_n": 71,
+    "ratio": 1.139,
+    "lo": 0.8036,
+    "hi": 1.554
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 4
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "construction",
+   "key": "HEDGE_STACK",
+   "construction": "HEDGE_STACK",
+   "llm": {
+    "n": 1,
+    "documents": 1,
+    "rate": 0.007123,
+    "rate_lo": 0.0,
+    "rate_hi": 0.02245
+   },
+   "pool": {
+    "n": 79,
+    "rate": 0.04597,
+    "rate_lo": 0.03099,
+    "rate_hi": 0.06278
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 62,
+    "post_n": 23,
+    "ratio": 0.4821,
+    "lo": 0.2711,
+    "hi": 0.8387
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 1
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "construction",
+   "key": "HOLLOW_BOOSTER",
+   "construction": "HOLLOW_BOOSTER",
+   "llm": {
+    "n": 0,
+    "documents": 0,
+    "rate": 0.0,
+    "rate_lo": 0.0,
+    "rate_hi": 0.0
+   },
+   "pool": {
+    "n": 51,
+    "rate": 0.03876,
+    "rate_lo": 0.02525,
+    "rate_hi": 0.05202
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 240,
+    "post_n": 598,
+    "ratio": 3.238,
+    "lo": 2.685,
+    "hi": 3.961
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 0
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "construction",
+   "key": "VAGUE_QUANTIFIER",
+   "construction": "VAGUE_QUANTIFIER",
+   "llm": {
+    "n": 0,
+    "documents": 0,
+    "rate": 0.0,
+    "rate_lo": 0.0,
+    "rate_hi": 0.0
+   },
+   "pool": {
+    "n": 113,
+    "rate": 0.06087,
+    "rate_lo": 0.04542,
+    "rate_hi": 0.07827
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 1203,
+    "post_n": 1025,
+    "ratio": 1.107,
+    "lo": 0.9807,
+    "hi": 1.249
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 8
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "pattern",
+   "key": "ALTERNATIVE_FRAMING|af_instead_of",
+   "construction": "ALTERNATIVE_FRAMING",
+   "pattern": "af_instead_of",
+   "llm": {
+    "n": 6,
+    "documents": 6,
+    "rate": 0.04274,
+    "rate_lo": 0.01403,
+    "rate_hi": 0.07792
+   },
+   "pool": {
+    "n": 451,
+    "rate": 0.3197,
+    "rate_lo": 0.2701,
+    "rate_hi": 0.3746
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 976,
+    "post_n": 642,
+    "ratio": 0.8548,
+    "lo": 0.7421,
+    "hi": 0.9823
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 1
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "pattern",
+   "key": "CORRECTIVE_CONTRAST|cc_additive",
+   "construction": "CORRECTIVE_CONTRAST",
+   "pattern": "cc_additive",
+   "llm": {
+    "n": 0,
+    "documents": 0,
+    "rate": 0.0,
+    "rate_lo": 0.0,
+    "rate_hi": 0.0
+   },
+   "pool": {
+    "n": 61,
+    "rate": 0.03787,
+    "rate_lo": 0.02414,
+    "rate_hi": 0.05276
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 363,
+    "post_n": 357,
+    "ratio": 1.278,
+    "lo": 1.043,
+    "hi": 1.551
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 2
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": "precision"
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "pattern",
+   "key": "CORRECTIVE_CONTRAST|cc_cleft",
+   "construction": "CORRECTIVE_CONTRAST",
+   "pattern": "cc_cleft",
+   "llm": {
+    "n": 10,
+    "documents": 8,
+    "rate": 0.07123,
+    "rate_lo": 0.02754,
+    "rate_hi": 0.1283
+   },
+   "pool": {
+    "n": 23,
+    "rate": 0.01258,
+    "rate_lo": 0.006743,
+    "rate_hi": 0.01949
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 8,
+    "post_n": 20,
+    "ratio": null,
+    "lo": null,
+    "hi": null
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 2
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": "precision"
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "pattern",
+   "key": "CORRECTIVE_CONTRAST|cc_coordinated",
+   "construction": "CORRECTIVE_CONTRAST",
+   "pattern": "cc_coordinated",
+   "llm": {
+    "n": 6,
+    "documents": 5,
+    "rate": 0.04274,
+    "rate_lo": 0.008795,
+    "rate_hi": 0.08323
+   },
+   "pool": {
+    "n": 220,
+    "rate": 0.1337,
+    "rate_lo": 0.1118,
+    "rate_hi": 0.1591
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 256,
+    "post_n": 287,
+    "ratio": 1.457,
+    "lo": 1.185,
+    "hi": 1.799
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 3
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": "precision"
+  },
+  {
+   "table": "Rows without an LR",
+   "level": "pattern",
+   "key": "OBJECT_RELATIVE|that_object_relative",
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "that_object_relative",
+   "llm": {
+    "n": 1,
+    "documents": 1,
+    "rate": 0.007123,
+    "rate_lo": 0.0,
+    "rate_hi": 0.02393
+   },
+   "pool": {
+    "n": 42,
+    "rate": 0.01793,
+    "rate_lo": 0.01105,
+    "rate_hi": 0.02511
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 142,
+    "post_n": 74,
+    "ratio": 0.6772,
+    "lo": 0.4693,
+    "hi": 0.943
+   },
+   "lr_shrunk": null,
+   "w": null,
+   "author": {
+    "n": 2
+   },
+   "lr_author": null,
+   "lr_author_lo": null,
+   "lr_author_hi": null,
+   "flag": ""
+  },
+  {
+   "table": "Sanity reading",
+   "key": "CORRECTIVE_CONTRAST|cc_negated_apposition",
+   "level": "pattern",
+   "construction": "CORRECTIVE_CONTRAST",
+   "pattern": "cc_negated_apposition",
+   "lr": 19.57,
+   "real": 18,
+   "read": 20
+  },
+  {
+   "table": "Sanity reading",
+   "key": "CORRECTIVE_CONTRAST|cc_parallel_sibling",
+   "level": "pattern",
+   "construction": "CORRECTIVE_CONTRAST",
+   "pattern": "cc_parallel_sibling",
+   "lr": 9.844,
+   "real": 20,
+   "read": 20
+  },
+  {
+   "table": "Sanity reading",
+   "key": "CORRECTIVE_CONTRAST",
+   "level": "construction",
+   "construction": "CORRECTIVE_CONTRAST",
+   "lr": 6.602,
+   "real": 19,
+   "read": 20
+  },
+  {
+   "table": "Sanity reading",
+   "key": "BORROWED_RIGOUR",
+   "level": "construction",
+   "construction": "BORROWED_RIGOUR",
+   "lr": 2.328,
+   "real": 4,
+   "read": 20
+  },
+  {
+   "table": "Sanity reading",
+   "key": "ALTERNATIVE_FRAMING|af_rather_than",
+   "level": "pattern",
+   "construction": "ALTERNATIVE_FRAMING",
+   "pattern": "af_rather_than",
+   "lr": 2.262,
+   "real": 20,
+   "read": 20
+  },
+  {
+   "table": "Sanity reading",
+   "key": "ALTERNATIVE_FRAMING",
+   "level": "construction",
+   "construction": "ALTERNATIVE_FRAMING",
+   "lr": 1.199,
+   "real": 20,
+   "read": 20
+  },
+  {
+   "table": "Sanity reading",
+   "key": "EMPHATIC_REFLEXIVE",
+   "level": "construction",
+   "construction": "EMPHATIC_REFLEXIVE",
+   "lr": 0.8762,
+   "real": 14,
+   "read": 20
+  },
+  {
+   "table": "Sanity reading",
+   "key": "PARTICIPIAL_TAIL",
+   "level": "construction",
+   "construction": "PARTICIPIAL_TAIL",
+   "lr": 0.5398,
+   "real": 19,
+   "read": 20
+  },
+  {
+   "table": "Sanity reading",
+   "key": "ABSTRACT_ADVERB",
+   "level": "construction",
+   "construction": "ABSTRACT_ADVERB",
+   "lr": 0.451,
+   "real": 2,
+   "read": 20
+  },
+  {
+   "table": "Sanity reading",
+   "key": "LLM_DICTION",
+   "level": "construction",
+   "construction": "LLM_DICTION",
+   "lr": 0.3667,
+   "real": 0,
+   "read": 20
+  },
+  {
+   "table": "Proposed bands",
+   "key": "PRONOUN_REFERENCE|closing_it",
+   "level": "pattern",
+   "construction": "PRONOUN_REFERENCE",
+   "pattern": "closing_it",
+   "current": "low",
+   "current_note": "",
+   "lr": 43.68,
+   "lr_lo": 24.26,
+   "lr_hi": 97.4,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "CORRECTIVE_CONTRAST|cc_negated_apposition",
+   "level": "pattern",
+   "construction": "CORRECTIVE_CONTRAST",
+   "pattern": "cc_negated_apposition",
+   "current": "high",
+   "current_note": "",
+   "lr": 19.57,
+   "lr_lo": 14.68,
+   "lr_hi": 26.18,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": "precision"
+  },
+  {
+   "table": "Proposed bands",
+   "key": "OBJECT_RELATIVE|zero_object_relative",
+   "level": "pattern",
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "zero_object_relative",
+   "current": "high",
+   "current_note": "",
+   "lr": 14.32,
+   "lr_lo": 7.427,
+   "lr_hi": 27.9,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "ABSOLUTE_QUANTIFIER|every_subject",
+   "level": "pattern",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "every_subject",
+   "current": "low",
+   "current_note": "",
+   "lr": 11.1,
+   "lr_lo": 6.662,
+   "lr_hi": 18.24,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "SEMICOLON_JOIN",
+   "level": "construction",
+   "construction": "SEMICOLON_JOIN",
+   "current": "low",
+   "current_note": "",
+   "lr": 10.03,
+   "lr_lo": 8.441,
+   "lr_hi": 12.02,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "CORRECTIVE_CONTRAST|cc_parallel_sibling",
+   "level": "pattern",
+   "construction": "CORRECTIVE_CONTRAST",
+   "pattern": "cc_parallel_sibling",
+   "current": "high",
+   "current_note": "",
+   "lr": 9.844,
+   "lr_lo": 5.778,
+   "lr_hi": 17.047,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": "precision"
+  },
+  {
+   "table": "Proposed bands",
+   "key": "PRONOUN_REFERENCE",
+   "level": "construction",
+   "construction": "PRONOUN_REFERENCE",
+   "current": "low",
+   "current_note": "",
+   "lr": 9.626,
+   "lr_lo": 7.087,
+   "lr_hi": 13.15,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "ABSOLUTE_QUANTIFIER|no_subject",
+   "level": "pattern",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "no_subject",
+   "current": "low",
+   "current_note": "",
+   "lr": 9.502,
+   "lr_lo": 7.157,
+   "lr_hi": 13.42,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "ABSOLUTE_QUANTIFIER",
+   "level": "construction",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "current": "low",
+   "current_note": "",
+   "lr": 7.819,
+   "lr_lo": 6.6646,
+   "lr_hi": 9.342,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "ABSOLUTE_QUANTIFIER|every_object",
+   "level": "pattern",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "every_object",
+   "current": "low",
+   "current_note": "",
+   "lr": 7.721,
+   "lr_lo": 5.602,
+   "lr_hi": 10.51,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "PRONOUN_REFERENCE|its_subject",
+   "level": "pattern",
+   "construction": "PRONOUN_REFERENCE",
+   "pattern": "its_subject",
+   "current": "low",
+   "current_note": "",
+   "lr": 7.422,
+   "lr_lo": 5.312,
+   "lr_hi": 10.56,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "OBJECT_RELATIVE",
+   "level": "construction",
+   "construction": "OBJECT_RELATIVE",
+   "current": "low",
+   "current_note": "",
+   "lr": 7.004,
+   "lr_lo": 4.259,
+   "lr_hi": 10.851,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "ABSOLUTE_QUANTIFIER|no_object",
+   "level": "pattern",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "no_object",
+   "current": "low",
+   "current_note": "",
+   "lr": 6.625,
+   "lr_lo": 5.323,
+   "lr_hi": 8.47,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "CORRECTIVE_CONTRAST",
+   "level": "construction",
+   "construction": "CORRECTIVE_CONTRAST",
+   "current": "high",
+   "current_note": "",
+   "lr": 6.602,
+   "lr_lo": 5.257,
+   "lr_hi": 8.239,
+   "bands": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+   },
+   "flag": "precision"
+  },
+  {
+   "table": "Proposed bands",
+   "key": "BORROWED_RIGOUR",
+   "level": "construction",
+   "construction": "BORROWED_RIGOUR",
+   "current": "med",
+   "current_note": "",
+   "lr": 2.328,
+   "lr_lo": 1.164,
+   "lr_hi": 4.034,
+   "bands": {
+    "A": "med",
+    "B": "high",
+    "C": "med"
+   },
+   "flag": "vocabulary"
+  },
+  {
+   "table": "Proposed bands",
+   "key": "ALTERNATIVE_FRAMING|af_rather_than",
+   "level": "pattern",
+   "construction": "ALTERNATIVE_FRAMING",
+   "pattern": "af_rather_than",
+   "current": "med",
+   "current_note": "per finding",
+   "lr": 2.262,
+   "lr_lo": 1.518,
+   "lr_hi": 3.049,
+   "bands": {
+    "A": "med",
+    "B": "high",
+    "C": "med"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "TRICOLON",
+   "level": "construction",
+   "construction": "TRICOLON",
+   "current": "med",
+   "current_note": "",
+   "lr": 2.028,
+   "lr_lo": 1.836,
+   "lr_hi": 2.254,
+   "bands": {
+    "A": "med",
+    "B": "high",
+    "C": "med"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "TRICOLON|tricolon",
+   "level": "pattern",
+   "construction": "TRICOLON",
+   "pattern": "tricolon",
+   "current": "med",
+   "current_note": "",
+   "lr": 2.027,
+   "lr_lo": 1.834,
+   "lr_hi": 2.2501,
+   "bands": {
+    "A": "med",
+    "B": "high",
+    "C": "med"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "ALTERNATIVE_FRAMING",
+   "level": "construction",
+   "construction": "ALTERNATIVE_FRAMING",
+   "current": "low",
+   "current_note": "",
+   "lr": 1.199,
+   "lr_lo": 0.83,
+   "lr_hi": 1.559,
+   "bands": {
+    "A": "low",
+    "B": "low",
+    "C": "low"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "EMPHATIC_REFLEXIVE",
+   "level": "construction",
+   "construction": "EMPHATIC_REFLEXIVE",
+   "current": "low",
+   "current_note": "",
+   "lr": 0.8762,
+   "lr_lo": 0.6016,
+   "lr_hi": 1.179,
+   "bands": {
+    "A": "low",
+    "B": "low",
+    "C": "low"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "PARTICIPIAL_TAIL",
+   "level": "construction",
+   "construction": "PARTICIPIAL_TAIL",
+   "current": "high",
+   "current_note": "lemma use med",
+   "lr": 0.5398,
+   "lr_lo": 0.364,
+   "lr_hi": 0.7448,
+   "bands": {
+    "A": "low",
+    "B": "low",
+    "C": "low"
+   },
+   "flag": ""
+  },
+  {
+   "table": "Proposed bands",
+   "key": "ABSTRACT_ADVERB",
+   "level": "construction",
+   "construction": "ABSTRACT_ADVERB",
+   "current": "high",
+   "current_note": "",
+   "lr": 0.451,
+   "lr_lo": 0.252,
+   "lr_hi": 0.7083,
+   "bands": {
+    "A": "low",
+    "B": "low",
+    "C": "low"
+   },
+   "flag": "vocabulary"
+  },
+  {
+   "table": "Proposed bands",
+   "key": "LLM_DICTION",
+   "level": "construction",
+   "construction": "LLM_DICTION",
+   "current": "low",
+   "current_note": "three forms med",
+   "lr": 0.3667,
+   "lr_lo": 0.07123,
+   "lr_hi": 0.9376,
+   "bands": {
+    "A": "low",
+    "B": "low",
+    "C": "low"
+   },
+   "flag": "vocabulary"
+  },
+  {
+   "table": "Object relatives and light verbs: LRs",
+   "level": "construction",
+   "key": "OBJECT_RELATIVE",
+   "construction": "OBJECT_RELATIVE",
+   "llm": {
+    "n": 48,
+    "documents": 21,
+    "rate": 0.3419,
+    "rate_lo": 0.2091,
+    "rate_hi": 0.4702
+   },
+   "pool": {
+    "n": 93,
+    "rate": 0.04882,
+    "rate_lo": 0.0357,
+    "rate_hi": 0.061
+   },
+   "lr": 7.004,
+   "lr_lo": 4.259,
+   "lr_hi": 10.851,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 231,
+    "post_n": 205,
+    "ratio": 1.153,
+    "lo": 0.8102,
+    "hi": 1.581
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Object relatives and light verbs: LRs",
+   "level": "pattern",
+   "key": "OBJECT_RELATIVE|zero_object_relative",
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "zero_object_relative",
+   "llm": {
+    "n": 37,
+    "documents": 17,
+    "rate": 0.2636,
+    "rate_lo": 0.1537,
+    "rate_hi": 0.3753
+   },
+   "pool": {
+    "n": 32,
+    "rate": 0.01841,
+    "rate_lo": 0.01073,
+    "rate_hi": 0.02656
+   },
+   "lr": 14.32,
+   "lr_lo": 7.427,
+   "lr_hi": 27.9,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 52,
+    "post_n": 101,
+    "ratio": 2.524,
+    "lo": 1.513,
+    "hi": 4.101
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Object relatives and light verbs: LRs",
+   "level": "pattern",
+   "key": "OBJECT_RELATIVE|that_object_relative",
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "that_object_relative",
+   "llm": {
+    "n": 1,
+    "documents": 1,
+    "rate": 0.007123,
+    "rate_lo": 0.0,
+    "rate_hi": 0.02393
+   },
+   "pool": {
+    "n": 42,
+    "rate": 0.01793,
+    "rate_lo": 0.01105,
+    "rate_hi": 0.02511
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 142,
+    "post_n": 74,
+    "ratio": 0.6772,
+    "lo": 0.4693,
+    "hi": 0.943
+   },
+   "band_c": null
+  },
+  {
+   "table": "Object relatives and light verbs: LRs",
+   "level": "pattern",
+   "key": "OBJECT_RELATIVE|aux_object_relative",
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "aux_object_relative",
+   "llm": {
+    "n": 10,
+    "documents": 10,
+    "rate": 0.07123,
+    "rate_lo": 0.03665,
+    "rate_hi": 0.1066
+   },
+   "pool": {
+    "n": 19,
+    "rate": 0.01248,
+    "rate_lo": 0.005951,
+    "rate_hi": 0.01921
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 37,
+    "post_n": 30,
+    "ratio": 1.054,
+    "lo": 0.5565,
+    "hi": 1.907
+   },
+   "band_c": null
+  },
+  {
+   "table": "Object relatives and light verbs: LRs",
+   "level": "subtype",
+   "key": "OBJECT_RELATIVE|zero_object_relative|load 0-1",
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "zero_object_relative",
+   "subtype": "load 0-1",
+   "llm": {
+    "n": 27,
+    "documents": 15,
+    "rate": 0.1923,
+    "rate_lo": 0.1133,
+    "rate_hi": 0.2693
+   },
+   "pool": {
+    "n": 25,
+    "rate": 0.01162,
+    "rate_lo": 0.006157,
+    "rate_hi": 0.01724
+   },
+   "lr": 16.55,
+   "lr_lo": 8.672,
+   "lr_hi": 34.59,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 30,
+    "post_n": 73,
+    "ratio": 3.162,
+    "lo": 1.751,
+    "hi": 5.9
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Object relatives and light verbs: LRs",
+   "level": "subtype",
+   "key": "OBJECT_RELATIVE|zero_object_relative|load 2+",
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "zero_object_relative",
+   "subtype": "load 2+",
+   "llm": {
+    "n": 10,
+    "documents": 7,
+    "rate": 0.07123,
+    "rate_lo": 0.02518,
+    "rate_hi": 0.1206
+   },
+   "pool": {
+    "n": 7,
+    "rate": 0.006792,
+    "rate_lo": 0.00176,
+    "rate_hi": 0.01256
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 22,
+    "post_n": 28,
+    "ratio": 1.654,
+    "lo": 0.8528,
+    "hi": 3.137
+   },
+   "band_c": null
+  },
+  {
+   "table": "Object relatives and light verbs: LRs",
+   "level": "construction",
+   "key": "TRAILING_LIGHT_VERB",
+   "construction": "TRAILING_LIGHT_VERB",
+   "llm": {
+    "n": 0,
+    "documents": 0,
+    "rate": 0.0,
+    "rate_lo": 0.0,
+    "rate_hi": 0.0
+   },
+   "pool": {
+    "n": 5,
+    "rate": 0.002676,
+    "rate_lo": 0.0004164,
+    "rate_hi": 0.005648
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 15,
+    "post_n": 3,
+    "ratio": null,
+    "lo": null,
+    "hi": null
+   },
+   "band_c": null
+  },
+  {
+   "table": "Zero to that ratio",
+   "corpus": "LLM",
+   "zero_n": 37,
+   "that_n": 1,
+   "ratio": null,
+   "interval": null
+  },
+  {
+   "table": "Zero to that ratio",
+   "corpus": "pool, equal-weight",
+   "zero_n": 32,
+   "that_n": 42,
+   "ratio": {
+    "value": 1.027,
+    "lo": 0.5589,
+    "hi": 1.77
+   },
+   "interval": "spans 1"
+  },
+  {
+   "table": "Zero to that ratio",
+   "corpus": "arXiv pre, all",
+   "zero_n": 52,
+   "that_n": 142,
+   "ratio": {
+    "value": 0.3662,
+    "lo": 0.25,
+    "hi": 0.504
+   },
+   "interval": "below 1"
+  },
+  {
+   "table": "Zero to that ratio",
+   "corpus": "arXiv post, all",
+   "zero_n": 101,
+   "that_n": 74,
+   "ratio": {
+    "value": 1.365,
+    "lo": 0.8913,
+    "hi": 1.954
+   },
+   "interval": "spans 1"
+  },
+  {
+   "table": "Zero to that ratio of ratios",
+   "first": "LLM",
+   "second": "pool, equal-weight",
+   "ratio": null,
+   "interval": null
+  },
+  {
+   "table": "Zero to that ratio of ratios",
+   "first": "arXiv post, all",
+   "second": "arXiv pre, all",
+   "ratio": {
+    "value": 3.727,
+    "lo": 2.193,
+    "hi": 6.162
+   },
+   "interval": "above 1"
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "construction",
+   "key": "SEMICOLON_JOIN",
+   "construction": "SEMICOLON_JOIN",
+   "llm": {
+    "n": 314,
+    "documents": 30,
+    "rate": 4.023,
+    "rate_lo": 3.565,
+    "rate_hi": 4.528
+   },
+   "pool": {
+    "n": 485,
+    "rate": 0.3995,
+    "rate_lo": 0.325,
+    "rate_hi": 0.4805
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": 10.07,
+   "lr_lo": 8.154,
+   "lr_hi": 12.68,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 1127,
+    "post_n": 2646,
+    "ratio": 3.051,
+    "lo": 2.486,
+    "hi": 3.744
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "pattern",
+   "key": "SEMICOLON_JOIN|semicolon_join",
+   "construction": "SEMICOLON_JOIN",
+   "pattern": "semicolon_join",
+   "llm": {
+    "n": 314,
+    "documents": 30,
+    "rate": 4.023,
+    "rate_lo": 3.565,
+    "rate_hi": 4.528
+   },
+   "pool": {
+    "n": 485,
+    "rate": 0.3995,
+    "rate_lo": 0.325,
+    "rate_hi": 0.4805
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": 10.07,
+   "lr_lo": 8.154,
+   "lr_hi": 12.68,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 1127,
+    "post_n": 2646,
+    "ratio": 3.051,
+    "lo": 2.486,
+    "hi": 3.744
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "construction",
+   "key": "ABSOLUTE_QUANTIFIER",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "llm": {
+    "n": 360,
+    "documents": 30,
+    "rate": 4.612,
+    "rate_lo": 3.724,
+    "rate_hi": 5.415
+   },
+   "pool": {
+    "n": 641,
+    "rate": 0.5947,
+    "rate_lo": 0.4944,
+    "rate_hi": 0.6697
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": 7.755,
+   "lr_lo": 6.103,
+   "lr_hi": 9.965,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 2243,
+    "post_n": 2570,
+    "ratio": 1.489,
+    "lo": 1.272,
+    "hi": 1.7446
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "pattern",
+   "key": "ABSOLUTE_QUANTIFIER|every_subject",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "every_subject",
+   "llm": {
+    "n": 39,
+    "documents": 15,
+    "rate": 0.4996,
+    "rate_lo": 0.3237,
+    "rate_hi": 0.6734
+   },
+   "pool": {
+    "n": 47,
+    "rate": 0.04419,
+    "rate_lo": 0.02896,
+    "rate_hi": 0.05939
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": 11.31,
+   "lr_lo": 6.79,
+   "lr_hi": 19.44,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 305,
+    "post_n": 451,
+    "ratio": 1.922,
+    "lo": 1.472,
+    "hi": 2.481
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "pattern",
+   "key": "ABSOLUTE_QUANTIFIER|every_object",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "every_object",
+   "llm": {
+    "n": 81,
+    "documents": 19,
+    "rate": 1.038,
+    "rate_lo": 0.742,
+    "rate_hi": 1.271
+   },
+   "pool": {
+    "n": 133,
+    "rate": 0.1617,
+    "rate_lo": 0.1235,
+    "rate_hi": 0.2045
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": 6.417,
+   "lr_lo": 4.278,
+   "lr_hi": 8.85,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 982,
+    "post_n": 992,
+    "ratio": 1.313,
+    "lo": 1.07,
+    "hi": 1.593
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "pattern",
+   "key": "ABSOLUTE_QUANTIFIER|no_subject",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "no_subject",
+   "llm": {
+    "n": 74,
+    "documents": 20,
+    "rate": 0.948,
+    "rate_lo": 0.657,
+    "rate_hi": 1.247
+   },
+   "pool": {
+    "n": 117,
+    "rate": 0.1018,
+    "rate_lo": 0.07077,
+    "rate_hi": 0.1275
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": 9.309,
+   "lr_lo": 6.197,
+   "lr_hi": 14.86,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 343,
+    "post_n": 437,
+    "ratio": 1.656,
+    "lo": 1.33,
+    "hi": 2.043
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "pattern",
+   "key": "ABSOLUTE_QUANTIFIER|no_object",
+   "construction": "ABSOLUTE_QUANTIFIER",
+   "pattern": "no_object",
+   "llm": {
+    "n": 166,
+    "documents": 26,
+    "rate": 2.127,
+    "rate_lo": 1.576,
+    "rate_hi": 2.713
+   },
+   "pool": {
+    "n": 344,
+    "rate": 0.287,
+    "rate_lo": 0.2224,
+    "rate_hi": 0.3383
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": 7.41,
+   "lr_lo": 5.414,
+   "lr_hi": 10.65,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 613,
+    "post_n": 690,
+    "ratio": 1.463,
+    "lo": 1.228,
+    "hi": 1.734
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "construction",
+   "key": "PRONOUN_REFERENCE",
+   "construction": "PRONOUN_REFERENCE",
+   "llm": {
+    "n": 95,
+    "documents": 24,
+    "rate": 1.217,
+    "rate_lo": 0.8299,
+    "rate_hi": 1.691
+   },
+   "pool": {
+    "n": 144,
+    "rate": 0.1226,
+    "rate_lo": 0.08803,
+    "rate_hi": 0.1612
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": 9.927,
+   "lr_lo": 6.194,
+   "lr_hi": 15.68,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 842,
+    "post_n": 1419,
+    "ratio": 2.19,
+    "lo": 1.918,
+    "hi": 2.4852
+   },
+   "band_c": "high"
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "pattern",
+   "key": "PRONOUN_REFERENCE|closing_it",
+   "construction": "PRONOUN_REFERENCE",
+   "pattern": "closing_it",
+   "llm": {
+    "n": 23,
+    "documents": 13,
+    "rate": 0.2947,
+    "rate_lo": 0.151,
+    "rate_hi": 0.4864
+   },
+   "pool": {
+    "n": 9,
+    "rate": 0.007272,
+    "rate_lo": 0.00255,
+    "rate_hi": 0.01323
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": null,
+   "lr_lo": null,
+   "lr_hi": null,
+   "interval": null,
+   "arxiv": {
+    "pre_n": 10,
+    "post_n": 22,
+    "ratio": null,
+    "lo": null,
+    "hi": null
+   },
+   "band_c": null
+  },
+  {
+   "table": "Held-out LRs for the mined constructions",
+   "level": "pattern",
+   "key": "PRONOUN_REFERENCE|its_subject",
+   "construction": "PRONOUN_REFERENCE",
+   "pattern": "its_subject",
+   "llm": {
+    "n": 72,
+    "documents": 20,
+    "rate": 0.9224,
+    "rate_lo": 0.5864,
+    "rate_hi": 1.3
+   },
+   "pool": {
+    "n": 135,
+    "rate": 0.1153,
+    "rate_lo": 0.07975,
+    "rate_hi": 0.1519
+   },
+   "halves": {
+    "llm": 35,
+    "peps": 61,
+    "ietf": 88,
+    "rust": 76,
+    "riscv": 22,
+    "opentitan": 52
+   },
+   "lr": 7.998,
+   "lr_lo": 4.685,
+   "lr_hi": 13.1,
+   "interval": "above 1",
+   "arxiv": {
+    "pre_n": 832,
+    "post_n": 1397,
+    "ratio": 2.182,
+    "lo": 1.91,
+    "hi": 2.477
+   },
+   "band_c": "high"
+  }
+ ]
+}
