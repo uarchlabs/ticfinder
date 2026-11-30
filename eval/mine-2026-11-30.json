@@ -69,6 +69,19 @@
    "nice": 19,
    "threads": "1",
    "generated": "2026-11-30"
+  },
+  "arxiv": {
+   "documents": 1556,
+   "words": 8804190,
+   "seconds": 4632.5,
+   "load_average_start": [
+    0.29,
+    1.32,
+    1.11
+   ],
+   "nice": 19,
+   "threads": "1",
+   "generated": "2026-11-30"
   }
  },
  "readings": {
@@ -114,7 +127,9 @@
    "pool_heldout_ietf": 633517,
    "pool_heldout_rust": 131875,
    "pool_heldout_riscv": 52745,
-   "pool_heldout_opentitan": 85790
+   "pool_heldout_opentitan": 85790,
+   "arxiv_pre": 4975482,
+   "arxiv_post": 3828708
   },
   "abstract": {
    "llm_heldout": 78056,
@@ -124,7 +139,9 @@
    "pool_heldout_ietf": 633517,
    "pool_heldout_rust": 131875,
    "pool_heldout_riscv": 52745,
-   "pool_heldout_opentitan": 85790
+   "pool_heldout_opentitan": 85790,
+   "arxiv_pre": 4975482,
+   "arxiv_post": 3828708
   }
  },
  "llm_findings": 1459,
@@ -159,6 +176,14 @@
    "reading": "primary",
    "measure": "top 50 with held-out lower end above 1",
    "result": "49 of 50",
+   "verdict": "holds"
+  },
+  {
+   "table": "Outcomes",
+   "hypothesis": "H3",
+   "reading": "primary",
+   "measure": "replicated top 50 with arXiv lower end above 1",
+   "result": "37 of 49",
    "verdict": "holds"
   },
   {
@@ -199,6 +224,14 @@
    "reading": "abstract",
    "measure": "top 50 with held-out lower end above 1",
    "result": "44 of 50",
+   "verdict": "holds"
+  },
+  {
+   "table": "Outcomes",
+   "hypothesis": "H3",
+   "reading": "abstract",
+   "measure": "replicated top 50 with arXiv lower end above 1",
+   "result": "32 of 44",
    "verdict": "holds"
   },
   {
@@ -310,7 +343,17 @@
     "occ": 0.0255,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 7480,
+    "pre_rate": 1.5034,
+    "post_n": 8703,
+    "post_rate": 2.2731,
+    "value": 1.512,
+    "lo": 1.4137,
+    "hi": 1.6179
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -343,7 +386,17 @@
     "occ": 0.0156,
     "find": 0.0112,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1589,
+    "pre_rate": 0.3194,
+    "post_n": 3156,
+    "post_rate": 0.8243,
+    "value": 2.581,
+    "lo": 2.1954,
+    "hi": 3.0467
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -376,7 +429,17 @@
     "occ": 0.0473,
     "find": 0.0311,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4385,
+    "pre_rate": 0.8813,
+    "post_n": 6205,
+    "post_rate": 1.6207,
+    "value": 1.8389,
+    "lo": 1.6728,
+    "hi": 2.025
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -409,7 +472,17 @@
     "occ": 0.0981,
     "find": 0.0696,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3451,
+    "pre_rate": 0.6936,
+    "post_n": 3339,
+    "post_rate": 0.8721,
+    "value": 1.2573,
+    "lo": 1.077,
+    "hi": 1.4659
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -442,7 +515,17 @@
     "occ": 0.0911,
     "find": 0.0373,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3385,
+    "pre_rate": 0.6803,
+    "post_n": 3767,
+    "post_rate": 0.9839,
+    "value": 1.4462,
+    "lo": 1.2755,
+    "hi": 1.639
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -475,7 +558,17 @@
     "occ": 0.2391,
     "find": 0.1193,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4065,
+    "pre_rate": 0.817,
+    "post_n": 5180,
+    "post_rate": 1.3529,
+    "value": 1.656,
+    "lo": 1.5068,
+    "hi": 1.8257
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -508,7 +601,17 @@
     "occ": 0.0552,
     "find": 0.0422,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 6904,
+    "pre_rate": 1.3876,
+    "post_n": 4982,
+    "post_rate": 1.3012,
+    "value": 0.9377,
+    "lo": 0.8617,
+    "hi": 1.024
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -541,7 +644,17 @@
     "occ": 0.0414,
     "find": 0.0,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 11800,
+    "pre_rate": 2.3716,
+    "post_n": 7098,
+    "post_rate": 1.8539,
+    "value": 0.7817,
+    "lo": 0.724,
+    "hi": 0.8421
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -574,7 +687,17 @@
     "occ": 0.069,
     "find": 0.0211,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 707,
+    "pre_rate": 0.1421,
+    "post_n": 727,
+    "post_rate": 0.1899,
+    "value": 1.3363,
+    "lo": 1.0403,
+    "hi": 1.698
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -607,7 +730,17 @@
     "occ": 0.0827,
     "find": 0.0671,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 11274,
+    "pre_rate": 2.2659,
+    "post_n": 10193,
+    "post_rate": 2.6623,
+    "value": 1.1749,
+    "lo": 1.0962,
+    "hi": 1.2657
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -640,7 +773,17 @@
     "occ": 0.1017,
     "find": 0.0211,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1003,
+    "pre_rate": 0.2016,
+    "post_n": 1008,
+    "post_rate": 0.2633,
+    "value": 1.306,
+    "lo": 1.072,
+    "hi": 1.6069
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -673,7 +816,17 @@
     "occ": 0.2057,
     "find": 0.082,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2175,
+    "pre_rate": 0.4371,
+    "post_n": 2547,
+    "post_rate": 0.6652,
+    "value": 1.5218,
+    "lo": 1.352,
+    "hi": 1.7247
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -706,7 +859,17 @@
     "occ": 0.2179,
     "find": 0.118,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4074,
+    "pre_rate": 0.8188,
+    "post_n": 4963,
+    "post_rate": 1.2963,
+    "value": 1.5831,
+    "lo": 1.4519,
+    "hi": 1.7275
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -739,7 +902,17 @@
     "occ": 0.0385,
     "find": 0.0,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 15261,
+    "pre_rate": 3.0672,
+    "post_n": 14840,
+    "post_rate": 3.876,
+    "value": 1.2637,
+    "lo": 1.1659,
+    "hi": 1.3634
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -772,7 +945,17 @@
     "occ": 0.1857,
     "find": 0.3099,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2119,
+    "pre_rate": 0.4259,
+    "post_n": 1497,
+    "post_rate": 0.391,
+    "value": 0.9181,
+    "lo": 0.8236,
+    "hi": 1.0243
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -805,7 +988,17 @@
     "occ": 0.1083,
     "find": 0.0335,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3233,
+    "pre_rate": 0.6498,
+    "post_n": 3321,
+    "post_rate": 0.8674,
+    "value": 1.3349,
+    "lo": 1.1421,
+    "hi": 1.5462
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -838,7 +1031,17 @@
     "occ": 0.2561,
     "find": 0.1342,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 8228,
+    "pre_rate": 1.6537,
+    "post_n": 5420,
+    "post_rate": 1.4156,
+    "value": 0.856,
+    "lo": 0.7995,
+    "hi": 0.9147
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -871,7 +1074,17 @@
     "occ": 0.2629,
     "find": 0.2535,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 701,
+    "pre_rate": 0.1409,
+    "post_n": 582,
+    "post_rate": 0.152,
+    "value": 1.0789,
+    "lo": 0.914,
+    "hi": 1.3006
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -904,7 +1117,17 @@
     "occ": 0.0828,
     "find": 0.0323,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3372,
+    "pre_rate": 0.6777,
+    "post_n": 3337,
+    "post_rate": 0.8716,
+    "value": 1.286,
+    "lo": 1.1692,
+    "hi": 1.4215
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -937,7 +1160,17 @@
     "occ": 0.0918,
     "find": 0.0534,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 22788,
+    "pre_rate": 4.5801,
+    "post_n": 19587,
+    "post_rate": 5.1158,
+    "value": 1.117,
+    "lo": 1.0553,
+    "hi": 1.1797
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -970,7 +1203,17 @@
     "occ": 0.1717,
     "find": 0.0634,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2498,
+    "pre_rate": 0.5021,
+    "post_n": 2016,
+    "post_rate": 0.5265,
+    "value": 1.0488,
+    "lo": 0.9508,
+    "hi": 1.1605
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -1003,7 +1246,17 @@
     "occ": 0.0636,
     "find": 0.0385,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5439,
+    "pre_rate": 1.0932,
+    "post_n": 4042,
+    "post_rate": 1.0557,
+    "value": 0.9657,
+    "lo": 0.8924,
+    "hi": 1.0432
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -1036,7 +1289,17 @@
     "occ": 0.0182,
     "find": 0.005,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 357,
+    "pre_rate": 0.0718,
+    "post_n": 597,
+    "post_rate": 0.1559,
+    "value": 2.1731,
+    "lo": 1.704,
+    "hi": 2.7519
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1069,7 +1332,17 @@
     "occ": 0.0382,
     "find": 0.0137,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2603,
+    "pre_rate": 0.5232,
+    "post_n": 2541,
+    "post_rate": 0.6637,
+    "value": 1.2686,
+    "lo": 1.1667,
+    "hi": 1.3803
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1102,7 +1375,17 @@
     "occ": 0.0533,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 252,
+    "pre_rate": 0.0506,
+    "post_n": 325,
+    "post_rate": 0.0849,
+    "value": 1.676,
+    "lo": 1.3714,
+    "hi": 2.0495
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1135,7 +1418,17 @@
     "occ": 0.1018,
     "find": 0.0298,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 616,
+    "pre_rate": 0.1238,
+    "post_n": 693,
+    "post_rate": 0.181,
+    "value": 1.462,
+    "lo": 1.2344,
+    "hi": 1.7427
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1168,7 +1461,17 @@
     "occ": 0.0943,
     "find": 0.0149,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 308,
+    "pre_rate": 0.0619,
+    "post_n": 457,
+    "post_rate": 0.1194,
+    "value": 1.9282,
+    "lo": 1.456,
+    "hi": 2.5252
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1201,7 +1504,17 @@
     "occ": 0.0612,
     "find": 0.0112,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 345,
+    "pre_rate": 0.0693,
+    "post_n": 441,
+    "post_rate": 0.1152,
+    "value": 1.6611,
+    "lo": 1.3425,
+    "hi": 2.0562
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1234,7 +1547,17 @@
     "occ": 0.1296,
     "find": 0.0783,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 6243,
+    "pre_rate": 1.2548,
+    "post_n": 6951,
+    "post_rate": 1.8155,
+    "value": 1.4469,
+    "lo": 1.3403,
+    "hi": 1.5673
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1267,7 +1590,17 @@
     "occ": 0.066,
     "find": 0.0211,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2259,
+    "pre_rate": 0.454,
+    "post_n": 2421,
+    "post_rate": 0.6323,
+    "value": 1.3927,
+    "lo": 1.2442,
+    "hi": 1.5512
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1300,7 +1633,17 @@
     "occ": 0.1533,
     "find": 0.0174,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 671,
+    "pre_rate": 0.1349,
+    "post_n": 953,
+    "post_rate": 0.2489,
+    "value": 1.8457,
+    "lo": 1.5586,
+    "hi": 2.2186
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1333,7 +1676,17 @@
     "occ": 0.0275,
     "find": 0.0075,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 915,
+    "pre_rate": 0.1839,
+    "post_n": 962,
+    "post_rate": 0.2513,
+    "value": 1.3663,
+    "lo": 1.1729,
+    "hi": 1.579
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1366,7 +1719,17 @@
     "occ": 0.121,
     "find": 0.0534,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5202,
+    "pre_rate": 1.0455,
+    "post_n": 5909,
+    "post_rate": 1.5433,
+    "value": 1.4761,
+    "lo": 1.3545,
+    "hi": 1.6051
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1399,7 +1762,17 @@
     "occ": 0.0138,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 32718,
+    "pre_rate": 6.5758,
+    "post_n": 17737,
+    "post_rate": 4.6326,
+    "value": 0.7045,
+    "lo": 0.669,
+    "hi": 0.7394
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -1432,7 +1805,17 @@
     "occ": 0.1275,
     "find": 0.0398,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1602,
+    "pre_rate": 0.322,
+    "post_n": 2398,
+    "post_rate": 0.6263,
+    "value": 1.9452,
+    "lo": 1.7658,
+    "hi": 2.1449
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1465,7 +1848,17 @@
     "occ": 0.4167,
     "find": 0.0857,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3339,
+    "pre_rate": 0.6711,
+    "post_n": 3452,
+    "post_rate": 0.9016,
+    "value": 1.3435,
+    "lo": 1.1639,
+    "hi": 1.5421
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1498,7 +1891,17 @@
     "occ": 0.0957,
     "find": 0.0298,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3253,
+    "pre_rate": 0.6538,
+    "post_n": 3479,
+    "post_rate": 0.9087,
+    "value": 1.3898,
+    "lo": 1.2186,
+    "hi": 1.5856
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1531,7 +1934,17 @@
     "occ": 0.0873,
     "find": 0.041,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 13125,
+    "pre_rate": 2.6379,
+    "post_n": 11287,
+    "post_rate": 2.948,
+    "value": 1.1175,
+    "lo": 1.0528,
+    "hi": 1.1873
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1564,7 +1977,17 @@
     "occ": 0.0065,
     "find": 0.0,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 941,
+    "pre_rate": 0.1891,
+    "post_n": 1463,
+    "post_rate": 0.3821,
+    "value": 2.0204,
+    "lo": 1.8013,
+    "hi": 2.2646
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1597,7 +2020,17 @@
     "occ": 0.0599,
     "find": 0.0236,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2300,
+    "pre_rate": 0.4623,
+    "post_n": 1607,
+    "post_rate": 0.4197,
+    "value": 0.908,
+    "lo": 0.8117,
+    "hi": 1.0212
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -1630,7 +2063,17 @@
     "occ": 0.06,
     "find": 0.0124,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1188,
+    "pre_rate": 0.2388,
+    "post_n": 1394,
+    "post_rate": 0.3641,
+    "value": 1.5249,
+    "lo": 1.3343,
+    "hi": 1.7515
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1663,7 +2106,17 @@
     "occ": 0.1095,
     "find": 0.0174,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 878,
+    "pre_rate": 0.1765,
+    "post_n": 1442,
+    "post_rate": 0.3766,
+    "value": 2.1343,
+    "lo": 1.8682,
+    "hi": 2.4225
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1696,7 +2149,17 @@
     "occ": 0.1496,
     "find": 0.0186,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1070,
+    "pre_rate": 0.2151,
+    "post_n": 725,
+    "post_rate": 0.1894,
+    "value": 0.8805,
+    "lo": 0.7493,
+    "hi": 1.045
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -1729,7 +2192,17 @@
     "occ": 0.0282,
     "find": 0.0025,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 434,
+    "pre_rate": 0.0872,
+    "post_n": 421,
+    "post_rate": 0.11,
+    "value": 1.2606,
+    "lo": 0.9523,
+    "hi": 1.6567
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -1762,7 +2235,17 @@
     "occ": 0.2367,
     "find": 0.0472,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 767,
+    "pre_rate": 0.1542,
+    "post_n": 959,
+    "post_rate": 0.2505,
+    "value": 1.6248,
+    "lo": 1.4174,
+    "hi": 1.8767
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1795,7 +2278,17 @@
     "occ": 0.019,
     "find": 0.0025,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 180288,
+    "pre_rate": 36.2353,
+    "post_n": 144671,
+    "post_rate": 37.7859,
+    "value": 1.0428,
+    "lo": 1.0231,
+    "hi": 1.0612
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1828,7 +2321,17 @@
     "occ": 0.1138,
     "find": 0.0373,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4359,
+    "pre_rate": 0.8761,
+    "post_n": 3794,
+    "post_rate": 0.9909,
+    "value": 1.1311,
+    "lo": 1.0289,
+    "hi": 1.2464
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1861,7 +2364,17 @@
     "occ": 0.0264,
     "find": 0.0,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2710,
+    "pre_rate": 0.5447,
+    "post_n": 3125,
+    "post_rate": 0.8162,
+    "value": 1.4985,
+    "lo": 1.2768,
+    "hi": 1.7846
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1894,7 +2407,17 @@
     "occ": 0.061,
     "find": 0.0062,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 29,
+    "pre_rate": 0.0058,
+    "post_n": 12,
+    "post_rate": 0.0031,
+    "value": 0.5377,
+    "lo": 0.2148,
+    "hi": 1.103
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -1927,7 +2450,17 @@
     "occ": 0.0496,
     "find": 0.0062,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 478,
+    "pre_rate": 0.0961,
+    "post_n": 457,
+    "post_rate": 0.1194,
+    "value": 1.2424,
+    "lo": 1.0078,
+    "hi": 1.5269
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -1960,7 +2493,17 @@
     "occ": 0.0095,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 580,
+    "pre_rate": 0.1166,
+    "post_n": 296,
+    "post_rate": 0.0773,
+    "value": 0.6632,
+    "lo": 0.5283,
+    "hi": 0.8449
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -1993,7 +2536,17 @@
     "occ": 0.385,
     "find": 0.0994,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3379,
+    "pre_rate": 0.6791,
+    "post_n": 3781,
+    "post_rate": 0.9875,
+    "value": 1.4541,
+    "lo": 1.3443,
+    "hi": 1.5739
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2026,7 +2579,17 @@
     "occ": 0.1158,
     "find": 0.0435,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 8465,
+    "pre_rate": 1.7013,
+    "post_n": 7027,
+    "post_rate": 1.8353,
+    "value": 1.0788,
+    "lo": 1.0098,
+    "hi": 1.1544
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2059,7 +2622,17 @@
     "occ": 0.1815,
     "find": 0.0484,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4318,
+    "pre_rate": 0.8679,
+    "post_n": 4838,
+    "post_rate": 1.2636,
+    "value": 1.456,
+    "lo": 1.3531,
+    "hi": 1.5694
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2092,7 +2665,17 @@
     "occ": 0.0519,
     "find": 0.0422,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 13013,
+    "pre_rate": 2.6154,
+    "post_n": 12823,
+    "post_rate": 3.3492,
+    "value": 1.2805,
+    "lo": 1.206,
+    "hi": 1.3611
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2125,7 +2708,17 @@
     "occ": 0.0651,
     "find": 0.1739,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 60338,
+    "pre_rate": 12.1271,
+    "post_n": 43689,
+    "post_rate": 11.4109,
+    "value": 0.9409,
+    "lo": 0.9023,
+    "hi": 0.9816
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2158,7 +2751,17 @@
     "occ": 0.0569,
     "find": 0.0062,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 527,
+    "pre_rate": 0.1059,
+    "post_n": 378,
+    "post_rate": 0.0987,
+    "value": 0.9321,
+    "lo": 0.7292,
+    "hi": 1.1879
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2191,7 +2794,17 @@
     "occ": 0.306,
     "find": 0.0447,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3689,
+    "pre_rate": 0.7414,
+    "post_n": 3410,
+    "post_rate": 0.8906,
+    "value": 1.2012,
+    "lo": 1.0961,
+    "hi": 1.3183
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2224,7 +2837,17 @@
     "occ": 0.0845,
     "find": 0.0236,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2181,
+    "pre_rate": 0.4383,
+    "post_n": 1697,
+    "post_rate": 0.4432,
+    "value": 1.0111,
+    "lo": 0.8988,
+    "hi": 1.1399
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2257,7 +2880,17 @@
     "occ": 0.1189,
     "find": 0.0286,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1925,
+    "pre_rate": 0.3869,
+    "post_n": 2248,
+    "post_rate": 0.5871,
+    "value": 1.5176,
+    "lo": 1.3655,
+    "hi": 1.7043
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2290,7 +2923,17 @@
     "occ": 0.5854,
     "find": 0.0795,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2379,
+    "pre_rate": 0.4781,
+    "post_n": 1985,
+    "post_rate": 0.5185,
+    "value": 1.0843,
+    "lo": 0.9107,
+    "hi": 1.2797
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2323,7 +2966,17 @@
     "occ": 0.0714,
     "find": 0.0174,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2597,
+    "pre_rate": 0.522,
+    "post_n": 1029,
+    "post_rate": 0.2688,
+    "value": 0.5149,
+    "lo": 0.4559,
+    "hi": 0.5847
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2356,7 +3009,17 @@
     "occ": 0.1216,
     "find": 0.0112,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 79,
+    "pre_rate": 0.0159,
+    "post_n": 59,
+    "post_rate": 0.0154,
+    "value": 0.9705,
+    "lo": 0.6596,
+    "hi": 1.4363
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2389,7 +3052,17 @@
     "occ": 0.1558,
     "find": 0.1714,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 24523,
+    "pre_rate": 4.9288,
+    "post_n": 21835,
+    "post_rate": 5.703,
+    "value": 1.1571,
+    "lo": 1.1148,
+    "hi": 1.1988
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2422,7 +3095,17 @@
     "occ": 0.2857,
     "find": 0.0398,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1455,
+    "pre_rate": 0.2924,
+    "post_n": 1530,
+    "post_rate": 0.3996,
+    "value": 1.3665,
+    "lo": 1.2301,
+    "hi": 1.5282
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2455,7 +3138,17 @@
     "occ": 0.0942,
     "find": 0.0596,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 12354,
+    "pre_rate": 2.483,
+    "post_n": 8893,
+    "post_rate": 2.3227,
+    "value": 0.9355,
+    "lo": 0.8708,
+    "hi": 1.0082
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2488,7 +3181,17 @@
     "occ": 0.0472,
     "find": 0.0075,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 598,
+    "pre_rate": 0.1202,
+    "post_n": 371,
+    "post_rate": 0.0969,
+    "value": 0.8062,
+    "lo": 0.6779,
+    "hi": 0.9407
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2521,7 +3224,17 @@
     "occ": 0.1156,
     "find": 0.0385,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3298,
+    "pre_rate": 0.6629,
+    "post_n": 1933,
+    "post_rate": 0.5049,
+    "value": 0.7617,
+    "lo": 0.6968,
+    "hi": 0.8277
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2554,7 +3267,17 @@
     "occ": 0.1053,
     "find": 0.0211,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1432,
+    "pre_rate": 0.2878,
+    "post_n": 1176,
+    "post_rate": 0.3072,
+    "value": 1.0672,
+    "lo": 0.9036,
+    "hi": 1.2598
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2587,7 +3310,17 @@
     "occ": 0.12,
     "find": 0.0062,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 347,
+    "pre_rate": 0.0697,
+    "post_n": 278,
+    "post_rate": 0.0726,
+    "value": 1.0411,
+    "lo": 0.7202,
+    "hi": 1.4838
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2620,7 +3353,17 @@
     "occ": 0.1,
     "find": 0.0248,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4058,
+    "pre_rate": 0.8156,
+    "post_n": 3611,
+    "post_rate": 0.9431,
+    "value": 1.1564,
+    "lo": 1.0721,
+    "hi": 1.2467
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2653,7 +3396,17 @@
     "occ": 0.3663,
     "find": 0.2911,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2033,
+    "pre_rate": 0.4086,
+    "post_n": 2570,
+    "post_rate": 0.6712,
+    "value": 1.6428,
+    "lo": 1.4812,
+    "hi": 1.83
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2686,7 +3439,17 @@
     "occ": 0.0795,
     "find": 0.0087,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 602,
+    "pre_rate": 0.121,
+    "post_n": 1995,
+    "post_rate": 0.5211,
+    "value": 4.3065,
+    "lo": 3.4138,
+    "hi": 5.6319
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2719,7 +3482,17 @@
     "occ": 0.2302,
     "find": 0.0286,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1909,
+    "pre_rate": 0.3837,
+    "post_n": 2147,
+    "post_rate": 0.5608,
+    "value": 1.4615,
+    "lo": 1.3139,
+    "hi": 1.6151
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2752,7 +3525,17 @@
     "occ": 0.075,
     "find": 0.0534,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4032,
+    "pre_rate": 0.8104,
+    "post_n": 3855,
+    "post_rate": 1.0069,
+    "value": 1.2425,
+    "lo": 1.0867,
+    "hi": 1.4144
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2785,7 +3568,17 @@
     "occ": 0.1243,
     "find": 0.1155,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 20539,
+    "pre_rate": 4.128,
+    "post_n": 17446,
+    "post_rate": 4.5566,
+    "value": 1.1038,
+    "lo": 1.0631,
+    "hi": 1.1446
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2818,7 +3611,17 @@
     "occ": 0.0959,
     "find": 0.0087,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 290,
+    "pre_rate": 0.0583,
+    "post_n": 427,
+    "post_rate": 0.1115,
+    "value": 1.9134,
+    "lo": 1.492,
+    "hi": 2.5068
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -2851,7 +3654,17 @@
     "occ": 0.0127,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 94,
+    "pre_rate": 0.0189,
+    "post_n": 85,
+    "post_rate": 0.0222,
+    "value": 1.1751,
+    "lo": 0.7912,
+    "hi": 1.6997
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2884,7 +3697,17 @@
     "occ": 0.0608,
     "find": 0.0062,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 731,
+    "pre_rate": 0.1469,
+    "post_n": 430,
+    "post_rate": 0.1123,
+    "value": 0.7644,
+    "lo": 0.6492,
+    "hi": 0.8993
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2917,7 +3740,17 @@
     "occ": 0.0725,
     "find": 0.0211,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 605,
+    "pre_rate": 0.1216,
+    "post_n": 574,
+    "post_rate": 0.1499,
+    "value": 1.2329,
+    "lo": 0.986,
+    "hi": 1.5392
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2950,7 +3783,17 @@
     "occ": 0.2353,
     "find": 0.0137,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 131,
+    "pre_rate": 0.0263,
+    "post_n": 110,
+    "post_rate": 0.0287,
+    "value": 1.0912,
+    "lo": 0.7818,
+    "hi": 1.4894
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -2983,7 +3826,17 @@
     "occ": 0.1,
     "find": 0.0087,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 877,
+    "pre_rate": 0.1763,
+    "post_n": 856,
+    "post_rate": 0.2236,
+    "value": 1.2684,
+    "lo": 1.0412,
+    "hi": 1.5549
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -3016,7 +3869,17 @@
     "occ": 0.1322,
     "find": 0.0373,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3349,
+    "pre_rate": 0.6731,
+    "post_n": 3215,
+    "post_rate": 0.8397,
+    "value": 1.2475,
+    "lo": 1.1657,
+    "hi": 1.3403
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -3049,7 +3912,17 @@
     "occ": 0.084,
     "find": 0.0112,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 424,
+    "pre_rate": 0.0852,
+    "post_n": 548,
+    "post_rate": 0.1431,
+    "value": 1.6796,
+    "lo": 1.3245,
+    "hi": 2.1114
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -3082,7 +3955,17 @@
     "occ": 0.0593,
     "find": 0.0075,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 658,
+    "pre_rate": 0.1322,
+    "post_n": 382,
+    "post_rate": 0.0998,
+    "value": 0.7544,
+    "lo": 0.6329,
+    "hi": 0.8844
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -3115,7 +3998,17 @@
     "occ": 0.3889,
     "find": 0.123,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 10049,
+    "pre_rate": 2.0197,
+    "post_n": 14207,
+    "post_rate": 3.7107,
+    "value": 1.8372,
+    "lo": 1.6733,
+    "hi": 2.029
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -3148,7 +4041,17 @@
     "occ": 0.2857,
     "find": 0.0422,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 983,
+    "pre_rate": 0.1976,
+    "post_n": 867,
+    "post_rate": 0.2264,
+    "value": 1.1462,
+    "lo": 0.9789,
+    "hi": 1.3529
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -3181,7 +4084,17 @@
     "occ": 0.165,
     "find": 0.0584,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 7843,
+    "pre_rate": 1.5763,
+    "post_n": 6186,
+    "post_rate": 1.6157,
+    "value": 1.025,
+    "lo": 0.9584,
+    "hi": 1.0928
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -3214,7 +4127,17 @@
     "occ": 0.0659,
     "find": 0.0075,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1847,
+    "pre_rate": 0.3712,
+    "post_n": 1215,
+    "post_rate": 0.3173,
+    "value": 0.8549,
+    "lo": 0.7621,
+    "hi": 0.9626
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -3247,7 +4170,17 @@
     "occ": 0.0929,
     "find": 0.0224,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2947,
+    "pre_rate": 0.5923,
+    "post_n": 2811,
+    "post_rate": 0.7342,
+    "value": 1.2395,
+    "lo": 1.1315,
+    "hi": 1.3554
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -3280,7 +4213,17 @@
     "occ": 0.2216,
     "find": 0.0422,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2143,
+    "pre_rate": 0.4307,
+    "post_n": 1270,
+    "post_rate": 0.3317,
+    "value": 0.7701,
+    "lo": 0.6898,
+    "hi": 0.8592
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -3313,7 +4256,17 @@
     "occ": 0.0233,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 89,
+    "pre_rate": 0.0179,
+    "post_n": 141,
+    "post_rate": 0.0368,
+    "value": 2.0588,
+    "lo": 1.1984,
+    "hi": 3.6978
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -3346,7 +4299,17 @@
     "occ": 0.1461,
     "find": 0.0559,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3306,
+    "pre_rate": 0.6645,
+    "post_n": 2063,
+    "post_rate": 0.5388,
+    "value": 0.8109,
+    "lo": 0.7431,
+    "hi": 0.8846
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -3379,7 +4342,17 @@
     "occ": 0.2,
     "find": 0.036,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1652,
+    "pre_rate": 0.332,
+    "post_n": 1321,
+    "post_rate": 0.345,
+    "value": 1.0391,
+    "lo": 0.9239,
+    "hi": 1.1716
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -3412,7 +4385,17 @@
     "occ": 0.114,
     "find": 0.036,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 7852,
+    "pre_rate": 1.5781,
+    "post_n": 7890,
+    "post_rate": 2.0607,
+    "value": 1.3058,
+    "lo": 1.1787,
+    "hi": 1.4497
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -3445,7 +4428,17 @@
     "occ": 0.0597,
     "find": 0.0857,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 33934,
+    "pre_rate": 6.8202,
+    "post_n": 30079,
+    "post_rate": 7.8562,
+    "value": 1.1519,
+    "lo": 1.1037,
+    "hi": 1.2037
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -3478,7 +4471,17 @@
     "occ": 0.0513,
     "find": 0.0075,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 557,
+    "pre_rate": 0.1119,
+    "post_n": 458,
+    "post_rate": 0.1196,
+    "value": 1.0685,
+    "lo": 0.8348,
+    "hi": 1.3671
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -3511,7 +4514,17 @@
     "occ": 0.4471,
     "find": 0.0435,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 617,
+    "pre_rate": 0.124,
+    "post_n": 661,
+    "post_rate": 0.1726,
+    "value": 1.3922,
+    "lo": 1.2095,
+    "hi": 1.6132
+   },
+   "rose": true
   },
   {
    "table": "Candidates: primary",
@@ -3544,7 +4557,17 @@
     "occ": 0.044,
     "find": 0.005,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 453,
+    "pre_rate": 0.091,
+    "post_n": 292,
+    "post_rate": 0.0763,
+    "value": 0.8377,
+    "lo": 0.6671,
+    "hi": 1.0588
+   },
+   "rose": false
   },
   {
    "table": "Candidates: primary",
@@ -3577,7 +4600,2124 @@
     "occ": 0.2133,
     "find": 0.0186,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 86,
+    "pre_rate": 0.0173,
+    "post_n": 139,
+    "post_rate": 0.0363,
+    "value": 2.1004,
+    "lo": 1.4957,
+    "hi": 2.9275
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 1,
+   "subtree": "ROOT:NOUN(>punct:PUNCT:.)",
+   "discovery_rank": 1,
+   "llm_n": 539,
+   "llm_docs": 34,
+   "pool_n": 1986,
+   "ratio": 3.5844,
+   "g2": 474.2803,
+   "folded": 53,
+   "heldout": {
+    "value": 4.2459,
+    "lo": 3.2807,
+    "hi": 5.3251,
+    "llm_n": 717,
+    "pool_n": 2460
+   },
+   "replicates": true,
+   "llm_rate": 8.9469,
+   "author_rate": 4.1279,
+   "author_n": 329,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0255,
+    "find": 0.0012,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 7480,
+    "pre_rate": 1.5034,
+    "post_n": 8703,
+    "post_rate": 2.2731,
+    "value": 1.512,
+    "lo": 1.4137,
+    "hi": 1.6179
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 2,
+   "subtree": "ROOT:VERB(<punct:PUNCT:;)",
+   "discovery_rank": 2,
+   "llm_n": 266,
+   "llm_docs": 31,
+   "pool_n": 502,
+   "ratio": 7.6871,
+   "g2": 459.8329,
+   "folded": 51,
+   "heldout": {
+    "value": 8.0554,
+    "lo": 6.2618,
+    "hi": 10.0005,
+    "llm_n": 311,
+    "pool_n": 685
+   },
+   "replicates": true,
+   "llm_rate": 4.1102,
+   "author_rate": 0.3011,
+   "author_n": 24,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0156,
+    "find": 0.0112,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 1589,
+    "pre_rate": 0.3194,
+    "post_n": 3156,
+    "post_rate": 0.8243,
+    "value": 2.581,
+    "lo": 2.1954,
+    "hi": 3.0467
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 3,
+   "subtree": "ROOT:VERB(<ccomp:VERB)",
+   "discovery_rank": 4,
+   "llm_n": 327,
+   "llm_docs": 31,
+   "pool_n": 857,
+   "ratio": 4.6464,
+   "g2": 425.8928,
+   "folded": 78,
+   "heldout": {
+    "value": 4.1634,
+    "lo": 3.5185,
+    "hi": 4.8549,
+    "llm_n": 349,
+    "pool_n": 1129
+   },
+   "replicates": true,
+   "llm_rate": 4.8154,
+   "author_rate": 0.7403,
+   "author_n": 59,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0473,
+    "find": 0.0311,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 4385,
+    "pre_rate": 0.8813,
+    "post_n": 6205,
+    "post_rate": 1.6207,
+    "value": 1.8389,
+    "lo": 1.6728,
+    "hi": 2.025
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 4,
+   "subtree": "poss:NOUN(>case:PART:'s)",
+   "discovery_rank": 5,
+   "llm_n": 280,
+   "llm_docs": 28,
+   "pool_n": 633,
+   "ratio": 6.3657,
+   "g2": 418.09,
+   "folded": 4,
+   "heldout": {
+    "value": 5.2782,
+    "lo": 3.5011,
+    "hi": 8.3643,
+    "llm_n": 362,
+    "pool_n": 1301
+   },
+   "replicates": true,
+   "llm_rate": 4.5732,
+   "author_rate": 0.5019,
+   "author_n": 40,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0981,
+    "find": 0.0696,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 3451,
+    "pre_rate": 0.6936,
+    "post_n": 3339,
+    "post_rate": 0.8721,
+    "value": 1.2573,
+    "lo": 1.077,
+    "hi": 1.4659
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 5,
+   "subtree": "prep:ADP:per(>pobj:NOUN)",
+   "discovery_rank": 7,
+   "llm_n": 176,
+   "llm_docs": 24,
+   "pool_n": 232,
+   "ratio": 12.83,
+   "g2": 386.2145,
+   "folded": 1,
+   "heldout": {
+    "value": 12.1898,
+    "lo": 8.1396,
+    "hi": 17.3147,
+    "llm_n": 219,
+    "pool_n": 271
+   },
+   "replicates": true,
+   "llm_rate": 2.8137,
+   "author_rate": 0.1757,
+   "author_n": 14,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0911,
+    "find": 0.0373,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 3385,
+    "pre_rate": 0.6803,
+    "post_n": 3767,
+    "post_rate": 0.9839,
+    "value": 1.4462,
+    "lo": 1.2755,
+    "hi": 1.639
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 6,
+   "subtree": "appos:NOUN(>punct:PUNCT:,)",
+   "discovery_rank": 8,
+   "llm_n": 265,
+   "llm_docs": 26,
+   "pool_n": 691,
+   "ratio": 6.3963,
+   "g2": 346.8625,
+   "folded": 12,
+   "heldout": {
+    "value": 5.1717,
+    "lo": 3.8524,
+    "hi": 6.6788,
+    "llm_n": 283,
+    "pool_n": 837
+   },
+   "replicates": true,
+   "llm_rate": 3.9036,
+   "author_rate": 0.9786,
+   "author_n": 78,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.2391,
+    "find": 0.1193,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 4065,
+    "pre_rate": 0.817,
+    "post_n": 5180,
+    "post_rate": 1.3529,
+    "value": 1.656,
+    "lo": 1.5068,
+    "hi": 1.8257
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 7,
+   "subtree": "attr:NOUN(<det:DET:the)",
+   "discovery_rank": 9,
+   "llm_n": 292,
+   "llm_docs": 33,
+   "pool_n": 934,
+   "ratio": 3.8326,
+   "g2": 307.0167,
+   "folded": 6,
+   "heldout": {
+    "value": 4.1534,
+    "lo": 3.5053,
+    "hi": 4.9532,
+    "llm_n": 378,
+    "pool_n": 1319
+   },
+   "replicates": true,
+   "llm_rate": 4.7726,
+   "author_rate": 2.0075,
+   "author_n": 160,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0552,
+    "find": 0.0422,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 6904,
+    "pre_rate": 1.3876,
+    "post_n": 4982,
+    "post_rate": 1.3012,
+    "value": 0.9377,
+    "lo": 0.8617,
+    "hi": 1.024
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 8,
+   "subtree": "ROOT:AUX:be(>attr:NOUN)",
+   "discovery_rank": 10,
+   "llm_n": 516,
+   "llm_docs": 35,
+   "pool_n": 2462,
+   "ratio": 2.5429,
+   "g2": 303.4217,
+   "folded": 76,
+   "heldout": {
+    "value": 2.7546,
+    "lo": 2.3862,
+    "hi": 3.2225,
+    "llm_n": 693,
+    "pool_n": 3335
+   },
+   "replicates": true,
+   "llm_rate": 8.6121,
+   "author_rate": 6.1479,
+   "author_n": 490,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "CORRECTIVE_CONTRAST / cc_negated_apposition",
+    "occ": 0.0414,
+    "find": 0.0,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 11800,
+    "pre_rate": 2.3716,
+    "post_n": 7098,
+    "post_rate": 1.8539,
+    "value": 0.7817,
+    "lo": 0.724,
+    "hi": 0.8421
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 9,
+   "subtree": "prep:ADP:at(>pobj:PROPN)",
+   "discovery_rank": 11,
+   "llm_n": 104,
+   "llm_docs": 21,
+   "pool_n": 85,
+   "ratio": 16.1799,
+   "g2": 289.562,
+   "folded": 0,
+   "heldout": {
+    "value": 14.2207,
+    "lo": 7.0374,
+    "hi": 25.9806,
+    "llm_n": 157,
+    "pool_n": 153
+   },
+   "replicates": true,
+   "llm_rate": 1.8592,
+   "author_rate": 0.1506,
+   "author_n": 12,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.069,
+    "find": 0.0211,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 707,
+    "pre_rate": 0.1421,
+    "post_n": 727,
+    "post_rate": 0.1899,
+    "value": 1.3363,
+    "lo": 1.0403,
+    "hi": 1.698
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 10,
+   "subtree": "prep:ADP:at(>pobj:NOUN)",
+   "discovery_rank": 13,
+   "llm_n": 324,
+   "llm_docs": 29,
+   "pool_n": 1206,
+   "ratio": 2.9524,
+   "g2": 281.1937,
+   "folded": 2,
+   "heldout": {
+    "value": 3.1377,
+    "lo": 2.5862,
+    "hi": 3.6965,
+    "llm_n": 486,
+    "pool_n": 1827
+   },
+   "replicates": true,
+   "llm_rate": 5.7699,
+   "author_rate": 1.1794,
+   "author_n": 94,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0827,
+    "find": 0.0671,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 11274,
+    "pre_rate": 2.2659,
+    "post_n": 10193,
+    "post_rate": 2.6623,
+    "value": 1.1749,
+    "lo": 1.0962,
+    "hi": 1.2657
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 11,
+   "subtree": "pobj:NOUN(<det:DET:every)",
+   "discovery_rank": 21,
+   "llm_n": 94,
+   "llm_docs": 18,
+   "pool_n": 86,
+   "ratio": 9.8445,
+   "g2": 249.0779,
+   "folded": 1,
+   "heldout": {
+    "value": 6.2369,
+    "lo": 4.1565,
+    "hi": 8.5346,
+    "llm_n": 83,
+    "pool_n": 141
+   },
+   "replicates": true,
+   "llm_rate": 1.2608,
+   "author_rate": 0.0251,
+   "author_n": 2,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1017,
+    "find": 0.0211,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 1003,
+    "pre_rate": 0.2016,
+    "post_n": 1008,
+    "post_rate": 0.2633,
+    "value": 1.306,
+    "lo": 1.072,
+    "hi": 1.6069
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 12,
+   "subtree": "appos:PROPN(>punct:PUNCT:,)",
+   "discovery_rank": 23,
+   "llm_n": 188,
+   "llm_docs": 30,
+   "pool_n": 488,
+   "ratio": 5.481,
+   "g2": 247.169,
+   "folded": 6,
+   "heldout": {
+    "value": 5.3763,
+    "lo": 3.6526,
+    "hi": 7.6159,
+    "llm_n": 230,
+    "pool_n": 565
+   },
+   "replicates": true,
+   "llm_rate": 2.9775,
+   "author_rate": 1.9698,
+   "author_n": 157,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.2057,
+    "find": 0.082,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 2175,
+    "pre_rate": 0.4371,
+    "post_n": 2547,
+    "post_rate": 0.6652,
+    "value": 1.5218,
+    "lo": 1.352,
+    "hi": 1.7247
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 13,
+   "subtree": "conj:VERB(<nsubj:NOUN)",
+   "discovery_rank": 24,
+   "llm_n": 243,
+   "llm_docs": 28,
+   "pool_n": 805,
+   "ratio": 3.1917,
+   "g2": 245.0185,
+   "folded": 7,
+   "heldout": {
+    "value": 3.2442,
+    "lo": 2.6164,
+    "hi": 3.9438,
+    "llm_n": 294,
+    "pool_n": 1224
+   },
+   "replicates": true,
+   "llm_rate": 3.8252,
+   "author_rate": 1.1041,
+   "author_n": 88,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.2179,
+    "find": 0.118,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 4074,
+    "pre_rate": 0.8188,
+    "post_n": 4963,
+    "post_rate": 1.2963,
+    "value": 1.5831,
+    "lo": 1.4519,
+    "hi": 1.7275
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 14,
+   "subtree": "ROOT:VERB(<nsubj:PROPN, >punct:PUNCT:.)",
+   "discovery_rank": 27,
+   "llm_n": 404,
+   "llm_docs": 32,
+   "pool_n": 1953,
+   "ratio": 2.4577,
+   "g2": 231.968,
+   "folded": 16,
+   "heldout": {
+    "value": 2.6953,
+    "lo": 2.183,
+    "hi": 3.2769,
+    "llm_n": 530,
+    "pool_n": 2518
+   },
+   "replicates": true,
+   "llm_rate": 6.6532,
+   "author_rate": 3.8393,
+   "author_n": 306,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0385,
+    "find": 0.0,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 15261,
+    "pre_rate": 3.0672,
+    "post_n": 14840,
+    "post_rate": 3.876,
+    "value": 1.2637,
+    "lo": 1.1659,
+    "hi": 1.3634
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 15,
+   "subtree": "attr:NOUN(>punct:PUNCT:,)",
+   "discovery_rank": 28,
+   "llm_n": 142,
+   "llm_docs": 29,
+   "pool_n": 289,
+   "ratio": 4.8301,
+   "g2": 231.4699,
+   "folded": 7,
+   "heldout": {
+    "value": 4.776,
+    "lo": 3.6889,
+    "hi": 6.2807,
+    "llm_n": 208,
+    "pool_n": 492
+   },
+   "replicates": true,
+   "llm_rate": 2.4932,
+   "author_rate": 0.7654,
+   "author_n": 61,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "CORRECTIVE_CONTRAST / cc_negated_apposition",
+    "occ": 0.1857,
+    "find": 0.3099,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 2119,
+    "pre_rate": 0.4259,
+    "post_n": 1497,
+    "post_rate": 0.391,
+    "value": 0.9181,
+    "lo": 0.8236,
+    "hi": 1.0243
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 16,
+   "subtree": "poss:PROPN(>case:PART:'s)",
+   "discovery_rank": 31,
+   "llm_n": 147,
+   "llm_docs": 24,
+   "pool_n": 331,
+   "ratio": 5.0085,
+   "g2": 220.2603,
+   "folded": 2,
+   "heldout": {
+    "value": 3.259,
+    "lo": 2.1323,
+    "hi": 4.5862,
+    "llm_n": 130,
+    "pool_n": 470
+   },
+   "replicates": true,
+   "llm_rate": 1.9732,
+   "author_rate": 0.6148,
+   "author_n": 49,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1083,
+    "find": 0.0335,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 3233,
+    "pre_rate": 0.6498,
+    "post_n": 3321,
+    "post_rate": 0.8674,
+    "value": 1.3349,
+    "lo": 1.1421,
+    "hi": 1.5462
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 17,
+   "subtree": "conj:NOUN(<det:DET:the)",
+   "discovery_rank": 35,
+   "llm_n": 237,
+   "llm_docs": 31,
+   "pool_n": 868,
+   "ratio": 3.3914,
+   "g2": 210.2417,
+   "folded": 4,
+   "heldout": {
+    "value": 3.4861,
+    "lo": 2.8696,
+    "hi": 4.2658,
+    "llm_n": 294,
+    "pool_n": 1230
+   },
+   "replicates": true,
+   "llm_rate": 3.7825,
+   "author_rate": 1.2296,
+   "author_n": 98,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.2561,
+    "find": 0.1342,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 8228,
+    "pre_rate": 1.6537,
+    "post_n": 5420,
+    "post_rate": 1.4156,
+    "value": 0.856,
+    "lo": 0.7995,
+    "hi": 0.9147
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 18,
+   "subtree": "attr:NOUN(>appos:NOUN)",
+   "discovery_rank": 37,
+   "llm_n": 93,
+   "llm_docs": 24,
+   "pool_n": 120,
+   "ratio": 7.9442,
+   "g2": 206.6193,
+   "folded": 7,
+   "heldout": {
+    "value": 10.8935,
+    "lo": 7.917,
+    "hi": 14.9672,
+    "llm_n": 139,
+    "pool_n": 157
+   },
+   "replicates": true,
+   "llm_rate": 1.6526,
+   "author_rate": 0.276,
+   "author_n": 22,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "CORRECTIVE_CONTRAST / cc_negated_apposition",
+    "occ": 0.2629,
+    "find": 0.2535,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 701,
+    "pre_rate": 0.1409,
+    "post_n": 582,
+    "post_rate": 0.152,
+    "value": 1.0789,
+    "lo": 0.914,
+    "hi": 1.3006
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 19,
+   "subtree": "nsubj:NOUN(<nummod:NUM)",
+   "discovery_rank": 38,
+   "llm_n": 165,
+   "llm_docs": 26,
+   "pool_n": 452,
+   "ratio": 4.3459,
+   "g2": 205.5788,
+   "folded": 2,
+   "heldout": {
+    "value": 3.3942,
+    "lo": 2.7167,
+    "hi": 4.1937,
+    "llm_n": 161,
+    "pool_n": 615
+   },
+   "replicates": true,
+   "llm_rate": 2.3222,
+   "author_rate": 1.2923,
+   "author_n": 103,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0828,
+    "find": 0.0323,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 3372,
+    "pre_rate": 0.6777,
+    "post_n": 3337,
+    "post_rate": 0.8716,
+    "value": 1.286,
+    "lo": 1.1692,
+    "hi": 1.4215
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 20,
+   "subtree": "pobj:NOUN(<nummod:NUM)",
+   "discovery_rank": 41,
+   "llm_n": 281,
+   "llm_docs": 28,
+   "pool_n": 1224,
+   "ratio": 2.6754,
+   "g2": 193.0871,
+   "folded": 0,
+   "heldout": {
+    "value": 1.7898,
+    "lo": 1.4377,
+    "hi": 2.1452,
+    "llm_n": 253,
+    "pool_n": 1750
+   },
+   "replicates": true,
+   "llm_rate": 3.8039,
+   "author_rate": 1.4554,
+   "author_n": 116,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0918,
+    "find": 0.0534,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 22788,
+    "pre_rate": 4.5801,
+    "post_n": 19587,
+    "post_rate": 5.1158,
+    "value": 1.117,
+    "lo": 1.0553,
+    "hi": 1.1797
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 21,
+   "subtree": "appos:NOUN(<det:DET:the)",
+   "discovery_rank": 45,
+   "llm_n": 163,
+   "llm_docs": 25,
+   "pool_n": 485,
+   "ratio": 5.7408,
+   "g2": 186.0601,
+   "folded": 2,
+   "heldout": {
+    "value": 6.3029,
+    "lo": 4.6519,
+    "hi": 8.0675,
+    "llm_n": 204,
+    "pool_n": 537
+   },
+   "replicates": true,
+   "llm_rate": 2.6143,
+   "author_rate": 0.7403,
+   "author_n": 59,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1717,
+    "find": 0.0634,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 2498,
+    "pre_rate": 0.5021,
+    "post_n": 2016,
+    "post_rate": 0.5265,
+    "value": 1.0488,
+    "lo": 0.9508,
+    "hi": 1.1605
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 22,
+   "subtree": "attr:NOUN(<compound:NOUN)",
+   "discovery_rank": 46,
+   "llm_n": 229,
+   "llm_docs": 32,
+   "pool_n": 895,
+   "ratio": 2.7673,
+   "g2": 185.6327,
+   "folded": 1,
+   "heldout": {
+    "value": 2.8647,
+    "lo": 2.2419,
+    "hi": 3.6256,
+    "llm_n": 306,
+    "pool_n": 1334
+   },
+   "replicates": true,
+   "llm_rate": 3.811,
+   "author_rate": 2.6599,
+   "author_n": 212,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0636,
+    "find": 0.0385,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 5439,
+    "pre_rate": 1.0932,
+    "post_n": 4042,
+    "post_rate": 1.0557,
+    "value": 0.9657,
+    "lo": 0.8924,
+    "hi": 1.0432
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 23,
+   "subtree": "ROOT:AUX:be(<punct:PUNCT:;)",
+   "discovery_rank": 47,
+   "llm_n": 92,
+   "llm_docs": 23,
+   "pool_n": 141,
+   "ratio": 9.2941,
+   "g2": 184.0038,
+   "folded": 10,
+   "heldout": {
+    "value": 10.344,
+    "lo": 7.3482,
+    "hi": 14.2945,
+    "llm_n": 128,
+    "pool_n": 202
+   },
+   "replicates": true,
+   "llm_rate": 1.5671,
+   "author_rate": 0.1255,
+   "author_n": 10,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0182,
+    "find": 0.005,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 357,
+    "pre_rate": 0.0718,
+    "post_n": 597,
+    "post_rate": 0.1559,
+    "value": 2.1731,
+    "lo": 1.704,
+    "hi": 2.7519
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 24,
+   "subtree": "ROOT:VERB(>prep:ADP:at)",
+   "discovery_rank": 48,
+   "llm_n": 119,
+   "llm_docs": 22,
+   "pool_n": 259,
+   "ratio": 4.6587,
+   "g2": 183.5658,
+   "folded": 13,
+   "heldout": {
+    "value": 4.7899,
+    "lo": 3.6309,
+    "hi": 6.1353,
+    "llm_n": 169,
+    "pool_n": 395
+   },
+   "replicates": true,
+   "llm_rate": 2.0515,
+   "author_rate": 0.2007,
+   "author_n": 16,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0382,
+    "find": 0.0137,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 2603,
+    "pre_rate": 0.5232,
+    "post_n": 2541,
+    "post_rate": 0.6637,
+    "value": 1.2686,
+    "lo": 1.1667,
+    "hi": 1.3803
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 25,
+   "subtree": "ROOT:VERB(>dobj:PRON:it, >punct:PUNCT:.)",
+   "discovery_rank": 50,
+   "llm_n": 66,
+   "llm_docs": 22,
+   "pool_n": 58,
+   "ratio": 15.463,
+   "g2": 178.0784,
+   "folded": 3,
+   "heldout": {
+    "value": 16.8202,
+    "lo": 11.4464,
+    "hi": 25.2062,
+    "llm_n": 84,
+    "pool_n": 68
+   },
+   "replicates": true,
+   "llm_rate": 1.0685,
+   "author_rate": 0.0627,
+   "author_n": 5,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0533,
+    "find": 0.0012,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 252,
+    "pre_rate": 0.0506,
+    "post_n": 325,
+    "post_rate": 0.0849,
+    "value": 1.676,
+    "lo": 1.3714,
+    "hi": 2.0495
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 26,
+   "subtree": "dobj:NOUN(<det:DET:no)",
+   "discovery_rank": 53,
+   "llm_n": 119,
+   "llm_docs": 28,
+   "pool_n": 272,
+   "ratio": 5.7285,
+   "g2": 175.9888,
+   "folded": 1,
+   "heldout": {
+    "value": 7.4103,
+    "lo": 5.2463,
+    "hi": 10.6855,
+    "llm_n": 166,
+    "pool_n": 344
+   },
+   "replicates": true,
+   "llm_rate": 2.0301,
+   "author_rate": 0.276,
+   "author_n": 22,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1018,
+    "find": 0.0298,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 616,
+    "pre_rate": 0.1238,
+    "post_n": 693,
+    "post_rate": 0.181,
+    "value": 1.462,
+    "lo": 1.2344,
+    "hi": 1.7427
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 27,
+   "subtree": "nsubj:NOUN(<det:DET:every)",
+   "discovery_rank": 55,
+   "llm_n": 60,
+   "llm_docs": 18,
+   "pool_n": 44,
+   "ratio": 12.4845,
+   "g2": 174.6117,
+   "folded": 0,
+   "heldout": {
+    "value": 11.7443,
+    "lo": 7.4484,
+    "hi": 19.5751,
+    "llm_n": 46,
+    "pool_n": 50
+   },
+   "replicates": true,
+   "llm_rate": 0.7551,
+   "author_rate": 0.0,
+   "author_n": 0,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0943,
+    "find": 0.0149,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 308,
+    "pre_rate": 0.0619,
+    "post_n": 457,
+    "post_rate": 0.1194,
+    "value": 1.9282,
+    "lo": 1.456,
+    "hi": 2.5252
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 28,
+   "subtree": "nsubj:NOUN(<det:DET:no)",
+   "discovery_rank": 57,
+   "llm_n": 73,
+   "llm_docs": 23,
+   "pool_n": 89,
+   "ratio": 9.609,
+   "g2": 167.4538,
+   "folded": 0,
+   "heldout": {
+    "value": 8.673,
+    "lo": 5.5372,
+    "hi": 13.6669,
+    "llm_n": 74,
+    "pool_n": 124
+   },
+   "replicates": true,
+   "llm_rate": 1.0471,
+   "author_rate": 0.1255,
+   "author_n": 10,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0612,
+    "find": 0.0112,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 345,
+    "pre_rate": 0.0693,
+    "post_n": 441,
+    "post_rate": 0.1152,
+    "value": 1.6611,
+    "lo": 1.3425,
+    "hi": 2.0562
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 29,
+   "subtree": "appos:NOUN(<compound:NOUN)",
+   "discovery_rank": 58,
+   "llm_n": 257,
+   "llm_docs": 28,
+   "pool_n": 1157,
+   "ratio": 3.5667,
+   "g2": 167.2373,
+   "folded": 1,
+   "heldout": {
+    "value": 3.9792,
+    "lo": 2.9663,
+    "hi": 5.0309,
+    "llm_n": 314,
+    "pool_n": 1491
+   },
+   "replicates": true,
+   "llm_rate": 4.0674,
+   "author_rate": 3.7013,
+   "author_n": 295,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1296,
+    "find": 0.0783,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 6243,
+    "pre_rate": 1.2548,
+    "post_n": 6951,
+    "post_rate": 1.8155,
+    "value": 1.4469,
+    "lo": 1.3403,
+    "hi": 1.5673
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 30,
+   "subtree": "ccomp:VERB(<nsubj:PROPN)",
+   "discovery_rank": 59,
+   "llm_n": 129,
+   "llm_docs": 27,
+   "pool_n": 341,
+   "ratio": 4.5448,
+   "g2": 166.5945,
+   "folded": 2,
+   "heldout": {
+    "value": 5.5369,
+    "lo": 4.1267,
+    "hi": 7.0393,
+    "llm_n": 174,
+    "pool_n": 435
+   },
+   "replicates": true,
+   "llm_rate": 2.1584,
+   "author_rate": 0.7904,
+   "author_n": 63,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.066,
+    "find": 0.0211,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 2259,
+    "pre_rate": 0.454,
+    "post_n": 2421,
+    "post_rate": 0.6323,
+    "value": 1.3927,
+    "lo": 1.2442,
+    "hi": 1.5512
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 31,
+   "subtree": "nsubj:NOUN(>appos:NOUN, >punct:PUNCT:,)",
+   "discovery_rank": 61,
+   "llm_n": 79,
+   "llm_docs": 13,
+   "pool_n": 115,
+   "ratio": 9.3411,
+   "g2": 163.2713,
+   "folded": 0,
+   "heldout": {
+    "value": 4.7533,
+    "lo": 2.502,
+    "hi": 8.2988,
+    "llm_n": 58,
+    "pool_n": 184
+   },
+   "replicates": true,
+   "llm_rate": 0.9759,
+   "author_rate": 0.3262,
+   "author_n": 26,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1533,
+    "find": 0.0174,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 671,
+    "pre_rate": 0.1349,
+    "post_n": 953,
+    "post_rate": 0.2489,
+    "value": 1.8457,
+    "lo": 1.5586,
+    "hi": 2.2186
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 32,
+   "subtree": "ROOT:AUX:be(<ccomp:VERB)",
+   "discovery_rank": 64,
+   "llm_n": 97,
+   "llm_docs": 27,
+   "pool_n": 199,
+   "ratio": 5.8105,
+   "g2": 157.1045,
+   "folded": 10,
+   "heldout": {
+    "value": 6.1458,
+    "lo": 4.7561,
+    "hi": 7.7807,
+    "llm_n": 121,
+    "pool_n": 281
+   },
+   "replicates": true,
+   "llm_rate": 1.5529,
+   "author_rate": 0.1882,
+   "author_n": 15,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0275,
+    "find": 0.0075,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 915,
+    "pre_rate": 0.1839,
+    "post_n": 962,
+    "post_rate": 0.2513,
+    "value": 1.3663,
+    "lo": 1.1729,
+    "hi": 1.579
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 33,
+   "subtree": "appos:NOUN(<amod:ADJ)",
+   "discovery_rank": 67,
+   "llm_n": 189,
+   "llm_docs": 24,
+   "pool_n": 735,
+   "ratio": 4.0442,
+   "g2": 154.3036,
+   "folded": 0,
+   "heldout": {
+    "value": 3.5255,
+    "lo": 2.274,
+    "hi": 4.9653,
+    "llm_n": 216,
+    "pool_n": 963
+   },
+   "replicates": true,
+   "llm_rate": 2.8849,
+   "author_rate": 2.3964,
+   "author_n": 191,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.121,
+    "find": 0.0534,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 5202,
+    "pre_rate": 1.0455,
+    "post_n": 5909,
+    "post_rate": 1.5433,
+    "value": 1.4761,
+    "lo": 1.3545,
+    "hi": 1.6051
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 34,
+   "subtree": "ROOT:AUX:be(>punct:PUNCT:.)",
+   "discovery_rank": 70,
+   "llm_n": 800,
+   "llm_docs": 35,
+   "pool_n": 5942,
+   "ratio": 1.6202,
+   "g2": 151.75,
+   "folded": 18,
+   "heldout": {
+    "value": 1.6849,
+    "lo": 1.5034,
+    "hi": 1.9039,
+    "llm_n": 1015,
+    "pool_n": 8012
+   },
+   "replicates": true,
+   "llm_rate": 12.9288,
+   "author_rate": 9.3473,
+   "author_n": 745,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0138,
+    "find": 0.0012,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 32718,
+    "pre_rate": 6.5758,
+    "post_n": 17737,
+    "post_rate": 4.6326,
+    "value": 0.7045,
+    "lo": 0.669,
+    "hi": 0.7394
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 35,
+   "subtree": "ROOT:NOUN(>punct:PUNCT:,)",
+   "discovery_rank": 71,
+   "llm_n": 159,
+   "llm_docs": 22,
+   "pool_n": 555,
+   "ratio": 3.8082,
+   "g2": 150.2105,
+   "folded": 0,
+   "heldout": {
+    "value": 4.0028,
+    "lo": 2.9022,
+    "hi": 5.2175,
+    "llm_n": 186,
+    "pool_n": 657
+   },
+   "replicates": true,
+   "llm_rate": 2.4575,
+   "author_rate": 1.0037,
+   "author_n": 80,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1275,
+    "find": 0.0398,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 1602,
+    "pre_rate": 0.322,
+    "post_n": 2398,
+    "post_rate": 0.6263,
+    "value": 1.9452,
+    "lo": 1.7658,
+    "hi": 2.1449
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 37,
+   "subtree": "appos:NOUN(<nummod:NUM)",
+   "discovery_rank": 82,
+   "llm_n": 128,
+   "llm_docs": 17,
+   "pool_n": 410,
+   "ratio": 5.3631,
+   "g2": 134.3607,
+   "folded": 1,
+   "heldout": {
+    "value": 4.7472,
+    "lo": 2.6741,
+    "hi": 8.0417,
+    "llm_n": 154,
+    "pool_n": 758
+   },
+   "replicates": true,
+   "llm_rate": 2.0088,
+   "author_rate": 1.468,
+   "author_n": 117,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0957,
+    "find": 0.0298,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 3253,
+    "pre_rate": 0.6538,
+    "post_n": 3479,
+    "post_rate": 0.9087,
+    "value": 1.3898,
+    "lo": 1.2186,
+    "hi": 1.5856
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 38,
+   "subtree": "dobj:NOUN(<nummod:NUM)",
+   "discovery_rank": 84,
+   "llm_n": 186,
+   "llm_docs": 30,
+   "pool_n": 790,
+   "ratio": 2.6538,
+   "g2": 133.0614,
+   "folded": 3,
+   "heldout": {
+    "value": 2.2833,
+    "lo": 1.8131,
+    "hi": 2.8431,
+    "llm_n": 215,
+    "pool_n": 1160
+   },
+   "replicates": true,
+   "llm_rate": 2.8565,
+   "author_rate": 1.0665,
+   "author_n": 85,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0873,
+    "find": 0.041,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 13125,
+    "pre_rate": 2.6379,
+    "post_n": 11287,
+    "post_rate": 2.948,
+    "value": 1.1175,
+    "lo": 1.0528,
+    "hi": 1.1873
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 39,
+   "subtree": "ROOT:VERB(>punct:PUNCT:., >punct:PUNCT::)",
+   "discovery_rank": 85,
+   "llm_n": 78,
+   "llm_docs": 23,
+   "pool_n": 150,
+   "ratio": 5.8208,
+   "g2": 132.9196,
+   "folded": 3,
+   "heldout": {
+    "value": 4.0192,
+    "lo": 2.5583,
+    "hi": 5.5368,
+    "llm_n": 76,
+    "pool_n": 195
+   },
+   "replicates": true,
+   "llm_rate": 1.097,
+   "author_rate": 0.1882,
+   "author_n": 15,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0065,
+    "find": 0.0,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 941,
+    "pre_rate": 0.1891,
+    "post_n": 1463,
+    "post_rate": 0.3821,
+    "value": 2.0204,
+    "lo": 1.8013,
+    "hi": 2.2646
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 40,
+   "subtree": "agent:ADP:by(>pobj:PROPN)",
+   "discovery_rank": 87,
+   "llm_n": 152,
+   "llm_docs": 26,
+   "pool_n": 566,
+   "ratio": 4.1422,
+   "g2": 131.8474,
+   "folded": 2,
+   "heldout": {
+    "value": 4.5925,
+    "lo": 3.1004,
+    "hi": 6.4261,
+    "llm_n": 215,
+    "pool_n": 803
+   },
+   "replicates": true,
+   "llm_rate": 2.6143,
+   "author_rate": 0.6524,
+   "author_n": 52,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0599,
+    "find": 0.0236,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 2300,
+    "pre_rate": 0.4623,
+    "post_n": 1607,
+    "post_rate": 0.4197,
+    "value": 0.908,
+    "lo": 0.8117,
+    "hi": 1.0212
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 41,
+   "subtree": "ROOT:VERB(<ccomp:AUX:be)",
+   "discovery_rank": 89,
+   "llm_n": 104,
+   "llm_docs": 26,
+   "pool_n": 283,
+   "ratio": 4.4062,
+   "g2": 130.4614,
+   "folded": 15,
+   "heldout": {
+    "value": 4.4529,
+    "lo": 3.3782,
+    "hi": 5.601,
+    "llm_n": 146,
+    "pool_n": 408
+   },
+   "replicates": true,
+   "llm_rate": 1.7808,
+   "author_rate": 0.4391,
+   "author_n": 35,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.06,
+    "find": 0.0124,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 1188,
+    "pre_rate": 0.2388,
+    "post_n": 1394,
+    "post_rate": 0.3641,
+    "value": 1.5249,
+    "lo": 1.3343,
+    "hi": 1.7515
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 42,
+   "subtree": "nsubj:NOUN(<poss:PRON:its)",
+   "discovery_rank": 90,
+   "llm_n": 61,
+   "llm_docs": 16,
+   "pool_n": 85,
+   "ratio": 7.1639,
+   "g2": 129.5098,
+   "folded": 1,
+   "heldout": {
+    "value": 7.6124,
+    "lo": 4.5878,
+    "hi": 12.7439,
+    "llm_n": 76,
+    "pool_n": 146
+   },
+   "replicates": true,
+   "llm_rate": 0.9759,
+   "author_rate": 0.0376,
+   "author_n": 3,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1095,
+    "find": 0.0174,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 878,
+    "pre_rate": 0.1765,
+    "post_n": 1442,
+    "post_rate": 0.3766,
+    "value": 2.1343,
+    "lo": 1.8682,
+    "hi": 2.4225
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 43,
+   "subtree": "pobj:NOUN(>appos:NUM)",
+   "discovery_rank": 92,
+   "llm_n": 69,
+   "llm_docs": 16,
+   "pool_n": 120,
+   "ratio": 8.274,
+   "g2": 126.6459,
+   "folded": 4,
+   "heldout": {
+    "value": 6.47,
+    "lo": 3.8794,
+    "hi": 10.1426,
+    "llm_n": 58,
+    "pool_n": 136
+   },
+   "replicates": true,
+   "llm_rate": 0.9047,
+   "author_rate": 0.0878,
+   "author_n": 7,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1496,
+    "find": 0.0186,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 1070,
+    "pre_rate": 0.2151,
+    "post_n": 725,
+    "post_rate": 0.1894,
+    "value": 0.8805,
+    "lo": 0.7493,
+    "hi": 1.045
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 44,
+   "subtree": "prep:ADP:at(>pobj:NUM)",
+   "discovery_rank": 94,
+   "llm_n": 36,
+   "llm_docs": 12,
+   "pool_n": 15,
+   "ratio": 24.9186,
+   "g2": 126.1974,
+   "folded": 0,
+   "heldout": {
+    "value": 29.2108,
+    "lo": 10.2696,
+    "hi": 80.7783,
+    "llm_n": 35,
+    "pool_n": 23
+   },
+   "replicates": true,
+   "llm_rate": 0.5058,
+   "author_rate": 0.0,
+   "author_n": 0,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0282,
+    "find": 0.0025,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 434,
+    "pre_rate": 0.0872,
+    "post_n": 421,
+    "post_rate": 0.11,
+    "value": 1.2606,
+    "lo": 0.9523,
+    "hi": 1.6567
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 45,
+   "subtree": "conj:VERB(<nsubj:PROPN)",
+   "discovery_rank": 98,
+   "llm_n": 68,
+   "llm_docs": 19,
+   "pool_n": 118,
+   "ratio": 6.5735,
+   "g2": 125.0065,
+   "folded": 3,
+   "heldout": {
+    "value": 6.2425,
+    "lo": 4.6299,
+    "hi": 8.522,
+    "llm_n": 101,
+    "pool_n": 201
+   },
+   "replicates": true,
+   "llm_rate": 1.2038,
+   "author_rate": 0.3388,
+   "author_n": 27,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.2367,
+    "find": 0.0472,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 767,
+    "pre_rate": 0.1542,
+    "post_n": 959,
+    "post_rate": 0.2505,
+    "value": 1.6248,
+    "lo": 1.4174,
+    "hi": 1.8767
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 46,
+   "subtree": "ROOT:VERB(>punct:PUNCT:.)",
+   "discovery_rank": 99,
+   "llm_n": 2472,
+   "llm_docs": 35,
+   "pool_n": 23570,
+   "ratio": 1.2294,
+   "g2": 124.894,
+   "folded": 65,
+   "heldout": {
+    "value": 1.2469,
+    "lo": 1.165,
+    "hi": 1.3526,
+    "llm_n": 3093,
+    "pool_n": 32548
+   },
+   "replicates": true,
+   "llm_rate": 39.6413,
+   "author_rate": 32.4082,
+   "author_n": 2583,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.019,
+    "find": 0.0025,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 180288,
+    "pre_rate": 36.2353,
+    "post_n": 144671,
+    "post_rate": 37.7859,
+    "value": 1.0428,
+    "lo": 1.0231,
+    "hi": 1.0612
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 47,
+   "subtree": "appos:NOUN(>punct:PUNCT:))",
+   "discovery_rank": 102,
+   "llm_n": 153,
+   "llm_docs": 22,
+   "pool_n": 598,
+   "ratio": 3.8491,
+   "g2": 124.0162,
+   "folded": 1,
+   "heldout": {
+    "value": 3.8399,
+    "lo": 2.5504,
+    "hi": 5.2954,
+    "llm_n": 172,
+    "pool_n": 718
+   },
+   "replicates": true,
+   "llm_rate": 2.3151,
+   "author_rate": 1.2421,
+   "author_n": 99,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1138,
+    "find": 0.0373,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 4359,
+    "pre_rate": 0.8761,
+    "post_n": 3794,
+    "post_rate": 0.9909,
+    "value": 1.1311,
+    "lo": 1.0289,
+    "hi": 1.2464
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 48,
+   "subtree": "ROOT:PROPN(>punct:PUNCT:.)",
+   "discovery_rank": 103,
+   "llm_n": 149,
+   "llm_docs": 24,
+   "pool_n": 572,
+   "ratio": 4.9769,
+   "g2": 123.8981,
+   "folded": 3,
+   "heldout": {
+    "value": 5.1083,
+    "lo": 3.3314,
+    "hi": 7.1993,
+    "llm_n": 230,
+    "pool_n": 839
+   },
+   "replicates": true,
+   "llm_rate": 2.6997,
+   "author_rate": 1.7816,
+   "author_n": 142,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0264,
+    "find": 0.0,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 2710,
+    "pre_rate": 0.5447,
+    "post_n": 3125,
+    "post_rate": 0.8162,
+    "value": 1.4985,
+    "lo": 1.2768,
+    "hi": 1.7846
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 49,
+   "subtree": "prep:SCONJ:since(>pobj:PROPN)",
+   "discovery_rank": 106,
+   "llm_n": 39,
+   "llm_docs": 13,
+   "pool_n": 23,
+   "ratio": 21.3057,
+   "g2": 122.9463,
+   "folded": 0,
+   "heldout": {
+    "value": 48.9209,
+    "lo": 18.0219,
+    "hi": 217.9483,
+    "llm_n": 43,
+    "pool_n": 8
+   },
+   "replicates": true,
+   "llm_rate": 0.5841,
+   "author_rate": 0.0125,
+   "author_n": 1,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.061,
+    "find": 0.0062,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 29,
+    "pre_rate": 0.0058,
+    "post_n": 12,
+    "post_rate": 0.0031,
+    "value": 0.5377,
+    "lo": 0.2148,
+    "hi": 1.103
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, primary",
+   "reading": "primary",
+   "rank": 50,
+   "subtree": "ROOT:AUX:be(<ccomp:AUX:be)",
+   "discovery_rank": 111,
+   "llm_n": 69,
+   "llm_docs": 25,
+   "pool_n": 134,
+   "ratio": 5.8817,
+   "g2": 116.6986,
+   "folded": 3,
+   "heldout": {
+    "value": 5.4833,
+    "lo": 3.6087,
+    "hi": 7.8823,
+    "llm_n": 72,
+    "pool_n": 155
+   },
+   "replicates": true,
+   "llm_rate": 1.0044,
+   "author_rate": 0.3388,
+   "author_n": 27,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0496,
+    "find": 0.0062,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 478,
+    "pre_rate": 0.0961,
+    "post_n": 457,
+    "post_rate": 0.1194,
+    "value": 1.2424,
+    "lo": 1.0078,
+    "hi": 1.5269
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -3610,7 +6750,17 @@
     "occ": 0.0407,
     "find": 0.0087,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 863,
+    "pre_rate": 0.1735,
+    "post_n": 722,
+    "post_rate": 0.1886,
+    "value": 1.0872,
+    "lo": 0.6457,
+    "hi": 1.9069
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -3643,7 +6793,17 @@
     "occ": 0.0501,
     "find": 0.0186,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5285,
+    "pre_rate": 1.0622,
+    "post_n": 7927,
+    "post_rate": 2.0704,
+    "value": 1.9492,
+    "lo": 1.7691,
+    "hi": 2.144
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -3676,7 +6836,17 @@
     "occ": 0.0714,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 23,
+    "pre_rate": 0.0046,
+    "post_n": 14,
+    "post_rate": 0.0037,
+    "value": 0.791,
+    "lo": 0.2617,
+    "hi": 1.8821
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -3709,7 +6879,17 @@
     "occ": 0.0361,
     "find": 0.0435,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 11521,
+    "pre_rate": 2.3156,
+    "post_n": 13950,
+    "post_rate": 3.6435,
+    "value": 1.5735,
+    "lo": 1.4736,
+    "hi": 1.6866
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -3742,7 +6922,17 @@
     "occ": 0.1066,
     "find": 0.3146,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3819,
+    "pre_rate": 0.7676,
+    "post_n": 2633,
+    "post_rate": 0.6877,
+    "value": 0.896,
+    "lo": 0.8083,
+    "hi": 0.9918
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -3775,7 +6965,17 @@
     "occ": 0.1,
     "find": 0.0733,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4382,
+    "pre_rate": 0.8807,
+    "post_n": 4216,
+    "post_rate": 1.1012,
+    "value": 1.2503,
+    "lo": 1.0847,
+    "hi": 1.4402
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -3808,7 +7008,17 @@
     "occ": 0.1676,
     "find": 0.5446,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5368,
+    "pre_rate": 1.0789,
+    "post_n": 5543,
+    "post_rate": 1.4477,
+    "value": 1.3419,
+    "lo": 1.2361,
+    "hi": 1.4532
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -3841,7 +7051,17 @@
     "occ": 0.052,
     "find": 0.0248,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 19103,
+    "pre_rate": 3.8394,
+    "post_n": 20367,
+    "post_rate": 5.3195,
+    "value": 1.3855,
+    "lo": 1.28,
+    "hi": 1.4968
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -3874,7 +7094,17 @@
     "occ": 0.3622,
     "find": 0.0112,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2390,
+    "pre_rate": 0.4804,
+    "post_n": 2277,
+    "post_rate": 0.5947,
+    "value": 1.2381,
+    "lo": 1.0324,
+    "hi": 1.4674
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -3907,7 +7137,17 @@
     "occ": 0.0428,
     "find": 0.0124,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 13599,
+    "pre_rate": 2.7332,
+    "post_n": 8750,
+    "post_rate": 2.2854,
+    "value": 0.8361,
+    "lo": 0.7748,
+    "hi": 0.8988
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -3940,7 +7180,17 @@
     "occ": 0.059,
     "find": 0.082,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 16574,
+    "pre_rate": 3.3311,
+    "post_n": 10177,
+    "post_rate": 2.6581,
+    "value": 0.7979,
+    "lo": 0.7438,
+    "hi": 0.8565
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -3973,7 +7223,17 @@
     "occ": 0.0356,
     "find": 0.0025,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 297,
+    "pre_rate": 0.0597,
+    "post_n": 545,
+    "post_rate": 0.1423,
+    "value": 2.3846,
+    "lo": 1.4746,
+    "hi": 3.6377
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4006,7 +7266,17 @@
     "occ": 0.1572,
     "find": 0.0075,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1821,
+    "pre_rate": 0.366,
+    "post_n": 1329,
+    "post_rate": 0.3471,
+    "value": 0.9484,
+    "lo": 0.7754,
+    "hi": 1.1739
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -4039,7 +7309,17 @@
     "occ": 0.2179,
     "find": 0.118,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4074,
+    "pre_rate": 0.8188,
+    "post_n": 4963,
+    "post_rate": 1.2963,
+    "value": 1.5831,
+    "lo": 1.4519,
+    "hi": 1.7275
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4072,7 +7352,17 @@
     "occ": 0.2582,
     "find": 0.2025,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 12298,
+    "pre_rate": 2.4717,
+    "post_n": 9226,
+    "post_rate": 2.4097,
+    "value": 0.9749,
+    "lo": 0.9183,
+    "hi": 1.0325
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -4105,7 +7395,17 @@
     "occ": 0.1262,
     "find": 0.0261,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 10460,
+    "pre_rate": 2.1023,
+    "post_n": 8762,
+    "post_rate": 2.2885,
+    "value": 1.0886,
+    "lo": 1.008,
+    "hi": 1.1764
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4138,7 +7438,17 @@
     "occ": 0.1079,
     "find": 0.0335,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3405,
+    "pre_rate": 0.6844,
+    "post_n": 4164,
+    "post_rate": 1.0876,
+    "value": 1.5892,
+    "lo": 1.3772,
+    "hi": 1.8178
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4171,7 +7481,17 @@
     "occ": 0.0828,
     "find": 0.0323,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3372,
+    "pre_rate": 0.6777,
+    "post_n": 3337,
+    "post_rate": 0.8716,
+    "value": 1.286,
+    "lo": 1.1692,
+    "hi": 1.4215
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4204,7 +7524,17 @@
     "occ": 0.0339,
     "find": 0.1578,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 220111,
+    "pre_rate": 44.2391,
+    "post_n": 190591,
+    "post_rate": 49.7795,
+    "value": 1.1252,
+    "lo": 1.1068,
+    "hi": 1.142
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4237,7 +7567,17 @@
     "occ": 0.1017,
     "find": 0.0137,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5779,
+    "pre_rate": 1.1615,
+    "post_n": 5150,
+    "post_rate": 1.3451,
+    "value": 1.1581,
+    "lo": 1.0614,
+    "hi": 1.2652
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4270,7 +7610,17 @@
     "occ": 0.2363,
     "find": 0.2087,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 14805,
+    "pre_rate": 2.9756,
+    "post_n": 13703,
+    "post_rate": 3.579,
+    "value": 1.2028,
+    "lo": 1.1375,
+    "hi": 1.2687
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4303,7 +7653,17 @@
     "occ": 0.0918,
     "find": 0.0534,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 22788,
+    "pre_rate": 4.5801,
+    "post_n": 19587,
+    "post_rate": 5.1158,
+    "value": 1.117,
+    "lo": 1.0553,
+    "hi": 1.1797
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4336,7 +7696,17 @@
     "occ": 0.0625,
     "find": 0.2484,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 85833,
+    "pre_rate": 17.2512,
+    "post_n": 69663,
+    "post_rate": 18.1949,
+    "value": 1.0547,
+    "lo": 1.02,
+    "hi": 1.0909
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4369,7 +7739,17 @@
     "occ": 0.0923,
     "find": 0.0472,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 22012,
+    "pre_rate": 4.4241,
+    "post_n": 18946,
+    "post_rate": 4.9484,
+    "value": 1.1185,
+    "lo": 1.0577,
+    "hi": 1.1816
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4402,7 +7782,17 @@
     "occ": 0.0636,
     "find": 0.0385,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5439,
+    "pre_rate": 1.0932,
+    "post_n": 4042,
+    "post_rate": 1.0557,
+    "value": 0.9657,
+    "lo": 0.8924,
+    "hi": 1.0432
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -4435,7 +7825,17 @@
     "occ": 0.0206,
     "find": 0.0025,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 682,
+    "pre_rate": 0.1371,
+    "post_n": 574,
+    "post_rate": 0.1499,
+    "value": 1.0937,
+    "lo": 0.8267,
+    "hi": 1.4295
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -4468,7 +7868,17 @@
     "occ": 0.1027,
     "find": 0.0634,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 10898,
+    "pre_rate": 2.1903,
+    "post_n": 11362,
+    "post_rate": 2.9676,
+    "value": 1.3548,
+    "lo": 1.2775,
+    "hi": 1.4417
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4501,7 +7911,17 @@
     "occ": 0.0961,
     "find": 0.0211,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 6213,
+    "pre_rate": 1.2487,
+    "post_n": 5528,
+    "post_rate": 1.4438,
+    "value": 1.1562,
+    "lo": 1.0624,
+    "hi": 1.2606
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4534,7 +7954,17 @@
     "occ": 0.0895,
     "find": 0.0137,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4062,
+    "pre_rate": 0.8164,
+    "post_n": 4131,
+    "post_rate": 1.079,
+    "value": 1.3216,
+    "lo": 0.9732,
+    "hi": 1.7432
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -4567,7 +7997,17 @@
     "occ": 0.3077,
     "find": 0.1739,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 16369,
+    "pre_rate": 3.2899,
+    "post_n": 20037,
+    "post_rate": 5.2334,
+    "value": 1.5907,
+    "lo": 1.4712,
+    "hi": 1.7283
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4600,7 +8040,17 @@
     "occ": 0.1296,
     "find": 0.0783,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 6243,
+    "pre_rate": 1.2548,
+    "post_n": 6951,
+    "post_rate": 1.8155,
+    "value": 1.4469,
+    "lo": 1.3403,
+    "hi": 1.5673
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4633,7 +8083,17 @@
     "occ": 0.066,
     "find": 0.0211,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2259,
+    "pre_rate": 0.454,
+    "post_n": 2421,
+    "post_rate": 0.6323,
+    "value": 1.3927,
+    "lo": 1.2442,
+    "hi": 1.5512
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4666,7 +8126,17 @@
     "occ": 0.0273,
     "find": 0.0075,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 915,
+    "pre_rate": 0.1839,
+    "post_n": 966,
+    "post_rate": 0.2523,
+    "value": 1.372,
+    "lo": 1.1784,
+    "hi": 1.5851
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4699,7 +8169,17 @@
     "occ": 0.064,
     "find": 0.0348,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 6348,
+    "pre_rate": 1.2759,
+    "post_n": 6049,
+    "post_rate": 1.5799,
+    "value": 1.2383,
+    "lo": 1.1534,
+    "hi": 1.3327
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4732,7 +8212,17 @@
     "occ": 0.121,
     "find": 0.0534,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5202,
+    "pre_rate": 1.0455,
+    "post_n": 5909,
+    "post_rate": 1.5433,
+    "value": 1.4761,
+    "lo": 1.3545,
+    "hi": 1.6051
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4765,7 +8255,17 @@
     "occ": 0.1109,
     "find": 0.036,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 10436,
+    "pre_rate": 2.0975,
+    "post_n": 8303,
+    "post_rate": 2.1686,
+    "value": 1.0339,
+    "lo": 0.9574,
+    "hi": 1.1178
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -4798,7 +8298,17 @@
     "occ": 0.1518,
     "find": 0.0944,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5550,
+    "pre_rate": 1.1155,
+    "post_n": 6076,
+    "post_rate": 1.587,
+    "value": 1.4227,
+    "lo": 1.3031,
+    "hi": 1.5621
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4831,7 +8341,17 @@
     "occ": 0.1155,
     "find": 0.0807,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 40040,
+    "pre_rate": 8.0475,
+    "post_n": 33100,
+    "post_rate": 8.6452,
+    "value": 1.0743,
+    "lo": 1.032,
+    "hi": 1.1193
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4864,7 +8384,17 @@
     "occ": 0.1122,
     "find": 0.1478,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 43280,
+    "pre_rate": 8.6987,
+    "post_n": 36159,
+    "post_rate": 9.4442,
+    "value": 1.0857,
+    "lo": 1.0432,
+    "hi": 1.1307
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4897,7 +8427,17 @@
     "occ": 0.0779,
     "find": 0.0075,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 374,
+    "pre_rate": 0.0752,
+    "post_n": 304,
+    "post_rate": 0.0794,
+    "value": 1.0563,
+    "lo": 0.8304,
+    "hi": 1.3137
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -4930,7 +8470,17 @@
     "occ": 0.0296,
     "find": 0.0472,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 40480,
+    "pre_rate": 8.1359,
+    "post_n": 23381,
+    "post_rate": 6.1068,
+    "value": 0.7506,
+    "lo": 0.7126,
+    "hi": 0.7891
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -4963,7 +8513,17 @@
     "occ": 0.0807,
     "find": 0.0124,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1210,
+    "pre_rate": 0.2432,
+    "post_n": 1456,
+    "post_rate": 0.3803,
+    "value": 1.5637,
+    "lo": 1.2998,
+    "hi": 1.8869
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -4996,7 +8556,17 @@
     "occ": 0.0957,
     "find": 0.0298,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3253,
+    "pre_rate": 0.6538,
+    "post_n": 3479,
+    "post_rate": 0.9087,
+    "value": 1.3898,
+    "lo": 1.2186,
+    "hi": 1.5856
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5029,7 +8599,17 @@
     "occ": 0.0873,
     "find": 0.041,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 13125,
+    "pre_rate": 2.6379,
+    "post_n": 11287,
+    "post_rate": 2.948,
+    "value": 1.1175,
+    "lo": 1.0528,
+    "hi": 1.1873
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5062,7 +8642,17 @@
     "occ": 0.0599,
     "find": 0.0236,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2300,
+    "pre_rate": 0.4623,
+    "post_n": 1608,
+    "post_rate": 0.42,
+    "value": 0.9085,
+    "lo": 0.8119,
+    "hi": 1.0215
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5095,7 +8685,17 @@
     "occ": 0.0761,
     "find": 0.0298,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 8533,
+    "pre_rate": 1.715,
+    "post_n": 6991,
+    "post_rate": 1.8259,
+    "value": 1.0647,
+    "lo": 0.9795,
+    "hi": 1.1584
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5128,7 +8728,17 @@
     "occ": 0.1696,
     "find": 0.1429,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 10014,
+    "pre_rate": 2.0127,
+    "post_n": 11043,
+    "post_rate": 2.8843,
+    "value": 1.4331,
+    "lo": 1.3172,
+    "hi": 1.5608
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5161,7 +8771,17 @@
     "occ": 0.1116,
     "find": 0.046,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5750,
+    "pre_rate": 1.1557,
+    "post_n": 5194,
+    "post_rate": 1.3566,
+    "value": 1.1739,
+    "lo": 1.0884,
+    "hi": 1.2659
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5194,7 +8814,17 @@
     "occ": 0.2367,
     "find": 0.0472,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 767,
+    "pre_rate": 0.1542,
+    "post_n": 959,
+    "post_rate": 0.2505,
+    "value": 1.6248,
+    "lo": 1.4174,
+    "hi": 1.8767
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5227,7 +8857,17 @@
     "occ": 0.1596,
     "find": 0.041,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 7369,
+    "pre_rate": 1.4811,
+    "post_n": 7725,
+    "post_rate": 2.0177,
+    "value": 1.3623,
+    "lo": 1.2515,
+    "hi": 1.4771
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5260,7 +8900,17 @@
     "occ": 0.3715,
     "find": 0.1019,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 5145,
+    "pre_rate": 1.0341,
+    "post_n": 5435,
+    "post_rate": 1.4195,
+    "value": 1.3728,
+    "lo": 1.2326,
+    "hi": 1.528
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5293,7 +8943,17 @@
     "occ": 0.0095,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 580,
+    "pre_rate": 0.1166,
+    "post_n": 296,
+    "post_rate": 0.0773,
+    "value": 0.6632,
+    "lo": 0.5283,
+    "hi": 0.8449
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5326,7 +8986,17 @@
     "occ": 0.1626,
     "find": 0.0186,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2193,
+    "pre_rate": 0.4408,
+    "post_n": 2225,
+    "post_rate": 0.5811,
+    "value": 1.3185,
+    "lo": 1.1335,
+    "hi": 1.5516
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5359,7 +9029,17 @@
     "occ": 0.385,
     "find": 0.0994,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3379,
+    "pre_rate": 0.6791,
+    "post_n": 3781,
+    "post_rate": 0.9875,
+    "value": 1.4541,
+    "lo": 1.3443,
+    "hi": 1.5739
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5392,7 +9072,17 @@
     "occ": 0.0519,
     "find": 0.0422,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 13013,
+    "pre_rate": 2.6154,
+    "post_n": 12823,
+    "post_rate": 3.3492,
+    "value": 1.2805,
+    "lo": 1.206,
+    "hi": 1.3611
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5425,7 +9115,17 @@
     "occ": 0.0569,
     "find": 0.0062,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 527,
+    "pre_rate": 0.1059,
+    "post_n": 378,
+    "post_rate": 0.0987,
+    "value": 0.9321,
+    "lo": 0.7292,
+    "hi": 1.1879
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5458,7 +9158,17 @@
     "occ": 0.306,
     "find": 0.0447,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3689,
+    "pre_rate": 0.7414,
+    "post_n": 3410,
+    "post_rate": 0.8906,
+    "value": 1.2012,
+    "lo": 1.0961,
+    "hi": 1.3183
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5491,7 +9201,17 @@
     "occ": 0.19,
     "find": 0.036,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 8418,
+    "pre_rate": 1.6919,
+    "post_n": 7711,
+    "post_rate": 2.014,
+    "value": 1.1904,
+    "lo": 1.0959,
+    "hi": 1.2912
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5524,7 +9244,17 @@
     "occ": 0.0845,
     "find": 0.0236,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2182,
+    "pre_rate": 0.4386,
+    "post_n": 1697,
+    "post_rate": 0.4432,
+    "value": 1.0107,
+    "lo": 0.8981,
+    "hi": 1.1393
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5557,7 +9287,17 @@
     "occ": 0.1189,
     "find": 0.0286,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1925,
+    "pre_rate": 0.3869,
+    "post_n": 2248,
+    "post_rate": 0.5871,
+    "value": 1.5176,
+    "lo": 1.3655,
+    "hi": 1.7043
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5590,7 +9330,17 @@
     "occ": 0.2171,
     "find": 0.1155,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 10042,
+    "pre_rate": 2.0183,
+    "post_n": 9671,
+    "post_rate": 2.5259,
+    "value": 1.2515,
+    "lo": 1.1853,
+    "hi": 1.319
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5623,7 +9373,17 @@
     "occ": 0.5854,
     "find": 0.0795,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2379,
+    "pre_rate": 0.4781,
+    "post_n": 1985,
+    "post_rate": 0.5185,
+    "value": 1.0843,
+    "lo": 0.9107,
+    "hi": 1.2797
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5656,7 +9416,17 @@
     "occ": 0.0714,
     "find": 0.0174,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2597,
+    "pre_rate": 0.522,
+    "post_n": 1029,
+    "post_rate": 0.2688,
+    "value": 0.5149,
+    "lo": 0.4559,
+    "hi": 0.5847
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5689,7 +9459,17 @@
     "occ": 0.0102,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 547,
+    "pre_rate": 0.1099,
+    "post_n": 279,
+    "post_rate": 0.0729,
+    "value": 0.6628,
+    "lo": 0.5217,
+    "hi": 0.8472
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5722,7 +9502,17 @@
     "occ": 0.0942,
     "find": 0.0161,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 4812,
+    "pre_rate": 0.9671,
+    "post_n": 4933,
+    "post_rate": 1.2884,
+    "value": 1.3322,
+    "lo": 1.1534,
+    "hi": 1.5413
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5755,7 +9545,17 @@
     "occ": 0.1825,
     "find": 0.0559,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2491,
+    "pre_rate": 0.5007,
+    "post_n": 3225,
+    "post_rate": 0.8423,
+    "value": 1.6824,
+    "lo": 1.5424,
+    "hi": 1.8389
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5788,7 +9588,17 @@
     "occ": 0.0463,
     "find": 0.0062,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 604,
+    "pre_rate": 0.1214,
+    "post_n": 503,
+    "post_rate": 0.1314,
+    "value": 1.0822,
+    "lo": 0.9067,
+    "hi": 1.2722
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5821,7 +9631,17 @@
     "occ": 0.0816,
     "find": 0.0099,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 663,
+    "pre_rate": 0.1333,
+    "post_n": 688,
+    "post_rate": 0.1797,
+    "value": 1.3485,
+    "lo": 1.1291,
+    "hi": 1.6201
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -5854,7 +9674,17 @@
     "occ": 0.0725,
     "find": 0.0211,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 605,
+    "pre_rate": 0.1216,
+    "post_n": 574,
+    "post_rate": 0.1499,
+    "value": 1.2329,
+    "lo": 0.986,
+    "hi": 1.5392
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5887,7 +9717,17 @@
     "occ": 0.0575,
     "find": 0.0062,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 144,
+    "pre_rate": 0.0289,
+    "post_n": 87,
+    "post_rate": 0.0227,
+    "value": 0.7851,
+    "lo": 0.5645,
+    "hi": 1.0656
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5920,7 +9760,17 @@
     "occ": 0.0909,
     "find": 0.0025,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 295,
+    "pre_rate": 0.0593,
+    "post_n": 304,
+    "post_rate": 0.0794,
+    "value": 1.3392,
+    "lo": 0.8334,
+    "hi": 2.1865
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5953,7 +9803,17 @@
     "occ": 0.1124,
     "find": 0.0236,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1791,
+    "pre_rate": 0.36,
+    "post_n": 1511,
+    "post_rate": 0.3947,
+    "value": 1.0964,
+    "lo": 0.9441,
+    "hi": 1.2678
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -5986,7 +9846,17 @@
     "occ": 0.0833,
     "find": 0.0112,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 529,
+    "pre_rate": 0.1063,
+    "post_n": 651,
+    "post_rate": 0.17,
+    "value": 1.5992,
+    "lo": 1.2846,
+    "hi": 1.9976
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6019,7 +9889,17 @@
     "occ": 0.1455,
     "find": 0.1441,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 28437,
+    "pre_rate": 5.7154,
+    "post_n": 27860,
+    "post_rate": 7.2766,
+    "value": 1.2732,
+    "lo": 1.2187,
+    "hi": 1.3282
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6052,7 +9932,17 @@
     "occ": 0.1905,
     "find": 0.0398,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1746,
+    "pre_rate": 0.3509,
+    "post_n": 1633,
+    "post_rate": 0.4265,
+    "value": 1.2154,
+    "lo": 1.0848,
+    "hi": 1.3446
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6085,7 +9975,17 @@
     "occ": 0.2203,
     "find": 0.0422,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 2145,
+    "pre_rate": 0.4311,
+    "post_n": 1271,
+    "post_rate": 0.332,
+    "value": 0.77,
+    "lo": 0.6891,
+    "hi": 0.8589
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6118,7 +10018,17 @@
     "occ": 0.1111,
     "find": 0.0199,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1701,
+    "pre_rate": 0.3419,
+    "post_n": 1408,
+    "post_rate": 0.3677,
+    "value": 1.0757,
+    "lo": 0.9253,
+    "hi": 1.2463
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6151,7 +10061,17 @@
     "occ": 0.2281,
     "find": 0.0161,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 583,
+    "pre_rate": 0.1172,
+    "post_n": 456,
+    "post_rate": 0.1191,
+    "value": 1.0164,
+    "lo": 0.8346,
+    "hi": 1.2231
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6184,7 +10104,17 @@
     "occ": 0.2,
     "find": 0.036,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1652,
+    "pre_rate": 0.332,
+    "post_n": 1321,
+    "post_rate": 0.345,
+    "value": 1.0391,
+    "lo": 0.9239,
+    "hi": 1.1716
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6217,7 +10147,17 @@
     "occ": 0.6145,
     "find": 0.0559,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 664,
+    "pre_rate": 0.1335,
+    "post_n": 623,
+    "post_rate": 0.1627,
+    "value": 1.2193,
+    "lo": 1.0349,
+    "hi": 1.429
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6250,7 +10190,17 @@
     "occ": 0.114,
     "find": 0.036,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 7852,
+    "pre_rate": 1.5781,
+    "post_n": 7890,
+    "post_rate": 2.0607,
+    "value": 1.3058,
+    "lo": 1.1787,
+    "hi": 1.4497
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6283,7 +10233,17 @@
     "occ": 0.0597,
     "find": 0.0857,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 33934,
+    "pre_rate": 6.8202,
+    "post_n": 30079,
+    "post_rate": 7.8562,
+    "value": 1.1519,
+    "lo": 1.1037,
+    "hi": 1.2037
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6316,7 +10276,17 @@
     "occ": 0.0513,
     "find": 0.0075,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 557,
+    "pre_rate": 0.1119,
+    "post_n": 458,
+    "post_rate": 0.1196,
+    "value": 1.0685,
+    "lo": 0.8348,
+    "hi": 1.3671
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6349,7 +10319,17 @@
     "occ": 0.4471,
     "find": 0.0435,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 617,
+    "pre_rate": 0.124,
+    "post_n": 661,
+    "post_rate": 0.1726,
+    "value": 1.3922,
+    "lo": 1.2095,
+    "hi": 1.6132
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6382,7 +10362,17 @@
     "occ": 0.2018,
     "find": 0.0286,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1691,
+    "pre_rate": 0.3399,
+    "post_n": 1130,
+    "post_rate": 0.2951,
+    "value": 0.8684,
+    "lo": 0.7683,
+    "hi": 0.982
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6415,7 +10405,17 @@
     "occ": 0.0556,
     "find": 0.0037,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 64,
+    "pre_rate": 0.0129,
+    "post_n": 65,
+    "post_rate": 0.017,
+    "value": 1.3198,
+    "lo": 0.8181,
+    "hi": 2.0211
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6448,7 +10448,17 @@
     "occ": 0.0973,
     "find": 0.0137,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1211,
+    "pre_rate": 0.2434,
+    "post_n": 1552,
+    "post_rate": 0.4054,
+    "value": 1.6654,
+    "lo": 1.4756,
+    "hi": 1.872
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6481,7 +10491,17 @@
     "occ": 0.0596,
     "find": 0.0335,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 13776,
+    "pre_rate": 2.7688,
+    "post_n": 12340,
+    "post_rate": 3.223,
+    "value": 1.1641,
+    "lo": 1.1019,
+    "hi": 1.2293
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6514,7 +10534,17 @@
     "occ": 0.1272,
     "find": 0.0422,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3753,
+    "pre_rate": 0.7543,
+    "post_n": 3611,
+    "post_rate": 0.9431,
+    "value": 1.2504,
+    "lo": 1.1702,
+    "hi": 1.3436
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6547,7 +10577,17 @@
     "occ": 0.0545,
     "find": 0.0094,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 203,
+    "pre_rate": 0.0408,
+    "post_n": 323,
+    "post_rate": 0.0844,
+    "value": 2.0677,
+    "lo": 1.2838,
+    "hi": 3.6622
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6580,7 +10620,17 @@
     "occ": 0.0941,
     "find": 0.0087,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1023,
+    "pre_rate": 0.2056,
+    "post_n": 905,
+    "post_rate": 0.2364,
+    "value": 1.1496,
+    "lo": 0.9736,
+    "hi": 1.3692
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6613,7 +10663,17 @@
     "occ": 0.1339,
     "find": 0.061,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 591,
+    "pre_rate": 0.1188,
+    "post_n": 426,
+    "post_rate": 0.1113,
+    "value": 0.9367,
+    "lo": 0.7661,
+    "hi": 1.1404
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6646,7 +10706,17 @@
     "occ": 0.126,
     "find": 0.0062,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1380,
+    "pre_rate": 0.2774,
+    "post_n": 1368,
+    "post_rate": 0.3573,
+    "value": 1.2882,
+    "lo": 1.1432,
+    "hi": 1.4644
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6679,7 +10749,17 @@
     "occ": 0.28,
     "find": 0.0174,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 49,
+    "pre_rate": 0.0098,
+    "post_n": 68,
+    "post_rate": 0.0178,
+    "value": 1.8034,
+    "lo": 1.135,
+    "hi": 2.8964
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6712,7 +10792,17 @@
     "occ": 0.2232,
     "find": 0.0248,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 464,
+    "pre_rate": 0.0933,
+    "post_n": 494,
+    "post_rate": 0.129,
+    "value": 1.3835,
+    "lo": 1.1747,
+    "hi": 1.6382
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6745,7 +10835,17 @@
     "occ": 0.1026,
     "find": 0.0186,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 6158,
+    "pre_rate": 1.2377,
+    "post_n": 5540,
+    "post_rate": 1.447,
+    "value": 1.1691,
+    "lo": 1.0718,
+    "hi": 1.2662
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6778,7 +10878,17 @@
     "occ": 0.4124,
     "find": 0.0944,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 3061,
+    "pre_rate": 0.6152,
+    "post_n": 3143,
+    "post_rate": 0.8209,
+    "value": 1.3343,
+    "lo": 1.2417,
+    "hi": 1.4319
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6811,7 +10921,17 @@
     "occ": 0.0424,
     "find": 0.0012,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 717,
+    "pre_rate": 0.1441,
+    "post_n": 851,
+    "post_rate": 0.2223,
+    "value": 1.5424,
+    "lo": 1.2897,
+    "hi": 1.8603
+   },
+   "rose": true
   },
   {
    "table": "Candidates: abstract",
@@ -6844,7 +10964,17 @@
     "occ": 0.1136,
     "find": 0.0199,
     "recovers": false
-   }
+   },
+   "arxiv": {
+    "pre_n": 1294,
+    "pre_rate": 0.2601,
+    "post_n": 1097,
+    "post_rate": 0.2865,
+    "value": 1.1017,
+    "lo": 0.9278,
+    "hi": 1.3154
+   },
+   "rose": false
   },
   {
    "table": "Candidates: abstract",
@@ -6886,7 +11016,1909 @@
     "occ": 0.5273,
     "find": 0.7073,
     "recovers": true
-   }
+   },
+   "arxiv": {
+    "pre_n": 54,
+    "pre_rate": 0.0109,
+    "post_n": 111,
+    "post_rate": 0.029,
+    "value": 2.6712,
+    "lo": 1.8128,
+    "hi": 4.1315
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 2,
+   "subtree": "ROOT:VERB(<ccomp:VERB, >punct:PUNCT)",
+   "discovery_rank": 2,
+   "llm_n": 425,
+   "llm_docs": 31,
+   "pool_n": 1008,
+   "ratio": 4.8806,
+   "g2": 608.1731,
+   "folded": 151,
+   "heldout": {
+    "value": 4.3314,
+    "lo": 3.6191,
+    "hi": 5.0667,
+    "llm_n": 413,
+    "pool_n": 1293
+   },
+   "replicates": true,
+   "llm_rate": 5.9693,
+   "author_rate": 0.7277,
+   "author_n": 58,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0501,
+    "find": 0.0186,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 5285,
+    "pre_rate": 1.0622,
+    "post_n": 7927,
+    "post_rate": 2.0704,
+    "value": 1.9492,
+    "lo": 1.7691,
+    "hi": 2.144
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 3,
+   "subtree": "ROOT:NOUN(<nsubj:PRON, >punct:PUNCT, >punct:PUNCT)",
+   "discovery_rank": 3,
+   "llm_n": 113,
+   "llm_docs": 14,
+   "pool_n": 8,
+   "ratio": 143.087,
+   "g2": 524.9832,
+   "folded": 3,
+   "heldout": {
+    "value": 152.6282,
+    "lo": 53.8983,
+    "hi": 1428.8553,
+    "llm_n": 139,
+    "pool_n": 14
+   },
+   "replicates": true,
+   "llm_rate": 1.7951,
+   "author_rate": 0.0,
+   "author_n": 0,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0714,
+    "find": 0.0012,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 23,
+    "pre_rate": 0.0046,
+    "post_n": 14,
+    "post_rate": 0.0037,
+    "value": 0.791,
+    "lo": 0.2617,
+    "hi": 1.8821
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 4,
+   "subtree": "ROOT:NOUN(>punct:PUNCT)",
+   "discovery_rank": 6,
+   "llm_n": 1084,
+   "llm_docs": 34,
+   "pool_n": 6295,
+   "ratio": 2.7215,
+   "g2": 424.7968,
+   "folded": 76,
+   "heldout": {
+    "value": 3.1981,
+    "lo": 2.5007,
+    "hi": 3.975,
+    "llm_n": 1378,
+    "pool_n": 7624
+   },
+   "replicates": true,
+   "llm_rate": 17.5376,
+   "author_rate": 11.7688,
+   "author_n": 938,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0361,
+    "find": 0.0435,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 11521,
+    "pre_rate": 2.3156,
+    "post_n": 13950,
+    "post_rate": 3.6435,
+    "value": 1.5735,
+    "lo": 1.4736,
+    "hi": 1.6866
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 5,
+   "subtree": "attr:NOUN(>punct:PUNCT)",
+   "discovery_rank": 7,
+   "llm_n": 305,
+   "llm_docs": 31,
+   "pool_n": 756,
+   "ratio": 4.594,
+   "g2": 419.083,
+   "folded": 45,
+   "heldout": {
+    "value": 4.2268,
+    "lo": 3.4488,
+    "hi": 5.1305,
+    "llm_n": 408,
+    "pool_n": 1139
+   },
+   "replicates": true,
+   "llm_rate": 5.0789,
+   "author_rate": 1.2421,
+   "author_n": 99,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "CORRECTIVE_CONTRAST / cc_negated_apposition",
+    "occ": 0.1066,
+    "find": 0.3146,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 3819,
+    "pre_rate": 0.7676,
+    "post_n": 2633,
+    "post_rate": 0.6877,
+    "value": 0.896,
+    "lo": 0.8083,
+    "hi": 0.9918
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 6,
+   "subtree": "poss:NOUN(>case:PART)",
+   "discovery_rank": 9,
+   "llm_n": 286,
+   "llm_docs": 28,
+   "pool_n": 697,
+   "ratio": 5.7518,
+   "g2": 399.224,
+   "folded": 7,
+   "heldout": {
+    "value": 5.0173,
+    "lo": 3.3603,
+    "hi": 7.648,
+    "llm_n": 374,
+    "pool_n": 1380
+   },
+   "replicates": true,
+   "llm_rate": 4.7014,
+   "author_rate": 0.9786,
+   "author_n": 78,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1,
+    "find": 0.0733,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 4382,
+    "pre_rate": 0.8807,
+    "post_n": 4216,
+    "post_rate": 1.1012,
+    "value": 1.2503,
+    "lo": 1.0847,
+    "hi": 1.4402
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 7,
+   "subtree": "appos:NOUN(<det:DET)",
+   "discovery_rank": 10,
+   "llm_n": 345,
+   "llm_docs": 32,
+   "pool_n": 1017,
+   "ratio": 5.67,
+   "g2": 397.8498,
+   "folded": 19,
+   "heldout": {
+    "value": 5.0134,
+    "lo": 3.9463,
+    "hi": 6.1309,
+    "llm_n": 365,
+    "pool_n": 1129
+   },
+   "replicates": true,
+   "llm_rate": 5.0576,
+   "author_rate": 1.606,
+   "author_n": 128,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "CORRECTIVE_CONTRAST / cc_negated_apposition",
+    "occ": 0.1676,
+    "find": 0.5446,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 5368,
+    "pre_rate": 1.0789,
+    "post_n": 5543,
+    "post_rate": 1.4477,
+    "value": 1.3419,
+    "lo": 1.2361,
+    "hi": 1.4532
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 8,
+   "subtree": "ROOT:VERB(<nsubj:PROPN, >punct:PUNCT)",
+   "discovery_rank": 12,
+   "llm_n": 577,
+   "llm_docs": 32,
+   "pool_n": 2636,
+   "ratio": 2.6376,
+   "g2": 366.2367,
+   "folded": 36,
+   "heldout": {
+    "value": 2.725,
+    "lo": 2.2099,
+    "hi": 3.2413,
+    "llm_n": 731,
+    "pool_n": 3396
+   },
+   "replicates": true,
+   "llm_rate": 9.3173,
+   "author_rate": 4.5796,
+   "author_n": 365,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.052,
+    "find": 0.0248,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 19103,
+    "pre_rate": 3.8394,
+    "post_n": 20367,
+    "post_rate": 5.3195,
+    "value": 1.3855,
+    "lo": 1.28,
+    "hi": 1.4968
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 10,
+   "subtree": "ROOT:AUX(>attr:NOUN, >punct:PUNCT)",
+   "discovery_rank": 20,
+   "llm_n": 565,
+   "llm_docs": 35,
+   "pool_n": 2790,
+   "ratio": 2.4247,
+   "g2": 311.8198,
+   "folded": 88,
+   "heldout": {
+    "value": 2.6633,
+    "lo": 2.3285,
+    "hi": 3.0768,
+    "llm_n": 789,
+    "pool_n": 3798
+   },
+   "replicates": true,
+   "llm_rate": 9.645,
+   "author_rate": 6.1604,
+   "author_n": 491,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0428,
+    "find": 0.0124,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 13599,
+    "pre_rate": 2.7332,
+    "post_n": 8750,
+    "post_rate": 2.2854,
+    "value": 0.8361,
+    "lo": 0.7748,
+    "hi": 0.8988
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 11,
+   "subtree": "attr:NOUN(<det:DET)",
+   "discovery_rank": 29,
+   "llm_n": 620,
+   "llm_docs": 35,
+   "pool_n": 3421,
+   "ratio": 2.1431,
+   "g2": 273.0075,
+   "folded": 10,
+   "heldout": {
+    "value": 1.8619,
+    "lo": 1.6467,
+    "hi": 2.1217,
+    "llm_n": 719,
+    "pool_n": 5115
+   },
+   "replicates": true,
+   "llm_rate": 9.5381,
+   "author_rate": 5.9722,
+   "author_n": 476,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.059,
+    "find": 0.082,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 16574,
+    "pre_rate": 3.3311,
+    "post_n": 10177,
+    "post_rate": 2.6581,
+    "value": 0.7979,
+    "lo": 0.7438,
+    "hi": 0.8565
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 13,
+   "subtree": "prep:ADP(>pobj:NOUN(>appos:NUM, >punct:PUNCT))",
+   "discovery_rank": 33,
+   "llm_n": 121,
+   "llm_docs": 16,
+   "pool_n": 167,
+   "ratio": 11.2126,
+   "g2": 258.3874,
+   "folded": 2,
+   "heldout": {
+    "value": 8.281,
+    "lo": 4.0622,
+    "hi": 15.7902,
+    "llm_n": 108,
+    "pool_n": 178
+   },
+   "replicates": true,
+   "llm_rate": 1.6312,
+   "author_rate": 0.1004,
+   "author_n": 8,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1572,
+    "find": 0.0075,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 1821,
+    "pre_rate": 0.366,
+    "post_n": 1329,
+    "post_rate": 0.3471,
+    "value": 0.9484,
+    "lo": 0.7754,
+    "hi": 1.1739
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 14,
+   "subtree": "conj:VERB(<nsubj:NOUN)",
+   "discovery_rank": 35,
+   "llm_n": 243,
+   "llm_docs": 28,
+   "pool_n": 805,
+   "ratio": 3.1917,
+   "g2": 245.0185,
+   "folded": 17,
+   "heldout": {
+    "value": 3.2442,
+    "lo": 2.6164,
+    "hi": 3.9438,
+    "llm_n": 294,
+    "pool_n": 1224
+   },
+   "replicates": true,
+   "llm_rate": 3.8252,
+   "author_rate": 1.1041,
+   "author_n": 88,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.2179,
+    "find": 0.118,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 4074,
+    "pre_rate": 0.8188,
+    "post_n": 4963,
+    "post_rate": 1.2963,
+    "value": 1.5831,
+    "lo": 1.4519,
+    "hi": 1.7275
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 15,
+   "subtree": "conj:NOUN(<det:DET)",
+   "discovery_rank": 36,
+   "llm_n": 358,
+   "llm_docs": 32,
+   "pool_n": 1581,
+   "ratio": 2.8073,
+   "g2": 240.5359,
+   "folded": 15,
+   "heldout": {
+    "value": 2.7159,
+    "lo": 2.3473,
+    "hi": 3.1597,
+    "llm_n": 436,
+    "pool_n": 2284
+   },
+   "replicates": true,
+   "llm_rate": 5.6559,
+   "author_rate": 2.2208,
+   "author_n": 177,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.2582,
+    "find": 0.2025,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 12298,
+    "pre_rate": 2.4717,
+    "post_n": 9226,
+    "post_rate": 2.4097,
+    "value": 0.9749,
+    "lo": 0.9183,
+    "hi": 1.0325
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 16,
+   "subtree": "prep:ADP(>pobj:NOUN(>appos:NOUN, >punct:PUNCT))",
+   "discovery_rank": 45,
+   "llm_n": 264,
+   "llm_docs": 23,
+   "pool_n": 1017,
+   "ratio": 3.5511,
+   "g2": 218.4516,
+   "folded": 5,
+   "heldout": {
+    "value": 2.4633,
+    "lo": 1.7807,
+    "hi": 3.2369,
+    "llm_n": 267,
+    "pool_n": 1479
+   },
+   "replicates": true,
+   "llm_rate": 3.7825,
+   "author_rate": 0.9912,
+   "author_n": 79,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1262,
+    "find": 0.0261,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 10460,
+    "pre_rate": 2.1023,
+    "post_n": 8762,
+    "post_rate": 2.2885,
+    "value": 1.0886,
+    "lo": 1.008,
+    "hi": 1.1764
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 17,
+   "subtree": "poss:PROPN(>case:PART)",
+   "discovery_rank": 50,
+   "llm_n": 147,
+   "llm_docs": 24,
+   "pool_n": 354,
+   "ratio": 4.7017,
+   "g2": 207.4607,
+   "folded": 2,
+   "heldout": {
+    "value": 2.9929,
+    "lo": 1.9473,
+    "hi": 4.1971,
+    "llm_n": 131,
+    "pool_n": 520
+   },
+   "replicates": true,
+   "llm_rate": 1.9803,
+   "author_rate": 0.8281,
+   "author_n": 66,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1079,
+    "find": 0.0335,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 3405,
+    "pre_rate": 0.6844,
+    "post_n": 4164,
+    "post_rate": 1.0876,
+    "value": 1.5892,
+    "lo": 1.3772,
+    "hi": 1.8178
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 18,
+   "subtree": "nsubj:NOUN(<nummod:NUM)",
+   "discovery_rank": 52,
+   "llm_n": 165,
+   "llm_docs": 26,
+   "pool_n": 452,
+   "ratio": 4.3459,
+   "g2": 205.5788,
+   "folded": 5,
+   "heldout": {
+    "value": 3.3942,
+    "lo": 2.7167,
+    "hi": 4.1937,
+    "llm_n": 161,
+    "pool_n": 615
+   },
+   "replicates": true,
+   "llm_rate": 2.3222,
+   "author_rate": 1.2923,
+   "author_n": 103,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0828,
+    "find": 0.0323,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 3372,
+    "pre_rate": 0.6777,
+    "post_n": 3337,
+    "post_rate": 0.8716,
+    "value": 1.286,
+    "lo": 1.1692,
+    "hi": 1.4215
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 19,
+   "subtree": "ROOT:VERB(>punct:PUNCT)",
+   "discovery_rank": 53,
+   "llm_n": 3406,
+   "llm_docs": 35,
+   "pool_n": 31802,
+   "ratio": 1.2469,
+   "g2": 201.4136,
+   "folded": 241,
+   "heldout": {
+    "value": 1.2676,
+    "lo": 1.2008,
+    "hi": 1.3427,
+    "llm_n": 4282,
+    "pool_n": 43576
+   },
+   "replicates": true,
+   "llm_rate": 54.7641,
+   "author_rate": 38.5185,
+   "author_n": 3070,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0339,
+    "find": 0.1578,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 220111,
+    "pre_rate": 44.2391,
+    "post_n": 190591,
+    "post_rate": 49.7795,
+    "value": 1.1252,
+    "lo": 1.1068,
+    "hi": 1.142
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 20,
+   "subtree": "prep:ADP(>pobj:NOUN(>appos:PROPN, >punct:PUNCT))",
+   "discovery_rank": 54,
+   "llm_n": 158,
+   "llm_docs": 26,
+   "pool_n": 425,
+   "ratio": 4.6369,
+   "g2": 200.5295,
+   "folded": 2,
+   "heldout": {
+    "value": 6.2242,
+    "lo": 4.1373,
+    "hi": 8.3439,
+    "llm_n": 255,
+    "pool_n": 632
+   },
+   "replicates": true,
+   "llm_rate": 2.9419,
+   "author_rate": 0.7026,
+   "author_n": 56,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1017,
+    "find": 0.0137,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 5779,
+    "pre_rate": 1.1615,
+    "post_n": 5150,
+    "post_rate": 1.3451,
+    "value": 1.1581,
+    "lo": 1.0614,
+    "hi": 1.2652
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 21,
+   "subtree": "conj:VERB(>punct:PUNCT)",
+   "discovery_rank": 57,
+   "llm_n": 470,
+   "llm_docs": 30,
+   "pool_n": 2651,
+   "ratio": 1.8866,
+   "g2": 197.049,
+   "folded": 11,
+   "heldout": {
+    "value": 1.9392,
+    "lo": 1.652,
+    "hi": 2.2168,
+    "llm_n": 605,
+    "pool_n": 3717
+   },
+   "replicates": true,
+   "llm_rate": 7.6576,
+   "author_rate": 2.2459,
+   "author_n": 179,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.2363,
+    "find": 0.2087,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 14805,
+    "pre_rate": 2.9756,
+    "post_n": 13703,
+    "post_rate": 3.579,
+    "value": 1.2028,
+    "lo": 1.1375,
+    "hi": 1.2687
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 22,
+   "subtree": "pobj:NOUN(<nummod:NUM)",
+   "discovery_rank": 60,
+   "llm_n": 281,
+   "llm_docs": 28,
+   "pool_n": 1224,
+   "ratio": 2.6754,
+   "g2": 193.0871,
+   "folded": 3,
+   "heldout": {
+    "value": 1.7898,
+    "lo": 1.4377,
+    "hi": 2.1452,
+    "llm_n": 253,
+    "pool_n": 1750
+   },
+   "replicates": true,
+   "llm_rate": 3.8039,
+   "author_rate": 1.4554,
+   "author_n": 116,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0918,
+    "find": 0.0534,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 22788,
+    "pre_rate": 4.5801,
+    "post_n": 19587,
+    "post_rate": 5.1158,
+    "value": 1.117,
+    "lo": 1.0553,
+    "hi": 1.1797
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 23,
+   "subtree": "nsubj:NOUN(<det:DET)",
+   "discovery_rank": 62,
+   "llm_n": 1965,
+   "llm_docs": 35,
+   "pool_n": 16929,
+   "ratio": 1.4285,
+   "g2": 191.9921,
+   "folded": 14,
+   "heldout": {
+    "value": 1.4175,
+    "lo": 1.2924,
+    "hi": 1.5503,
+    "llm_n": 2528,
+    "pool_n": 26538
+   },
+   "replicates": true,
+   "llm_rate": 32.0051,
+   "author_rate": 18.0297,
+   "author_n": 1437,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0625,
+    "find": 0.2484,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 85833,
+    "pre_rate": 17.2512,
+    "post_n": 69663,
+    "post_rate": 18.1949,
+    "value": 1.0547,
+    "lo": 1.02,
+    "hi": 1.0909
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 24,
+   "subtree": "prep:ADP(>pobj:NOUN(<nummod:NUM))",
+   "discovery_rank": 64,
+   "llm_n": 269,
+   "llm_docs": 28,
+   "pool_n": 1154,
+   "ratio": 2.7093,
+   "g2": 189.4204,
+   "folded": 2,
+   "heldout": {
+    "value": 1.7748,
+    "lo": 1.4314,
+    "hi": 2.1261,
+    "llm_n": 240,
+    "pool_n": 1666
+   },
+   "replicates": true,
+   "llm_rate": 3.6258,
+   "author_rate": 1.3927,
+   "author_n": 111,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0923,
+    "find": 0.0472,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 22012,
+    "pre_rate": 4.4241,
+    "post_n": 18946,
+    "post_rate": 4.9484,
+    "value": 1.1185,
+    "lo": 1.0577,
+    "hi": 1.1816
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 25,
+   "subtree": "attr:NOUN(<compound:NOUN)",
+   "discovery_rank": 67,
+   "llm_n": 229,
+   "llm_docs": 32,
+   "pool_n": 895,
+   "ratio": 2.7673,
+   "g2": 185.6327,
+   "folded": 0,
+   "heldout": {
+    "value": 2.8647,
+    "lo": 2.2419,
+    "hi": 3.6256,
+    "llm_n": 306,
+    "pool_n": 1334
+   },
+   "replicates": true,
+   "llm_rate": 3.811,
+   "author_rate": 2.6599,
+   "author_n": 212,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0636,
+    "find": 0.0385,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 5439,
+    "pre_rate": 1.0932,
+    "post_n": 4042,
+    "post_rate": 1.0557,
+    "value": 0.9657,
+    "lo": 0.8924,
+    "hi": 1.0432
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 27,
+   "subtree": "nsubj:NOUN(>punct:PUNCT)",
+   "discovery_rank": 74,
+   "llm_n": 352,
+   "llm_docs": 29,
+   "pool_n": 1830,
+   "ratio": 2.5347,
+   "g2": 175.6956,
+   "folded": 16,
+   "heldout": {
+    "value": 2.1829,
+    "lo": 1.574,
+    "hi": 2.8,
+    "llm_n": 359,
+    "pool_n": 2508
+   },
+   "replicates": true,
+   "llm_rate": 5.0647,
+   "author_rate": 3.099,
+   "author_n": 247,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1027,
+    "find": 0.0634,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 10898,
+    "pre_rate": 2.1903,
+    "post_n": 11362,
+    "post_rate": 2.9676,
+    "value": 1.3548,
+    "lo": 1.2775,
+    "hi": 1.4417
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 28,
+   "subtree": "pobj:NOUN(>appos:PROPN, >punct:PUNCT)",
+   "discovery_rank": 78,
+   "llm_n": 174,
+   "llm_docs": 28,
+   "pool_n": 581,
+   "ratio": 4.1496,
+   "g2": 173.7605,
+   "folded": 6,
+   "heldout": {
+    "value": 5.0524,
+    "lo": 3.1518,
+    "hi": 7.2024,
+    "llm_n": 284,
+    "pool_n": 1035
+   },
+   "replicates": true,
+   "llm_rate": 3.2625,
+   "author_rate": 0.7654,
+   "author_n": 61,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0961,
+    "find": 0.0211,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 6213,
+    "pre_rate": 1.2487,
+    "post_n": 5528,
+    "post_rate": 1.4438,
+    "value": 1.1562,
+    "lo": 1.0624,
+    "hi": 1.2606
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 30,
+   "subtree": "conj:NOUN(>punct:PUNCT)",
+   "discovery_rank": 85,
+   "llm_n": 350,
+   "llm_docs": 29,
+   "pool_n": 1848,
+   "ratio": 2.4669,
+   "g2": 169.2608,
+   "folded": 17,
+   "heldout": {
+    "value": 2.0229,
+    "lo": 1.5482,
+    "hi": 2.6133,
+    "llm_n": 365,
+    "pool_n": 2510
+   },
+   "replicates": true,
+   "llm_rate": 5.0932,
+   "author_rate": 4.3035,
+   "author_n": 343,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.3077,
+    "find": 0.1739,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 16369,
+    "pre_rate": 3.2899,
+    "post_n": 20037,
+    "post_rate": 5.2334,
+    "value": 1.5907,
+    "lo": 1.4712,
+    "hi": 1.7283
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 31,
+   "subtree": "appos:NOUN(<compound:NOUN)",
+   "discovery_rank": 87,
+   "llm_n": 257,
+   "llm_docs": 28,
+   "pool_n": 1157,
+   "ratio": 3.5667,
+   "g2": 167.2373,
+   "folded": 6,
+   "heldout": {
+    "value": 3.9792,
+    "lo": 2.9663,
+    "hi": 5.0309,
+    "llm_n": 314,
+    "pool_n": 1491
+   },
+   "replicates": true,
+   "llm_rate": 4.0674,
+   "author_rate": 3.7013,
+   "author_n": 295,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1296,
+    "find": 0.0783,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 6243,
+    "pre_rate": 1.2548,
+    "post_n": 6951,
+    "post_rate": 1.8155,
+    "value": 1.4469,
+    "lo": 1.3403,
+    "hi": 1.5673
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 32,
+   "subtree": "ccomp:VERB(<nsubj:PROPN)",
+   "discovery_rank": 89,
+   "llm_n": 129,
+   "llm_docs": 27,
+   "pool_n": 341,
+   "ratio": 4.5448,
+   "g2": 166.5945,
+   "folded": 7,
+   "heldout": {
+    "value": 5.5369,
+    "lo": 4.1267,
+    "hi": 7.0393,
+    "llm_n": 174,
+    "pool_n": 435
+   },
+   "replicates": true,
+   "llm_rate": 2.1584,
+   "author_rate": 0.7904,
+   "author_n": 63,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.066,
+    "find": 0.0211,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 2259,
+    "pre_rate": 0.454,
+    "post_n": 2421,
+    "post_rate": 0.6323,
+    "value": 1.3927,
+    "lo": 1.2442,
+    "hi": 1.5512
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 33,
+   "subtree": "ROOT:AUX(<ccomp:VERB)",
+   "discovery_rank": 94,
+   "llm_n": 99,
+   "llm_docs": 27,
+   "pool_n": 203,
+   "ratio": 5.7324,
+   "g2": 160.4094,
+   "folded": 27,
+   "heldout": {
+    "value": 6.1458,
+    "lo": 4.7561,
+    "hi": 7.7807,
+    "llm_n": 121,
+    "pool_n": 281
+   },
+   "replicates": true,
+   "llm_rate": 1.5671,
+   "author_rate": 0.1882,
+   "author_n": 15,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0273,
+    "find": 0.0075,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 915,
+    "pre_rate": 0.1839,
+    "post_n": 966,
+    "post_rate": 0.2523,
+    "value": 1.372,
+    "lo": 1.1784,
+    "hi": 1.5851
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 34,
+   "subtree": "ccomp:VERB(>punct:PUNCT)",
+   "discovery_rank": 98,
+   "llm_n": 251,
+   "llm_docs": 22,
+   "pool_n": 1158,
+   "ratio": 2.2316,
+   "g2": 156.6429,
+   "folded": 26,
+   "heldout": {
+    "value": 1.9245,
+    "lo": 1.6012,
+    "hi": 2.2885,
+    "llm_n": 249,
+    "pool_n": 1585
+   },
+   "replicates": true,
+   "llm_rate": 3.5617,
+   "author_rate": 1.0163,
+   "author_n": 81,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.064,
+    "find": 0.0348,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 6348,
+    "pre_rate": 1.2759,
+    "post_n": 6049,
+    "post_rate": 1.5799,
+    "value": 1.2383,
+    "lo": 1.1534,
+    "hi": 1.3327
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 35,
+   "subtree": "appos:NOUN(<amod:ADJ)",
+   "discovery_rank": 101,
+   "llm_n": 189,
+   "llm_docs": 24,
+   "pool_n": 735,
+   "ratio": 4.0442,
+   "g2": 154.3036,
+   "folded": 1,
+   "heldout": {
+    "value": 3.5255,
+    "lo": 2.274,
+    "hi": 4.9653,
+    "llm_n": 216,
+    "pool_n": 963
+   },
+   "replicates": true,
+   "llm_rate": 2.8849,
+   "author_rate": 2.3964,
+   "author_n": 191,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.121,
+    "find": 0.0534,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 5202,
+    "pre_rate": 1.0455,
+    "post_n": 5909,
+    "post_rate": 1.5433,
+    "value": 1.4761,
+    "lo": 1.3545,
+    "hi": 1.6051
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 36,
+   "subtree": "prep:ADP(>pobj:NOUN(>punct:PUNCT, >punct:PUNCT))",
+   "discovery_rank": 103,
+   "llm_n": 237,
+   "llm_docs": 26,
+   "pool_n": 1073,
+   "ratio": 3.1466,
+   "g2": 152.7598,
+   "folded": 0,
+   "heldout": {
+    "value": 2.7363,
+    "lo": 1.8919,
+    "hi": 3.5551,
+    "llm_n": 286,
+    "pool_n": 1468
+   },
+   "replicates": true,
+   "llm_rate": 3.7255,
+   "author_rate": 0.8406,
+   "author_n": 67,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1109,
+    "find": 0.036,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 10436,
+    "pre_rate": 2.0975,
+    "post_n": 8303,
+    "post_rate": 2.1686,
+    "value": 1.0339,
+    "lo": 0.9574,
+    "hi": 1.1178
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 37,
+   "subtree": "appos:PROPN(>punct:PUNCT)",
+   "discovery_rank": 105,
+   "llm_n": 325,
+   "llm_docs": 31,
+   "pool_n": 1742,
+   "ratio": 3.3599,
+   "g2": 152.3196,
+   "folded": 8,
+   "heldout": {
+    "value": 3.6134,
+    "lo": 2.4283,
+    "hi": 4.9699,
+    "llm_n": 406,
+    "pool_n": 2463
+   },
+   "replicates": true,
+   "llm_rate": 5.2071,
+   "author_rate": 5.0814,
+   "author_n": 405,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1518,
+    "find": 0.0944,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 5550,
+    "pre_rate": 1.1155,
+    "post_n": 6076,
+    "post_rate": 1.587,
+    "value": 1.4227,
+    "lo": 1.3031,
+    "hi": 1.5621
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 38,
+   "subtree": "prep:ADP(>pobj:NOUN(>punct:PUNCT))",
+   "discovery_rank": 108,
+   "llm_n": 632,
+   "llm_docs": 33,
+   "pool_n": 4417,
+   "ratio": 1.8413,
+   "g2": 148.15,
+   "folded": 4,
+   "heldout": {
+    "value": 1.8359,
+    "lo": 1.4928,
+    "hi": 2.1181,
+    "llm_n": 814,
+    "pool_n": 5991
+   },
+   "replicates": true,
+   "llm_rate": 10.3003,
+   "author_rate": 4.6674,
+   "author_n": 372,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1155,
+    "find": 0.0807,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 40040,
+    "pre_rate": 8.0475,
+    "post_n": 33100,
+    "post_rate": 8.6452,
+    "value": 1.0743,
+    "lo": 1.032,
+    "hi": 1.1193
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 39,
+   "subtree": "pobj:NOUN(>punct:PUNCT)",
+   "discovery_rank": 114,
+   "llm_n": 694,
+   "llm_docs": 35,
+   "pool_n": 5022,
+   "ratio": 1.821,
+   "g2": 144.621,
+   "folded": 27,
+   "heldout": {
+    "value": 1.7603,
+    "lo": 1.4386,
+    "hi": 2.0267,
+    "llm_n": 883,
+    "pool_n": 6974
+   },
+   "replicates": true,
+   "llm_rate": 11.2335,
+   "author_rate": 5.1693,
+   "author_n": 412,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1122,
+    "find": 0.1478,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 43280,
+    "pre_rate": 8.6987,
+    "post_n": 36159,
+    "post_rate": 9.4442,
+    "value": 1.0857,
+    "lo": 1.0432,
+    "hi": 1.1307
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 40,
+   "subtree": "agent:ADP(>pobj:PROPN(>punct:PUNCT))",
+   "discovery_rank": 118,
+   "llm_n": 60,
+   "llm_docs": 17,
+   "pool_n": 70,
+   "ratio": 17.0609,
+   "g2": 140.9725,
+   "folded": 3,
+   "heldout": {
+    "value": 12.1075,
+    "lo": 5.8966,
+    "hi": 27.2846,
+    "llm_n": 94,
+    "pool_n": 122
+   },
+   "replicates": true,
+   "llm_rate": 1.097,
+   "author_rate": 0.0878,
+   "author_n": 7,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0779,
+    "find": 0.0075,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 374,
+    "pre_rate": 0.0752,
+    "post_n": 304,
+    "post_rate": 0.0794,
+    "value": 1.0563,
+    "lo": 0.8304,
+    "hi": 1.3137
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 41,
+   "subtree": "ROOT:AUX(>punct:PUNCT)",
+   "discovery_rank": 120,
+   "llm_n": 1010,
+   "llm_docs": 35,
+   "pool_n": 8102,
+   "ratio": 1.4854,
+   "g2": 140.1679,
+   "folded": 57,
+   "heldout": {
+    "value": 1.531,
+    "lo": 1.3766,
+    "hi": 1.711,
+    "llm_n": 1319,
+    "pool_n": 11064
+   },
+   "replicates": true,
+   "llm_rate": 16.5902,
+   "author_rate": 11.3172,
+   "author_n": 902,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0296,
+    "find": 0.0472,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 40480,
+    "pre_rate": 8.1359,
+    "post_n": 23381,
+    "post_rate": 6.1068,
+    "value": 0.7506,
+    "lo": 0.7126,
+    "hi": 0.7891
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 42,
+   "subtree": "appos:NOUN(<nummod:NUM, >punct:PUNCT)",
+   "discovery_rank": 133,
+   "llm_n": 73,
+   "llm_docs": 13,
+   "pool_n": 125,
+   "ratio": 10.1106,
+   "g2": 135.4674,
+   "folded": 1,
+   "heldout": {
+    "value": 9.1433,
+    "lo": 4.3345,
+    "hi": 17.8545,
+    "llm_n": 88,
+    "pool_n": 253
+   },
+   "replicates": true,
+   "llm_rate": 1.1469,
+   "author_rate": 0.2635,
+   "author_n": 21,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0807,
+    "find": 0.0124,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 1210,
+    "pre_rate": 0.2432,
+    "post_n": 1456,
+    "post_rate": 0.3803,
+    "value": 1.5637,
+    "lo": 1.2998,
+    "hi": 1.8869
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 43,
+   "subtree": "appos:NOUN(<nummod:NUM)",
+   "discovery_rank": 135,
+   "llm_n": 128,
+   "llm_docs": 17,
+   "pool_n": 410,
+   "ratio": 5.3631,
+   "g2": 134.3607,
+   "folded": 1,
+   "heldout": {
+    "value": 4.7472,
+    "lo": 2.6741,
+    "hi": 8.0417,
+    "llm_n": 154,
+    "pool_n": 758
+   },
+   "replicates": true,
+   "llm_rate": 2.0088,
+   "author_rate": 1.468,
+   "author_n": 117,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0957,
+    "find": 0.0298,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 3253,
+    "pre_rate": 0.6538,
+    "post_n": 3479,
+    "post_rate": 0.9087,
+    "value": 1.3898,
+    "lo": 1.2186,
+    "hi": 1.5856
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 44,
+   "subtree": "dobj:NOUN(<nummod:NUM)",
+   "discovery_rank": 138,
+   "llm_n": 186,
+   "llm_docs": 30,
+   "pool_n": 790,
+   "ratio": 2.6538,
+   "g2": 133.0614,
+   "folded": 3,
+   "heldout": {
+    "value": 2.2833,
+    "lo": 1.8131,
+    "hi": 2.8431,
+    "llm_n": 215,
+    "pool_n": 1160
+   },
+   "replicates": true,
+   "llm_rate": 2.8565,
+   "author_rate": 1.0665,
+   "author_n": 85,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0873,
+    "find": 0.041,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 13125,
+    "pre_rate": 2.6379,
+    "post_n": 11287,
+    "post_rate": 2.948,
+    "value": 1.1175,
+    "lo": 1.0528,
+    "hi": 1.1873
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 45,
+   "subtree": "agent:ADP(>pobj:PROPN)",
+   "discovery_rank": 140,
+   "llm_n": 152,
+   "llm_docs": 26,
+   "pool_n": 566,
+   "ratio": 4.1422,
+   "g2": 131.8474,
+   "folded": 0,
+   "heldout": {
+    "value": 4.5901,
+    "lo": 3.1004,
+    "hi": 6.4258,
+    "llm_n": 215,
+    "pool_n": 804
+   },
+   "replicates": true,
+   "llm_rate": 2.6143,
+   "author_rate": 0.6524,
+   "author_n": 52,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0599,
+    "find": 0.0236,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 2300,
+    "pre_rate": 0.4623,
+    "post_n": 1608,
+    "post_rate": 0.42,
+    "value": 0.9085,
+    "lo": 0.8119,
+    "hi": 1.0215
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 46,
+   "subtree": "prep:ADP(>pobj:NUM)",
+   "discovery_rank": 146,
+   "llm_n": 243,
+   "llm_docs": 29,
+   "pool_n": 1220,
+   "ratio": 2.3117,
+   "g2": 129.9367,
+   "folded": 2,
+   "heldout": {
+    "value": 1.8722,
+    "lo": 1.3535,
+    "hi": 2.5409,
+    "llm_n": 230,
+    "pool_n": 1632
+   },
+   "replicates": true,
+   "llm_rate": 3.3693,
+   "author_rate": 1.355,
+   "author_n": 108,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.0761,
+    "find": 0.0298,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 8533,
+    "pre_rate": 1.715,
+    "post_n": 6991,
+    "post_rate": 1.8259,
+    "value": 1.0647,
+    "lo": 0.9795,
+    "hi": 1.1584
+   },
+   "rose": false
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 47,
+   "subtree": "appos:NOUN(>punct:PUNCT)",
+   "discovery_rank": 152,
+   "llm_n": 554,
+   "llm_docs": 32,
+   "pool_n": 3896,
+   "ratio": 3.0039,
+   "g2": 127.2405,
+   "folded": 20,
+   "heldout": {
+    "value": 2.6386,
+    "lo": 1.5382,
+    "hi": 4.057,
+    "llm_n": 578,
+    "pool_n": 5574
+   },
+   "replicates": true,
+   "llm_rate": 8.0636,
+   "author_rate": 3.6009,
+   "author_n": 287,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1696,
+    "find": 0.1429,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 10014,
+    "pre_rate": 2.0127,
+    "post_n": 11043,
+    "post_rate": 2.8843,
+    "value": 1.4331,
+    "lo": 1.3172,
+    "hi": 1.5608
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 48,
+   "subtree": "appos:NOUN(>prep:ADP)",
+   "discovery_rank": 154,
+   "llm_n": 199,
+   "llm_docs": 29,
+   "pool_n": 912,
+   "ratio": 3.3857,
+   "g2": 125.6274,
+   "folded": 3,
+   "heldout": {
+    "value": 3.713,
+    "lo": 2.7571,
+    "hi": 4.7109,
+    "llm_n": 231,
+    "pool_n": 1015
+   },
+   "replicates": true,
+   "llm_rate": 3.063,
+   "author_rate": 1.8193,
+   "author_n": 145,
+   "domain": true,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.1116,
+    "find": 0.046,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 5750,
+    "pre_rate": 1.1557,
+    "post_n": 5194,
+    "post_rate": 1.3566,
+    "value": 1.1739,
+    "lo": 1.0884,
+    "hi": 1.2659
+   },
+   "rose": true
+  },
+  {
+   "table": "H3: arXiv, abstract",
+   "reading": "abstract",
+   "rank": 49,
+   "subtree": "conj:VERB(<nsubj:PROPN)",
+   "discovery_rank": 156,
+   "llm_n": 68,
+   "llm_docs": 19,
+   "pool_n": 118,
+   "ratio": 6.5735,
+   "g2": 125.0065,
+   "folded": 3,
+   "heldout": {
+    "value": 6.2425,
+    "lo": 4.6299,
+    "hi": 8.522,
+    "llm_n": 101,
+    "pool_n": 201
+   },
+   "replicates": true,
+   "llm_rate": 1.2038,
+   "author_rate": 0.3388,
+   "author_n": 27,
+   "domain": false,
+   "recovers": [],
+   "recovery": [],
+   "overlap": {
+    "key": "TRICOLON / tricolon",
+    "occ": 0.2367,
+    "find": 0.0472,
+    "recovers": false
+   },
+   "arxiv": {
+    "pre_n": 767,
+    "pre_rate": 0.1542,
+    "post_n": 959,
+    "post_rate": 0.2505,
+    "value": 1.6248,
+    "lo": 1.4174,
+    "hi": 1.8767
+   },
+   "rose": true
   }
  ]
 }
