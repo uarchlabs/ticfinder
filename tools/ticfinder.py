@@ -14,11 +14,13 @@ Usage:
 """
 
 import argparse
+import bisect
 import hashlib
 import shutil
 import textwrap
 import html
 import json
+import math
 import re
 import sys
 from collections import Counter
@@ -2491,7 +2493,12 @@ marks.forEach(m=>m.onclick=()=>{
 """
 
 
-def build_html(path, raw, findings, stats):
+def _dense_cls(f):
+    d = getattr(f, "_density", None)
+    return " dense" if d and d["dense"] else ""
+
+
+def build_html(path, raw, findings, stats, density=None):
     # Resolve overlaps: keep the highest-confidence span at each point,
     # then longest. Nested marks would break the HTML.
     rank = {"high": 0, "med": 1, "low": 2}
@@ -2509,7 +2516,8 @@ def build_html(path, raw, findings, stats):
     for i, f in kept:
         out.append(html.escape(raw[pos:f.start]))
         out.append(
-            f'<mark class="{f.confidence}" data-cid="{f.construction}" '
+            f'<mark class="{f.confidence}{_dense_cls(f)}" '
+            f'data-cid="{f.construction}" '
             f'data-id="{i}" title="{html.escape(f.construction)}: '
             f'{html.escape(f.note[:200])}">'
             f'{html.escape(raw[f.start:f.end])}</mark>')
@@ -2533,11 +2541,13 @@ def build_html(path, raw, findings, stats):
         f'<span class="ln">{html.escape(f.fp)} &middot; L{f.line}</span>'
         f'<span class="cid" style="color:{CONF_COLOR[f.confidence]}">'
         f'{f.construction}</span>'
-        f'<div class="tx">{html.escape(f.text[:110])}</div>'
+        + (' <span class="ln">dense</span>' if _dense_cls(f) else '')
+        + f'<div class="tx">{html.escape(f.text[:110])}</div>'
         + (f'<div class="tx">try: {html.escape(f.suggestion)}</div>'
            if f.suggestion else '') + '</div>'
         for i, f in enumerate(findings))
 
+    heat = heat_strip(density) if density is not None else ""
     hidden = len(findings) - len(kept)
     hid = (f' &middot; {hidden} overlapping hidden' if hidden else '')
 
@@ -2547,7 +2557,7 @@ def build_html(path, raw, findings, stats):
 <header><h1>{html.escape(Path(path).name)}</h1>
 <span class="meta">{stats['words']} words &middot; {stats['sentences']}
 sentences &middot; {stats['findings']} findings &middot;
-{stats['per_1000_words']} per 1k{hid}</span></header>
+{stats['per_1000_words']} per 1k{hid}</span>{heat}</header>
 <div class="wrap"><div class="src">{''.join(out)}</div>
 <div class="side"><div class="leg">{leg}</div>
 <div class="note">Click a finding to jump to it. Uncheck a construction to
@@ -2738,7 +2748,179 @@ def analyse(path, nlp, only=None, extra=(), disabled=(), code_mask=None):
         "code_masked_pct": code_pct,
         "pragma_regions": pragma.get("pragma_regions", 0),
     }
+    if DENSITY is not None:
+        # Popped by main() before anything is printed or written.
+        stats["_paragraphs"] = density_paragraphs(masked, doc)
     return findings, stats
+
+
+# ---------------------------------------------------------------- density
+#
+# --density (TF-019, roadmap 5.4). A paragraph is a maximal run of lines of
+# the masked text that each hold a word character; words are is_alpha
+# tokens, as counted above. A paragraph of w words with k findings of
+# construction c is dense for c when k >= 2 and P(X >= k) <= DENSITY_ALPHA
+# for X ~ Poisson(rate * w / 1000), the rate being the spec pool's (see
+# DENSITY_FILE). eval/density.py holds the same rule and its selftest.
+# Density is read over every finding, waived or not, and never adds, drops
+# or reorders a finding or changes its confidence.
+
+DENSITY_FILE = "ticfinder-density-rates.json"
+DENSITY_ALPHA = 0.01
+DENSITY_TOP = 5
+DENSITY = None          # {construction: rate}, set by --density
+
+
+def load_density_rates(path=None):
+    p = Path(path) if path else Path(__file__).resolve().parent / DENSITY_FILE
+    d = json.loads(p.read_text(encoding="utf-8"))
+    rates = {c: float(v["rate"]) for c, v in d["rates"].items()}
+    meta = {k: d.get(k) for k in ("source", "source_sha256", "table",
+                                  "field", "unit")}
+    meta["file"] = p.name
+    meta["alpha"] = d.get("alpha", DENSITY_ALPHA)
+    return rates, meta
+
+
+def density_paragraphs(masked, doc):
+    """[(start, end, words)] for each paragraph of the masked text."""
+    spans, cur, pos = [], None, 0
+    for line in masked.split("\n"):
+        lo, hi = pos, pos + len(line)
+        if re.search(r"\w", line):
+            cur = [lo, hi] if cur is None else [cur[0], hi]
+        elif cur is not None:
+            spans.append(cur)
+            cur = None
+        pos = hi + 1
+    if cur is not None:
+        spans.append(cur)
+    starts = [a for a, _ in spans]
+    words = [0] * len(spans)
+    for t in doc:
+        if t.is_alpha:
+            i = bisect.bisect_right(starts, t.idx) - 1
+            if i >= 0 and t.idx < spans[i][1]:
+                words[i] += 1
+    return [(a, b, w) for (a, b), w in zip(spans, words)]
+
+
+def poisson_tail(lam, k):
+    """P(X >= k) for X ~ Poisson(lam)."""
+    if k <= 0:
+        return 1.0
+    if lam <= 0:
+        return 0.0
+
+    def pmf(i):
+        return math.exp(i * math.log(lam) - lam - math.lgamma(i + 1))
+    lower = math.fsum(pmf(i) for i in range(k))
+    if lower < 0.5:
+        return 1.0 - lower
+    terms, i = [], k
+    while True:
+        t = pmf(i)
+        terms.append(t)
+        if i > lam and t < 1e-17 * max(terms):
+            break
+        i += 1
+    return math.fsum(terms)
+
+
+def density_annotate(findings, paras, raw, rates, alpha=DENSITY_ALPHA):
+    """Set f._density on every finding; return the paragraph records."""
+    starts = [a for a, _, _ in paras]
+    where = []
+    counts = [Counter() for _ in paras]
+    for f in findings:
+        i = bisect.bisect_right(starts, f.start) - 1
+        i = i if i >= 0 and f.start < paras[i][1] else None
+        where.append(i)
+        if i is not None:
+            counts[i][f.construction] += 1
+    out = []
+    for i, ((a, b, w), cnt) in enumerate(zip(paras, counts)):
+        dense, tails = [], {}
+        for c, k in cnt.items():
+            if c in rates:
+                tails[c] = poisson_tail(rates[c] * w / 1000, k)
+                if k >= 2 and tails[c] <= alpha:
+                    dense.append(c)
+        rated = sum(k for c, k in cnt.items() if c in rates)
+        exp = sum(rates.values()) * w / 1000
+        out.append({"index": i, "line_start": line_of(raw, a),
+                    "line_end": line_of(raw, b), "words": w,
+                    "findings": sum(cnt.values()), "rated_findings": rated,
+                    "expected": round(exp, 4),
+                    "load": round(rated / exp, 2) if exp else None,
+                    "dense": sorted(dense),
+                    "counts": dict(sorted(cnt.items())),
+                    "_tails": tails})
+    for f, i in zip(findings, where):
+        c = f.construction
+        if i is None:
+            f._density = {"paragraph": None, "dense": False, "count": 0,
+                          "expected": None, "p": None}
+            continue
+        p = out[i]
+        rate = rates.get(c)
+        f._density = {
+            "paragraph": i, "dense": c in p["dense"],
+            "count": p["counts"][c],
+            "expected": round(rate * p["words"] / 1000, 4)
+            if rate is not None else None,
+            "p": float(f"{p['_tails'][c]:.4g}") if c in p["_tails"]
+            else None}
+    for p in out:
+        del p["_tails"]
+    return out
+
+
+def density_lines(paras, meta, c, width):
+    """The text report's tic load section."""
+    n = sum(1 for p in paras if p["dense"])
+    rows = [f"{c['b']}Tic load{c['0']} {c['d']}{n} of {len(paras)} "
+            f"paragraphs dense (spec pool rates, P <= {meta['alpha']}); "
+            f"load = findings / expected{c['0']}"]
+    top = sorted((p for p in paras if p["rated_findings"] >= 2
+                  and p["load"] is not None),
+                 key=lambda p: (-bool(p["dense"]), -p["load"], p["index"]))
+    for p in top[:DENSITY_TOP]:
+        ln = f"L{p['line_start']}-{p['line_end']}"
+        body = (f"  {ln:<11} {p['words']:>4} words  "
+                f"{p['rated_findings']:>2} findings  expected "
+                f"{p['expected']:.2f}  load {p['load']:.1f}")
+        if p["dense"]:
+            rest = "  dense: " + ", ".join(p["dense"])
+            room = max(0, width - len(body) - 1)
+            if len(rest) > room:
+                rest = rest[:max(0, room - 3)] + "..."
+            body += rest
+        rows.append(body)
+    if not top:
+        rows.append(f"  {c['d']}no paragraph has 2 or more findings{c['0']}")
+    return rows
+
+
+def heat_strip(paras):
+    """The HTML report's per-paragraph heat strip."""
+    def colour(p):
+        if p["dense"]:
+            return "#c1440e"
+        ld = p["load"] or 0
+        return ("#ececec" if ld == 0 else "#f3e3c0" if ld < 1
+                else "#e9b36a" if ld < 3 else "#d9782d")
+    cells = "".join(
+        f'<span style="flex:{max(p["words"], 1)};background:{colour(p)}" '
+        f'title="L{p["line_start"]}-{p["line_end"]}: {p["words"]} words, '
+        f'{p["rated_findings"]} findings, expected {p["expected"]:.2f}'
+        + (f', load {p["load"]:.1f}' if p["load"] is not None else "")
+        + (f'; dense: {", ".join(p["dense"])}' if p["dense"] else "")
+        + '"></span>' for p in paras)
+    return ('<style>.heat{display:flex;height:10px;margin:6px 0 0;'
+            'border:1px solid #ccc}.heat span{min-width:1px}'
+            'mark.dense{outline:2px solid #c1440e}</style>'
+            f'<div class="heat">{cells}</div>')
 
 
 # ---------------------------------------------------------------- output
@@ -2893,8 +3075,10 @@ def report(path, findings, stats, plain=False, show_stats=False,
             col = c[f.confidence]
             txt = " ".join(f.text.split())
             room = W - (18 + cw)
+            dm = f"{c['b']}dense{c['0']} " if _dense_cls(f) else ""
+            room -= 6 if dm else 0
             print(a(f"  {c['d']}{f.fp}{c['0']} {col}L{f.line:<5}{c['0']} "
-                    f"{f.construction:<{cw}}  {txt[:room]}"))
+                    f"{f.construction:<{cw}}  {dm}{txt[:room]}"))
         print()
         return
 
@@ -2926,8 +3110,11 @@ def report(path, findings, stats, plain=False, show_stats=False,
         sub = f.label.split(" [")[1].rstrip("]") if " [" in f.label else ""
         tag = f"{c['d']}[{sub}]{c['0']} " if sub else ""
         txt = " ".join(f.text.split())
-        head = f"  {c['d']}{f.fp}{c['0']} {col}L{f.line:<5}{c['0']} {tag}"
-        room = W - (2 + 7 + 7 + (len(sub) + 3 if sub else 0))
+        dm = f"{c['b']}dense{c['0']} " if _dense_cls(f) else ""
+        head = (f"  {c['d']}{f.fp}{c['0']} {col}L{f.line:<5}{c['0']} "
+                f"{dm}{tag}")
+        room = W - (2 + 7 + 7 + (len(sub) + 3 if sub else 0)
+                    + (6 if dm else 0))
         print(a(head + txt[:room]))
         if f.suggestion:
             print(a(f"{c['d']}         try: {f.suggestion}{c['0']}"))
@@ -3058,13 +3245,24 @@ def main():
     ap.add_argument("--no-code-mask", action="store_true",
                     help="turn off the code-aware masker (unfenced code "
                          "lines); markdown masking still applies")
+    ap.add_argument("--density", action="store_true",
+                    help="mark findings in paragraphs where their "
+                         "construction is improbably dense at the spec "
+                         "pool rate, and report each paragraph's tic load "
+                         f"(rates from {DENSITY_FILE})")
     ap.add_argument("--strict", action="store_true",
                     help="stop on the first detector exception instead of "
                          "warning and skipping that pattern")
     args = ap.parse_args()
 
-    global ASCII_MODE, STRICT, CODE_MASK
+    global ASCII_MODE, STRICT, CODE_MASK, DENSITY
     STRICT = args.strict
+    dmeta = None
+    if args.density:
+        try:
+            DENSITY, dmeta = load_density_rates()
+        except (OSError, ValueError, KeyError) as e:
+            sys.exit(f"--density: cannot read {DENSITY_FILE}: {e}")
     CODE_MASK = not args.no_code_mask
     enc = (sys.stdout.encoding or "ascii").lower()
     ASCII_MODE = args.ascii or enc not in ("utf-8", "utf8")
@@ -3149,6 +3347,13 @@ def main():
         f, st = analyse(p, nlp, only, extra, disabled)
         for x in f:
             x.fp = fingerprint(x)
+        paras = None
+        if DENSITY is not None:
+            # Over every finding, before waivers filter what is shown.
+            paras = density_annotate(
+                f, st.pop("_paragraphs"),
+                Path(p).read_text(encoding="utf-8"), DENSITY,
+                dmeta["alpha"])
 
         wpath = waiver_path(p, args.waiver_dir, args.waiver_file)
         waivers, warn = ({}, None) if args.no_waivers \
@@ -3271,13 +3476,25 @@ def main():
         report(p, f, st, plain, args.stats, args.summary,
                args.by_position, args.compact, args.context, args.explain)
         allout[p] = {"stats": st, "findings": [asdict(x) for x in f]}
+        if paras is not None:
+            if not args.summary:
+                for row in density_lines(
+                        paras, dmeta, {k: "" for k in C} if plain else C,
+                        term_width()):
+                    print(a(row))
+                print()
+            for d_, x in zip(allout[p]["findings"], f):
+                d_["density"] = x._density
+            allout[p]["paragraphs"] = paras
+            allout[p]["density"] = dmeta
 
         if args.html:
             d = Path(args.html)
             d.mkdir(parents=True, exist_ok=True)
             raw = Path(p).read_text(encoding="utf-8")
             dest = d / (Path(p).stem + ".html")
-            dest.write_text(build_html(p, raw, f, st), encoding="utf-8")
+            dest.write_text(build_html(p, raw, f, st, paras),
+                            encoding="utf-8")
             print(f"  -> {dest}")
 
     if args.patterns:

@@ -2115,6 +2115,77 @@ def test_cli():
             check("cli", "html has no empty marks",
                   "<mark" not in h or "></mark>" not in h.replace(" ", ""))
 
+        # --density (TF-019): adds fields and sections, changes nothing else
+        dn = d / "dense.md"
+        dn.write_text(
+            "The parser is fast, correct, and easy to extend. The lexer is "
+            "small, quick, and simple to test. The printer is clear, stable, "
+            "and cheap to run.\n\n"
+            "The cache is warm, full, and ready to serve. It was added last "
+            "year after a long review of the old design, which had served "
+            "the team well for many releases before the load grew.\n",
+            encoding="utf-8")
+
+        def drun(*args):
+            return subprocess.run(
+                [sys.executable, str(SCRIPT), str(dn), "--no-waivers",
+                 "--plain", *args],
+                capture_output=True, text=True, env=env, cwd=str(d))
+        r0 = drun("--json", str(d / "off.json"))
+        r1 = drun("--json", str(d / "on.json"), "--density")
+        check("cli", "--density runs", r1.returncode == 0, r1.stderr[-300:])
+        off = json.loads((d / "off.json").read_text(encoding="utf-8")) \
+            if r0.returncode == 0 else {}
+        on = json.loads((d / "on.json").read_text(encoding="utf-8")) \
+            if (d / "on.json").exists() else {}
+        fo = next(iter(off.values()), {})
+        fn = next(iter(on.values()), {})
+        tri_off = [x for x in fo.get("findings", [])
+                   if x["construction"] == "TRICOLON"]
+        check("cli", "density test text has 4 tricolons", len(tri_off) == 4,
+              f"{len(tri_off)}")
+        check("cli", "without --density: no density fields",
+              "paragraphs" not in fo and "density" not in fo
+              and not any("density" in x for x in fo.get("findings", [])))
+        check("cli", "without --density: no tic load section",
+              "Tic load" not in r0.stdout)
+        strip = [{k: v for k, v in x.items() if k != "density"}
+                 for x in fn.get("findings", [])]
+        check("cli", "--density: findings, order and fingerprints unchanged",
+              strip == fo.get("findings"))
+        check("cli", "--density: stats unchanged",
+              fn.get("stats") == fo.get("stats"))
+        tri = [x for x in fn.get("findings", [])
+               if x["construction"] == "TRICOLON"]
+        p1 = [x for x in tri if x.get("density", {}).get("paragraph") == 0]
+        p2 = [x for x in tri if x.get("density", {}).get("paragraph") == 1]
+        check("cli", "--density: dense paragraph's findings are marked",
+              len(p1) == 3 and all(x["density"]["dense"] for x in p1),
+              f"{[x.get('density') for x in tri]}")
+        check("cli", "--density: sparse paragraph's finding is not marked",
+              len(p2) == 1 and not p2[0]["density"]["dense"])
+        paras = fn.get("paragraphs", [])
+        check("cli", "--density: paragraphs list",
+              len(paras) == 2 and paras[0]["dense"] == ["TRICOLON"]
+              and paras[1]["dense"] == [], f"{paras}")
+        check("cli", "--density: text report has the tic load section",
+              "Tic load" in r1.stdout and "dense" in r1.stdout)
+        r2 = drun("--density", "--compact")
+        check("cli", "--density --compact runs", r2.returncode == 0,
+              r2.stderr[-300:])
+        wide = [l for l in (r1.stdout + r2.stdout).split("\n")
+                if len(l) > 100]
+        check("cli", "--density: width respected", not wide,
+              f"{len(wide)} lines over 100")
+        drun("--html", str(d / "h0"))
+        drun("--html", str(d / "h1"), "--density")
+        h0 = (d / "h0" / "dense.html").read_text(encoding="utf-8") \
+            if (d / "h0" / "dense.html").exists() else ""
+        h1 = (d / "h1" / "dense.html").read_text(encoding="utf-8") \
+            if (d / "h1" / "dense.html").exists() else ""
+        check("cli", "--density html has a heat strip",
+              'class="heat"' in h1 and 'class="heat"' not in h0)
+
 
 # -------------------------------------------------------------------- main
 

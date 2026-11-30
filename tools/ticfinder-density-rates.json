@@ -1,0 +1,104 @@
+{
+ "schema": 1,
+ "kind": "ticfinder-density-rates",
+ "written_by": "eval/density.py rates (TF-019)",
+ "source": "eval/spec-baseline-2026-11-29.json",
+ "source_sha256": "f877ac6c6a5d",
+ "table": "Rates: construction",
+ "field": "pool_equal.rate",
+ "unit": "findings per 1,000 words",
+ "source_tf_sha256": "572d579f6330",
+ "alpha": 0.01,
+ "rates": {
+  "TRICOLON": {
+   "rate": 2.831,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "PARTICIPIAL_TAIL": {
+   "rate": 0.7125,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "ALTERNATIVE_FRAMING": {
+   "rate": 0.6475,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "ABSTRACT_ADVERB": {
+   "rate": 0.6318,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "LLM_DICTION": {
+   "rate": 0.6217,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "EMPHATIC_REFLEXIVE": {
+   "rate": 0.3171,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "CORRECTIVE_CONTRAST": {
+   "rate": 0.2913,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "BORROWED_RIGOUR": {
+   "rate": 0.1714,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "CONSULTANT_REGISTER": {
+   "rate": 0.1508,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "EM_DASH": {
+   "rate": 0.1275,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "EMPTY_FRAME": {
+   "rate": 0.1098,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "VAGUE_QUANTIFIER": {
+   "rate": 0.06087,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "FRAME_MARKER": {
+   "rate": 0.06069,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "OBJECT_RELATIVE": {
+   "rate": 0.04882,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "HEDGE_STACK": {
+   "rate": 0.04597,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "HOLLOW_BOOSTER": {
+   "rate": 0.03876,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "CLOSER": {
+   "rate": 0.0315,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  },
+  "GAPPED_ANTITHESIS": {
+   "rate": 0.02427,
+   "source": "spec-baseline-2026-11-29.json",
+   "date": "2026-11-29"
+  }
+ }
+}

@@ -15,6 +15,8 @@
              tables, and the labelled findings matched to the draft by
              fingerprint (private/tf019/, with text).
   report     the tables of the report from the stored paragraph tables.
+  rates      write tools/ticfinder-density-rates.json, the null rates
+             ticfinder --density reads, from RATES_JSON.
 
 The cut (fixed before any label was read):
 
@@ -1217,6 +1219,29 @@ def cmd_report(args):
     return 0
 
 
+# --------------------------------------------------------------- rates
+
+RATES_OUT = ROOT / "tools" / "ticfinder-density-rates.json"
+
+
+def cmd_rates(args):
+    rates, src = load_rates()
+    out = {"schema": 1, "kind": "ticfinder-density-rates",
+           "written_by": "eval/density.py rates (TF-019)",
+           "source": f"eval/{src['file']}", "source_sha256": src["sha256"],
+           "table": src["table"], "field": src["field"],
+           "unit": "findings per 1,000 words",
+           "source_tf_sha256": src["tf_sha256"], "alpha": ALPHA,
+           "rates": {c: {"rate": r, "source": src["file"],
+                         "date": src["generated"]}
+                     for c, r in sorted(rates.items(),
+                                        key=lambda kv: (-kv[1], kv[0]))}}
+    RATES_OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {RATES_OUT.relative_to(ROOT)} ({len(rates)} "
+          "constructions)", file=sys.stderr)
+    return 0
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -1239,12 +1264,15 @@ def main():
     r = sub.add_parser("report", help="the report from the stored tables")
     r.add_argument("--out", metavar="PATH", help="also write the text")
     r.add_argument("--json", metavar="PATH", help="also write the rows")
+    sub.add_parser("rates", help="write the rates file ticfinder "
+                   "--density reads")
     args = ap.parse_args()
     if args.cmd != "selftest" and \
             "private/" not in (ROOT / ".gitignore").read_text():
         sys.exit("private/ is not in .gitignore; refusing to write there")
     rc = {"selftest": cmd_selftest, "analyse": cmd_analyse,
-          "harvest": cmd_harvest, "report": cmd_report}[args.cmd](args)
+          "harvest": cmd_harvest, "report": cmd_report,
+          "rates": cmd_rates}[args.cmd](args)
     sys.exit(rc or 0)
 
 
