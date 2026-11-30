@@ -11,8 +11,8 @@ skipped. Also checks that no numeric field holds a string other than
 rows from each side and exits 1.
 
 Handles the "arxiv-rates" (TF-004), "arxiv-bodies" (TF-005 pilot and
-TF-008 full run), "spec-baseline" (TF-009), "llm-lr" (TF-012) and
-"density" (TF-019) kinds,
+TF-008 full run), "spec-baseline" (TF-009), "llm-lr" (TF-012),
+"density" (TF-019) and "mine" (TF-020) kinds,
 and in any of them the TF-015 rows: the zero to `that` ratio, its ratio
 of ratios, and the LR rows for object relatives and light verbs. The
 harvest summary has a different row shape and is not covered.
@@ -161,10 +161,45 @@ def render_density(r):
             f"{f(r['draft_over_pool'])} |")
 
 
+def render_mine(r):
+    """Rows of the "mine" kind (TF-020)."""
+    t = r["table"]
+
+    def code(s):
+        s = s.replace("|", "\\|")
+        return f"`` {s} ``" if "`" in s else f"`{s}`"
+
+    def f3(x):
+        return "-" if x is None else ("inf" if x == "inf" else f"{x:.3f}")
+
+    def yn(b):
+        return "yes" if b else "no"
+    if t.startswith("Candidates"):
+        rec = ", ".join(code(k) for k in r["recovers"]) or "-"
+        return (f"| {r['rank']} | {code(r['subtree'])} | {r['llm_n']} "
+                f"({r['llm_docs']}) | {r['pool_n']} | {f(r['ratio'])} | "
+                f"{f(r['g2'])} | {c(r['heldout'])} | {yn(r['replicates'])} | "
+                f"{f3(r['llm_rate'])} | {f3(r['author_rate'])} | "
+                f"{yn(r['domain'])} | {rec} |")
+    if t.startswith("H3"):
+        a = r["arxiv"]
+        return (f"| {r['rank']} | {code(r['subtree'])} | {a['pre_n']} | "
+                f"{f3(a['pre_rate'])} | {a['post_n']} | {f3(a['post_rate'])}"
+                f" | {c(a)} | {yn(r['rose'])} |")
+    if t == "H1: best rank per pattern":
+        return (f"| {code(r['pattern'])} | {r['findings']} | "
+                + " | ".join("-" if r[x] is None else str(r[x])
+                             for x in ("primary", "abstract")) + " |")
+    return (f"| {r['hypothesis']} | {r['reading']} | {r['measure']} | "
+            f"{r['result']} | {r['verdict']} |")
+
+
 def render(kind, r, j=None):
     t = r["table"]
     if kind == "density":
         return render_density(r)
+    if kind == "mine":
+        return render_mine(r)
     if t.startswith("Zero to that ratio"):
         return render_zt(r)
     if t == "Object relatives and light verbs: LRs":
@@ -236,7 +271,8 @@ def walk(x):
     if isinstance(x, dict):
         for k, v in x.items():
             if (k in ("n", "papers", "rate", "ratio", "mean", "lr",
-                      "lr_shrunk", "lr_author")
+                      "lr_shrunk", "lr_author", "g2", "llm_rate",
+                      "author_rate", "pre_rate", "post_rate")
                     and isinstance(v, str) and v != "inf"):
                 sys.exit(f"string number {k}={v}")
             walk(v)
