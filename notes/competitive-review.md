@@ -57,7 +57,7 @@ one.
 The signal is the absence of variance, not the presence of a
 construction, and it is the best-supported signal in the stylometry
 literature. ticfinder already computes `mean_sentence_len` and
-`sentence_len_stdev` and emits them in the JSON header; nothing reads
+`sentence_len_stdev` and emits them in the JSON header. Nothing reads
 them. This is the highest-value addition and much of the groundwork
 exists.
 

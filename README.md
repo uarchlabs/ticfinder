@@ -29,7 +29,7 @@ when the finding is not a real object relative, the suggestion reads
 wrong too.
 
 Use `md`, not `sm`. On `a bug wrapped in an excuse trenchcoat`, the small model
-attaches `trenchcoat` as `advmod` of `excuse`; `md` gets the compound right.
+attaches `trenchcoat` as `advmod` of `excuse`, but `md` gets the compound right.
 Parse quality is upstream of every structural detector. `en_core_web_trf` is
 better still if you can afford the install.
 
@@ -71,6 +71,9 @@ Structural (dependency parse):
 | `DISGUISE_METAPHOR` | X wrapped in / wearing / masquerading as Y |
 | `TRAILING_LIGHT_VERB` | the array write the last primitive made |
 | `OBJECT_RELATIVE` | every variable (that) the loops assign |
+| `SEMICOLON_JOIN` | two clauses joined by a semicolon with no linking word |
+| `ABSOLUTE_QUANTIFIER` | `every` or `no` on a subject or object |
+| `PRONOUN_REFERENCE` | a sentence that ends `verb it.`, or `its` on a subject |
 
 Phrasal (token patterns, built in):
 
@@ -153,7 +156,7 @@ determine which constructions dominate your writing.
 ## Interpreting the numbers
 
 Most of what the tool flags is fine in isolation and only becomes a problem
-when it repeats. One tricolon in an article is ordinary; six is a pattern. The
+when it repeats. One tricolon in an article is ordinary, but six is a pattern. The
 count table and the `per_1000_words` figure in the header are reported to
 distinguish occasional findings from a pattern of excessive occurrence.
 
@@ -268,14 +271,14 @@ outlines the findings in dense paragraphs.
 
 The findings and their confidence are the same with the flag as without
 it. Density counts waived findings as well. Waiving a finding leaves the
-dense paragraphs as they were. Three constructions have no pool rate
-and are never dense; the rates file lists the ones that have one.
+dense paragraphs as they were. Six constructions have no pool rate
+and are never dense. The rates file lists the ones that have one.
 
 In the blog edit history, findings in dense paragraphs were rewritten
 more often. Of the findings that were rewritten or kept, all 15 in dense
 paragraphs were rewritten, against 39 of 64 elsewhere (roadmap section
-26). In human specs under 1% of paragraphs are dense; in LLM-written
-specs about 2% are.
+26). Under 1% of paragraphs in human specs are dense, against about 2%
+in LLM-written specs.
 
 ## Working through a document
 
@@ -397,7 +400,7 @@ the field is empty.
 
 If every waiver is removed with `--unwaive`, the file is rewritten with an
 empty `waivers` object. A file with no waivers records that
-the document was reviewed; a missing file means it never was.
+the document was reviewed. A missing file means it never was.
 
 Waiver files are only created or modified by `--waive` and `--unwaive`. A
 normal run reads them and writes nothing.

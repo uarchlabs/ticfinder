@@ -2285,6 +2285,243 @@ def aux_object_relative(doc, nlp):
             _object_relatives(doc, with_relativiser=None, after_aux=True)]
 
 
+# ----------------------------------------------------- mined constructions
+#
+# TF-021 built three of the groups TF-020 mined from dependency subtrees
+# (roadmap s.27, s.28). Each pattern starts from the mined shape and adds
+# guards for the ordinary English the shape also matches. All at `low`
+# until measured LRs set a level.
+
+# A word or pair after the semicolon that names the relation between the
+# clauses. Its presence makes the join explicit, so the pattern stays out.
+_SJ_LINK = {"however", "so", "therefore", "thus", "hence", "but", "and",
+            "or", "yet", "nor", "consequently", "otherwise", "instead",
+            "then", "also", "moreover", "furthermore", "nevertheless",
+            "nonetheless", "meanwhile", "accordingly", "indeed", "still",
+            "besides", "likewise", "similarly", "conversely", "namely",
+            "i.e.", "e.g.", "ie", "eg", "because", "since", "while",
+            "whereas", "although", "though"}
+_SJ_LINK2 = {("for", "example"), ("for", "instance"), ("that", "is"),
+             ("in", "particular"), ("in", "contrast"), ("in", "other"),
+             ("as", "a"), ("in", "addition"), ("in", "turn"),
+             ("on", "the"), ("by", "contrast"), ("in", "practice"),
+             ("in", "short")}
+_SJ_SUBJ = {"nsubj", "nsubjpass", "expl", "csubj", "csubjpass"}
+# TF-021 H5 guards (roadmap s.28), from the seed 21021 reading. An
+# opening phrase that links ('; in essence, ...', '; now, ...'), and a
+# linking adverb anywhere before the root ('; the request was therefore
+# queued').
+_SJ_OPEN = {("now",), ("in", "essence"), ("as", "such"),
+            ("at", "the", "same", "time"), ("in", "fact"), ("of", "course"),
+            ("in", "general"), ("as", "a", "result"), ("in", "summary"),
+            ("on", "the", "other", "hand"), ("to", "that", "end"),
+            ("for", "this", "reason")}
+_SJ_INSIDE = {"however", "therefore", "thus", "hence", "consequently",
+              "instead", "also", "still", "then", "nevertheless",
+              "nonetheless", "accordingly", "moreover", "furthermore",
+              "likewise", "similarly", "conversely", "otherwise"}
+
+
+@construction(
+    "SEMICOLON_JOIN", "Clauses joined by a semicolon",
+    "'the queue is full; the core stalls'. The semicolon joins two clauses "
+    "and leaves their relation (cause, contrast, sequence) for the reader "
+    "to supply. Check whether a linking word ('so', 'because', 'but') or a "
+    "full stop would say what the semicolon leaves implicit.",
+    "low")   # TF-021: low until measured LRs set it
+def semicolon_join(doc, nlp):
+    """A semicolon before the sentence's root verb, with a clause on each
+    side and no linking word after it. The mined shapes (TF-020 ranks 2,
+    23) are `ROOT:VERB(<punct:;)` and `ROOT:AUX:be(<punct:;)`: spaCy hangs
+    the first clause on the second one's root, and the semicolon with it.
+
+    The second clause needs its own subject (imperative code such as
+    'make clean; make all' has none). The first is read from the previous
+    semicolon or colon in the sentence and needs a verb with a subject, or
+    an imperative verb as its first word: a list of nouns, a label ('Status:
+    done;') or a participle ('Found by the first test;') has neither. A
+    linking word or opening phrase after the semicolon, or a linking adverb
+    before the root, keeps the pattern out. The span runs from the
+    semicolon to the root; the subtype is `be` or `verb`.
+    """
+    out = []
+    for s in doc:
+        if s.text != ";" or s.dep_ != "punct":
+            continue
+        r = s.head
+        if r.dep_ != "ROOT" or r.pos_ not in ("VERB", "AUX") or s.i >= r.i:
+            continue
+        if not any(c.dep_ in _SJ_SUBJ and c.i > s.i for c in r.children):
+            continue
+        lo = s.sent.start
+        for t in doc[s.sent.start:s.i]:
+            if t.text in (";", ":"):
+                lo = t.i + 1
+        left = [t for t in doc[lo:s.i] if not t.is_space]
+        words = [t for t in left if t.is_alpha]
+        if not (any(t.pos_ in ("VERB", "AUX") and any(
+                c.dep_ in _SJ_SUBJ for c in t.children) for t in left)
+                or (words and words[0].tag_ == "VB")):
+            continue
+        nxt = [t for t in doc[s.i + 1:r.i + 1] if not t.is_space]
+        if not nxt:
+            continue
+        low = [t.lower_ for t in nxt]
+        if low[0] in _SJ_LINK or tuple(low[:2]) in _SJ_LINK2 \
+                or nxt[0].dep_ == "cc":
+            continue
+        if any(tuple(low[:len(o)]) == o for o in _SJ_OPEN):
+            continue
+        if any(w in _SJ_INSIDE for w in low):
+            continue
+        out.append((doc[s.i:r.i + 1], "be" if r.pos_ == "AUX" else "verb"))
+    return out
+
+
+_PR_QUOTES = {'"', "'", "“", "”", "‘", "’", "`"}
+
+# Nouns that make a fixed phrase with the quantifier: 'every time', 'no
+# one', 'no matter', 'no doubt'. 'every other' is checked on the word.
+_AQ_FIXED = {"every": {"time", "one"},
+             "no": {"one", "matter", "doubt", "longer"}}
+
+
+def _quantified(doc, word, deps, guards=False):
+    """`word` as the determiner of a common noun with one of `deps`. The
+    span runs from the determiner to the noun: 'every valid entry'.
+
+    guards (TF-021 H5, `every_subject` only): skip a noun inside an open
+    quotation ('every "section 7" and ...'), and a subject after its own
+    verb, which is an object the parser took for a subject ('runs every
+    scenario on its build')."""
+    out = []
+    for d in doc:
+        if d.lower_ != word or d.dep_ != "det" or d.pos_ != "DET":
+            continue
+        n = d.head
+        if n.pos_ != "NOUN" or n.dep_ not in deps or d.i > n.i:
+            continue
+        if n.lower_ in _AQ_FIXED[word] or n.lemma_.lower() in _AQ_FIXED[word]:
+            continue
+        if word == "every" and any(t.lower_ == "other"
+                                   for t in doc[d.i + 1:n.i]):
+            continue
+        if guards and (sum(1 for t in doc[d.i + 1:n.i]
+                           if t.text in _PR_QUOTES) % 2
+                       or n.head.i < n.i):
+            continue
+        out.append((doc[d.i:n.i + 1], word))
+    return out
+
+
+@construction(
+    "ABSOLUTE_QUANTIFIER", "Absolute quantifier ('every', 'no')",
+    "'every entry carries a tag', 'the flush leaves no stale line'. A claim "
+    "about all cases or none. Check that it is literally true, and whether "
+    "a stated condition, 'each', or 'most' says it more exactly.",
+    "low")   # TF-021: low until measured LRs set it
+def every_subject(doc, nlp):
+    """`every` on a subject noun: 'Every entry carries a valid bit'
+    (TF-020 rank 27, `nsubj:NOUN(<det:DET:every)`)."""
+    return _quantified(doc, "every", {"nsubj"}, guards=True)
+
+
+@pattern("ABSOLUTE_QUANTIFIER")
+def every_object(doc, nlp):
+    """`every` on the object of a preposition: 'on every cycle' (TF-020
+    rank 11, `pobj:NOUN(<det:DET:every)`). A direct object was not among
+    the mined shapes and is not matched."""
+    return _quantified(doc, "every", {"pobj"})
+
+
+@pattern("ABSOLUTE_QUANTIFIER")
+def no_subject(doc, nlp):
+    """`no` on a subject noun: 'No request reaches the bus' (TF-020 rank
+    28, `nsubj:NOUN(<det:DET:no)`)."""
+    return _quantified(doc, "no", {"nsubj"})
+
+
+@pattern("ABSOLUTE_QUANTIFIER")
+def no_object(doc, nlp):
+    """`no` on a direct object: 'The flush leaves no stale entry' (TF-020
+    rank 26, `dobj:NOUN(<det:DET:no)`). A prepositional object was not
+    among the mined shapes and is not matched."""
+    return _quantified(doc, "no", {"dobj"})
+
+
+# Verbs that take a clause, so `its X` after them can be its subject:
+# 'ensure its output is stable'. Verbs as often followed by an object
+# (find, check, see, show) are left out.
+_PR_CLAUSE_VERBS = {"ensure", "verify", "require", "mean", "say", "state",
+                    "assume", "guarantee", "know", "note", "confirm",
+                    "expect", "specify", "imply", "indicate", "demonstrate",
+                    "prove", "suggest", "believe", "think", "decide",
+                    "determine", "insist", "argue"}
+_PR_CONCESSIVE = {"whatever", "whichever", "however"}
+
+
+@construction(
+    "PRONOUN_REFERENCE", "Pronoun at a clause edge ('verb it.', 'its X')",
+    "'... the decoder drops it.', 'Its latency is two cycles.' The pronoun "
+    "carries the referent across a clause or sentence. Check that 'it' or "
+    "'its' has one clear referent in the sentence before; when two nouns "
+    "could be meant, name the noun.",
+    "low")   # TF-021: low until measured LRs set it
+def closing_it(doc, nlp):
+    """A sentence that ends `verb it.`: the root verb's object is `it` and
+    the full stop follows it (TF-020 rank 25, `ROOT:VERB(>dobj:PRON:it,
+    >punct:PUNCT:.)`). Words or a particle after `it`, and an `it` inside
+    quotes ('the button "Ship it."'), are skipped. The span runs from the
+    verb to the full stop."""
+    out = []
+    for it in doc:
+        if it.lower_ != "it" or it.dep_ != "dobj":
+            continue
+        v = it.head
+        if v.dep_ != "ROOT" or v.pos_ != "VERB" or v.i > it.i:
+            continue
+        if it.i + 1 >= len(doc):
+            continue
+        stop = doc[it.i + 1]
+        if stop.text != "." or stop.head.i != v.i:
+            continue
+        sent = it.sent
+        if stop.i + 1 < sent.end and doc[stop.i + 1].text in _PR_QUOTES:
+            continue
+        if sum(1 for t in doc[sent.start:it.i]
+               if t.text in _PR_QUOTES) % 2:
+            continue
+        out.append((doc[v.i:stop.i + 1], "closing it"))
+    return out
+
+
+@pattern("PRONOUN_REFERENCE")
+def its_subject(doc, nlp):
+    """`its` on a subject noun: 'Its latency is two cycles' (TF-020 rank
+    42, `nsubj:NOUN(<poss:PRON:its)`). The span runs from `its` to the
+    noun; `it's` is a different word and never matches.
+
+    TF-021 H5 guards: a verb right before `its` that does not take a clause
+    ('cannot find its traces stops', 'having its tools dropped': the noun
+    is the verb's object), and 'whatever its X', which has no verb."""
+    out = []
+    for t in doc:
+        if t.lower_ != "its" or t.dep_ != "poss":
+            continue
+        n = t.head
+        if n.pos_ != "NOUN" or n.dep_ != "nsubj" or t.i > n.i:
+            continue
+        if t.i > 0:
+            prev = doc[t.i - 1]
+            if prev.lower_ in _PR_CONCESSIVE:
+                continue
+            if prev.pos_ == "VERB" and \
+                    prev.lemma_.lower() not in _PR_CLAUSE_VERBS:
+                continue
+        out.append((doc[t.i:n.i + 1], "its subject"))
+    return out
+
+
 # ------------------------------------------------- lexical / phrasal layer
 
 PHRASE_PATTERNS = {
