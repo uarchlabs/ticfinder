@@ -2328,7 +2328,7 @@ _SJ_INSIDE = {"however", "therefore", "thus", "hence", "consequently",
     "and leaves their relation (cause, contrast, sequence) for the reader "
     "to supply. Check whether a linking word ('so', 'because', 'but') or a "
     "full stop would say what the semicolon leaves implicit.",
-    "low")   # TF-021: low until measured LRs set it
+    "high")  # TF-021: from the held-out LRs under set C (roadmap s.28)
 def semicolon_join(doc, nlp):
     """A semicolon before the sentence's root verb, with a clause on each
     side and no linking word after it. The mined shapes (TF-020 ranks 2,
@@ -2419,7 +2419,7 @@ def _quantified(doc, word, deps, guards=False):
     "'every entry carries a tag', 'the flush leaves no stale line'. A claim "
     "about all cases or none. Check that it is literally true, and whether "
     "a stated condition, 'each', or 'most' says it more exactly.",
-    "low")   # TF-021: low until measured LRs set it
+    "high")  # TF-021: from the held-out LRs under set C (roadmap s.28)
 def every_subject(doc, nlp):
     """`every` on a subject noun: 'Every entry carries a valid bit'
     (TF-020 rank 27, `nsubj:NOUN(<det:DET:every)`)."""
@@ -2466,7 +2466,7 @@ _PR_CONCESSIVE = {"whatever", "whichever", "however"}
     "carries the referent across a clause or sentence. Check that 'it' or "
     "'its' has one clear referent in the sentence before; when two nouns "
     "could be meant, name the noun.",
-    "low")   # TF-021: low until measured LRs set it
+    "high")  # TF-021: from the held-out LRs under set C (roadmap s.28)
 def closing_it(doc, nlp):
     """A sentence that ends `verb it.`: the root verb's object is `it` and
     the full stop follows it (TF-020 rank 25, `ROOT:VERB(>dobj:PRON:it,
@@ -2491,7 +2491,9 @@ def closing_it(doc, nlp):
         if sum(1 for t in doc[sent.start:it.i]
                if t.text in _PR_QUOTES) % 2:
             continue
-        out.append((doc[v.i:stop.i + 1], "closing it"))
+        # TF-021: low under a high construction; too few held-out pool
+        # findings to band (roadmap s.28)
+        out.append((doc[v.i:stop.i + 1], "closing it", "low"))
     return out
 
 

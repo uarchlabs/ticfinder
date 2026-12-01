@@ -2,7 +2,7 @@
 
 Terms used in the ticfinder roadmap, task files and notes, grouped by
 where they come from. Table 1 holds standard terms. Table 2 holds
-ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-020, which have no
+ticfinder's own terms, often an ordinary word with a stretched meaning. Table 3 holds terms coined in TF-003 to TF-021, which have no
 meaning outside this project.
 
 ## Table 1. Standard terms, used in their usual sense
@@ -70,7 +70,7 @@ meaning outside this project.
 | waiver, stale waiver | a fingerprint the editor marked as acceptable; stale when no current finding matches it | a detector fix can make a waiver stale without invalidating it; `--prune-stale` removes it |
 | all sections, body sections | in TF-005, all four section types together, against the `body` section type alone | the TF-005 `HOLLOW_BOOSTER` ratio 3.31 is body sections; all sections give 2.98 |
 
-## Table 3. Terms from TF-003 to TF-020 with no outside standing
+## Table 3. Terms from TF-003 to TF-021 with no outside standing
 
 | term | meaning | where |
 |---|---|---|
@@ -190,3 +190,9 @@ meaning outside this project.
 | recovery | a mined subtree recovers a ticfinder pattern when at least half its uses touch one of the pattern's findings and at least a quarter of the findings contain one of its uses | TF-020 |
 | domain flag | set on a mined subtree when the author's pre-LLM specs use it at least half as often as the LLM corpus does, a sign it is hardware-spec writing rather than an LLM habit | TF-020 |
 | replicates (mining) | a candidate's LLM over human rate ratio on the held-out half has a 95% interval entirely above 1 | TF-020 |
+| mined construction | a ticfinder construction built from a subtree group the miner found and the user chose: `SEMICOLON_JOIN`, `ABSOLUTE_QUANTIFIER` and `PRONOUN_REFERENCE` | TF-021 |
+| source occurrence | one use of a mined subtree in the LLM corpus; a finding contains it when every word of the use lies inside the finding's span | TF-021 H1 |
+| shape reading | a hand reading of 20 findings per pattern from each corpus that counts how many have the shape the pattern names; it checks the parse and the pattern, and says nothing about whether the shape is a tic | TF-021 H5 |
+| linking word (semicolon) | a word or phrase at the start of the second clause, such as `so`, `but`, `however` or `as a result`, that says how the two clauses relate; `semicolon_join` skips a join that has one | TF-021 |
+| held-out LR | the LR on the halves of the LLM corpus and the pool that the miner never ranked, with the TF-020 split; the guard against the ranking having picked lucky shapes | TF-021 H2 |
+| vacuous prec* | a prec* of 1.00 that says nothing, because no finding could have been accepted: the waivers were written before the construction existed | TF-021 H4 |

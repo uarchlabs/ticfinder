@@ -971,13 +971,16 @@ CURRENT = {
     "OBJECT_RELATIVE|that_object_relative": ("low", ""),
     "OBJECT_RELATIVE|aux_object_relative": ("low", ""),
     "TRAILING_LIGHT_VERB": ("low", ""),
-    # TF-021: the mined constructions, declared at low
-    **{k: ("low", "") for k in (
+    # TF-021: the mined constructions at high from their held-out LRs
+    # under set C (roadmap s.28); closing_it stays low (too few held-out
+    # pool findings). The 2026-11-30 report was written at low.
+    **{k: ("high", "") for k in (
         "SEMICOLON_JOIN", "SEMICOLON_JOIN|semicolon_join",
         "ABSOLUTE_QUANTIFIER", "ABSOLUTE_QUANTIFIER|every_subject",
         "ABSOLUTE_QUANTIFIER|every_object", "ABSOLUTE_QUANTIFIER|no_subject",
         "ABSOLUTE_QUANTIFIER|no_object", "PRONOUN_REFERENCE",
-        "PRONOUN_REFERENCE|closing_it", "PRONOUN_REFERENCE|its_subject")},
+        "PRONOUN_REFERENCE|its_subject")},
+    "PRONOUN_REFERENCE|closing_it": ("low", ""),
 }
 # Candidate cut sets over the raw LR (the user chose raw over shrunk).
 # (name, statistic, med from, high from); below med is low.

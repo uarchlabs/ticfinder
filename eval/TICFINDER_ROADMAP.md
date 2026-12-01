@@ -391,7 +391,7 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11 and 13 to 22. Step 13 was done in two halves:
+Done: steps 1 to 11 and 13 to 23. Step 13 was done in two halves:
 density as step 21 and subtree mining as step 22. Planned: step 12. The list stays in step
 order, so the numbers render as written.
 
@@ -663,6 +663,23 @@ order, so the numbers render as written.
     `every` and `no` quantifiers, a closing `verb it.` with `its` on a
     subject, and stacked clauses. No detector was written. Results in
     section 27.
+23. **Detectors from the mined groups** (TF-021). Done. Three of the
+    four groups are now constructions: `SEMICOLON_JOIN`
+    (`semicolon_join`), `ABSOLUTE_QUANTIFIER` (`every_subject`,
+    `every_object`, `no_subject`, `no_object`) and `PRONOUN_REFERENCE`
+    (`closing_it`, `its_subject`). Each pattern matches the mined
+    shape; test rows came first. Nearly every LLM-corpus finding
+    contains a mined occurrence (582 of 583 or better). Guards on
+    `semicolon_join`, `every_subject` and `its_subject` brought each
+    pattern's shape reading near 18 of 20. On held-out documents six
+    patterns have an LR whose lower end is 4.28 or more, and the same
+    six rose in arXiv. `closing_it` has too few held-out pool findings
+    to band. The user set the three constructions and six patterns to
+    `high` under set C and left `closing_it` at `low`. The blog
+    harvest cannot test them yet: no finding of a new construction
+    can be waived, because every waiver predates them. No existing
+    finding, fingerprint or level changed. Stacked clauses stay open.
+    Results in section 28.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -687,6 +704,10 @@ missing `that`. The four candidate groups the user chose go to a later
 task that writes test rows and detectors for them, so they are measured
 by the LR method of step 8 before any level is set. 12's blog editing
 also collects accepted labels for the new constructions.
+TF-021 (step 23) built three of the four groups and set their levels
+from held-out LRs. Stacked clauses wait for a later task. The blog
+test of the new constructions needs accepted labels, so it goes with
+12's editing.
 
 Technical debt outside the steps is in `planning/PROJECT_STATUS.md`,
 and closed rows are in `planning/CLOSED_TECH_DEBT.md`. TF-018 closed
@@ -4211,3 +4232,207 @@ domain.
 **Verdict.** H1 fails; H2, H3 and H4 hold. The miner finds pieces of
 grammar that the LLM corpus overuses and that rose in published
 papers, but it cannot find a construction defined by an absent word.
+
+## 28. TF-021 results (2026-11-30)
+
+Step 23: three of the four TF-020 groups built as constructions.
+ticfinder started at 0564ce9 (sha256 b52f0200c5c9). Phase 1 added the
+detectors at `low` (b62f8c5, sha256 d35bdf75e9fe); phase 3 set the
+levels (sha256 94304bee9367). The fingerprint function did not change,
+so no waiver migrates. The corpus reports are
+`eval/spec-baseline-2026-11-30`, `eval/llm-lr-2026-11-30` and
+`eval/arxiv-bodies-full-2026-11-30`, each `.md` and `.json`. Reading
+labels and scripts are under `private/tf021/`.
+
+### The detectors
+
+| construction | pattern | matches | mined shape (TF-020 rank) |
+|---|---|---|---|
+| `SEMICOLON_JOIN` | `semicolon_join` | a semicolon whose head is the main verb after it, with a subject on each side | 2, 23 |
+| `ABSOLUTE_QUANTIFIER` | `every_subject` | `every` on a subject noun | 27 |
+| | `every_object` | `every` on the object of a preposition | 11 |
+| | `no_subject` | `no` on a subject noun | 28 |
+| | `no_object` | `no` on a direct object | 26 |
+| `PRONOUN_REFERENCE` | `closing_it` | a sentence that ends `verb it.`, with `it` the main verb's object | 25 |
+| | `its_subject` | `its` on a subject noun | 42 |
+
+Each pattern matches only the mined shape: `every` on a direct object,
+`no` after a preposition and passive subjects are left out. Fixed
+pairs (`every time`, `no longer`, `no matter`, `no one`, `no doubt`)
+and `every other` are skipped. `semicolon_join` skips a second clause
+that opens with a linking word or phrase (`so`, `but`, `however`,
+`in fact`, `as a result` and others), holds a linking adverb before its
+verb, or follows a fragment. Test rows came first: 46 positive and 50
+negative pattern rows, 3 inline-code rows and the registry entries
+failed 48 checks before the code was written. Each guard added in
+phase 1 has its own rows (14 negative, 4 positive controls).
+
+The blogs, README and `notes/` keep every existing finding unchanged
+in every field, and the 494 harvest labels of existing constructions
+are byte-identical.
+
+### H1: the detectors find what was mined
+
+Every LLM-corpus finding should contain a mined occurrence (every
+word of it inside the finding span), at 80% or more per pattern.
+
+| pattern | findings containing an occurrence | occurrences inside a finding |
+|---|---|---|
+| `semicolon_join` | 582 of 583 | 73% |
+| `every_subject` | 93 of 93 | 88% |
+| `every_object` | 170 of 170 | 96% |
+| `no_subject` | 147 of 147 | 100% |
+| `no_object` | 285 of 285 | 100% |
+| `closing_it` | 48 of 48 | 32% |
+| `its_subject` | 126 of 126 | 92% |
+
+H1 holds for all seven. The second column is reported only. It is
+low for `closing_it` because the mined shape also matches `verb it`
+with more words after `it`, and for `semicolon_join` because its
+guards drop semicolons after fragments and before linking words.
+
+### H5: a finding has the shape its pattern names
+
+Seed 21021, 20 findings per pattern from each side, read on the
+console. Real findings out of 20 (all 20 pool `closing_it` findings
+were read):
+
+| pattern | pool | LLM |
+|---|---|---|
+| `semicolon_join` | 12 | 16 |
+| `every_subject` | 20 | 17 |
+| `every_object` | 18 | 20 |
+| `no_subject` | 18 | 19 |
+| `no_object` | 20 | 19 |
+| `closing_it` | 19 | 20 |
+| `its_subject` | 19 | 17 |
+
+Four patterns hold as built. Three fell short and got guards. The
+guards were scored on a fresh draw (seed 21022, the first draw left
+out) against unguarded findings:
+
+| pattern | guard | real kept | not real dropped |
+|---|---|---|---|
+| `semicolon_join` | left side must be a clause; no linking word or adverb in the second clause | 29 of 31 (pool 16 of 16, LLM 13 of 15) | 4 of 9 |
+| `every_subject` | no noun inside an open quotation; no subject after its own verb | 38 of 38 | 0 of 2 |
+| `its_subject` | no `its` right after a verb that usually takes an object; no `whatever its` | 38 of 38 | 1 of 2 |
+
+All three keep 90% or more of the real findings over the whole draw,
+so all three stay. `semicolon_join` keeps 13 of 15 (87%) on the LLM
+side alone. After the guards its reading is about 16 of 18 real in the
+pool and 13 of 16 in the LLM corpus, short of 18 of 20. What still
+fails is a `though` inside a clause, numbered series written as
+clauses, and lists in brackets.
+
+### H4: the author rewrote these findings
+
+| | rewritten | deleted | accepted | open | prec* |
+|---|---|---|---|---|---|
+| new constructions | 13 | 135 | 0 | 124 | 1.00 |
+| existing constructions | 54 | 300 | 132 | 8 | 0.29 |
+
+Per construction (rewritten, deleted, accepted, open):
+`ABSOLUTE_QUANTIFIER` 11, 94, 0, 73; `PRONOUN_REFERENCE` 0, 18, 0, 22;
+`SEMICOLON_JOIN` 2, 23, 0, 29.
+
+H4 cannot be tested, and the user chose to record it so. A finding
+counts as accepted when it is present and waived, and every waiver was
+written before these constructions existed, so prec* is 1.00 by
+construction. The editor also never saw these findings, so a rewrite
+was not a response to one. Counting open findings as kept gives 0.09
+for the new constructions against 0.28 for the existing ones, a
+figure reported that decides nothing. The test needs blogs edited with the
+new constructions reported, which is step 12's labelling.
+
+### Runs
+
+The TF-018 tables were copied with checksum files to
+`private/specs-tf021/`, `private/arxiv/bodies-tf021/` and
+`private/llm-specs-tf021/`. `spec_baseline.py` and `llm_specs.py` pin
+d35bdf75e9fe and the 2026-11-30 reports. Each ran at nice 19 on one
+thread at b62f8c5:
+
+| run | load average at start | time | peak memory |
+|---|---|---|---|
+| arXiv full (`--seed 8008`) | 17.11 | 10,363 s | 3.0 GB |
+| spec baseline | 24.91 | 2,110 s | 4.9 GB |
+| LLM corpus | 25.25 | 150 s | 0.9 GB |
+
+No word count and no existing construction's count changed in any
+document of the four corpora. Every TF-018 row of the spec and arXiv
+reports is present and unchanged (164 and 1,015). The added rows are
+the new constructions' (30 and 90). In the LLM report the raw LRs are
+unchanged, and the shrunk LR moved on 14 rows because the prior is
+now fitted over 22 rows (tau2 1.381 to 1.748). `jsoncheck.py` gives
+MATCH on the three reports (194, 1,105 and 93 rows); the pin checks
+give 52 of 52 and 57 of 57.
+
+### H2: the overuse holds on held-out documents
+
+The LLM report has a new held-out table: the LLM held-out half (35
+files) over the equal-weight rate of the five pool sources' held-out
+halves (299 documents), split by `mine.split_of()` (seed 20020),
+bootstrap over documents (seed 20020, 2,000 draws).
+
+| row | LLM n | pool n | held-out LR (95% CI) | set C | whole-corpus LR |
+|---|---|---|---|---|---|
+| `SEMICOLON_JOIN` | 314 | 485 | 10.07 (8.15 to 12.68) | high | 10.03 |
+| `ABSOLUTE_QUANTIFIER` | 360 | 641 | 7.75 (6.10 to 9.96) | high | 7.82 |
+| `every_subject` | 39 | 47 | 11.31 (6.79 to 19.44) | high | 11.10 |
+| `every_object` | 81 | 133 | 6.42 (4.28 to 8.85) | high | 7.72 |
+| `no_subject` | 74 | 117 | 9.31 (6.20 to 14.86) | high | 9.50 |
+| `no_object` | 166 | 344 | 7.41 (5.41 to 10.65) | high | 6.63 |
+| `PRONOUN_REFERENCE` | 95 | 144 | 9.93 (6.19 to 15.68) | high | 9.63 |
+| `closing_it` | 23 | 9 | too few | - | 43.68 |
+| `its_subject` | 72 | 135 | 8.00 (4.68 to 13.10) | high | 7.42 |
+
+H2 holds: all six patterns with 20 findings on both held-out sides
+have a lower end above 1. `closing_it`'s whole-corpus LR rests on 20
+pool findings. Against the author's specs, only rows with 20 or more
+findings there have an LR: `ABSOLUTE_QUANTIFIER` 11.61 (7.68 to
+30.24) and `no_object` 7.35 (4.71 to 16.45).
+
+### H3: the patterns rose in arXiv
+
+| pattern | pre n | post n | post over pre (95% CI) |
+|---|---|---|---|
+| `semicolon_join` | 1,127 | 2,646 | 3.05 (2.49 to 3.74) |
+| `its_subject` | 832 | 1,397 | 2.18 (1.91 to 2.48) |
+| `every_subject` | 305 | 451 | 1.92 (1.47 to 2.48) |
+| `no_subject` | 343 | 437 | 1.66 (1.33 to 2.04) |
+| `no_object` | 613 | 690 | 1.46 (1.23 to 1.73) |
+| `every_object` | 982 | 992 | 1.31 (1.07 to 1.59) |
+| `closing_it` | 10 | 22 | too few |
+
+H3 holds: 6 of 6 qualifying patterns have a lower end above 1.
+
+### Levels
+
+Set C gives `high` to every row with a held-out LR. The user set
+`SEMICOLON_JOIN`, `ABSOLUTE_QUANTIFIER` and `PRONOUN_REFERENCE` to
+`high`, with every pattern at `high` except `closing_it`, which
+reports at `low`. A `tests.py` row checks each pattern's level. The
+change moves no finding and no label other than its confidence: the
+harvest labels differ only in the confidence of 268 new-construction
+labels. prec* at `high` goes from 0.333 (11 rewritten, 22 accepted) to
+0.522 (24, 22), because the new findings have no accepted labels.
+The 2026-11-30 tables were written at d35bdf75e9fe, so a rebuild of
+those reports at the new sha256 needs the next rerun, as after TF-017.
+
+### Docs
+
+In README and `notes/`, nine semicolon joins with an unstated
+contrast or pointer were rewritten. One rewrite made a new `TRICOLON`
+and was changed to a full stop. "Three constructions have no pool
+rate" became "Six". What is left is 16 findings in README and 21 in
+`notes/`: literal quantifiers ("every finding", "no gap"), `its` with
+a clear referent, quoted examples, the user's own words quoted in
+`tf_002_summary.md`, and two semicolon joins that carry a linking word
+or list two parallel facts. No waiver was added.
+
+**Verdict.** H1, H2, H3 and H5 hold, H5 after guards and with
+`semicolon_join` short on the LLM side. H4 cannot be tested until
+the blogs are edited with these constructions reported. The mined
+groups keep their signal as detectors: each overuse replicates on
+documents the miner never ranked and rose in published papers.
+Stacked clauses are left for a later task.

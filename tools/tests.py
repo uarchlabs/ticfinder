@@ -489,6 +489,23 @@ PATTERN_CASES = [
     # TF-015: the aux pattern starts at low too
     ("OBJECT_RELATIVE", "Drop every entry the cache does not hold.",
      {"aux_object_relative": "low"}),
+    # TF-021: the mined constructions at high, from their held-out LRs
+    # under set C (roadmap s.28). closing_it stays low: too few held-out
+    # pool findings to band.
+    ("SEMICOLON_JOIN", "The test failed; the fix is in the parser.",
+     {"semicolon_join": "high"}),
+    ("ABSOLUTE_QUANTIFIER", "Every entry carries a valid bit.",
+     {"every_subject": "high"}),
+    ("ABSOLUTE_QUANTIFIER", "The core checks the tag on every cycle.",
+     {"every_object": "high"}),
+    ("ABSOLUTE_QUANTIFIER", "No entry survives a flush.",
+     {"no_subject": "high"}),
+    ("ABSOLUTE_QUANTIFIER", "The queue has no free slot.",
+     {"no_object": "high"}),
+    ("PRONOUN_REFERENCE", "The core flushes it.",
+     {"closing_it": "low"}),
+    ("PRONOUN_REFERENCE", "Its latency is two cycles.",
+     {"its_subject": "high"}),
 ]
 
 # Rewrite suggestions (OBJECT_RELATIVE). Need lemminflect; skipped without.
