@@ -33,14 +33,28 @@ This is a placeholder at present.
 ## Technical Debt
 
 Closed rows are in CLOSED_TECH_DEBT.md, with their numbers; a row
-moves there in the planning update that closes it.
+moves there in the planning update that closes it. Rows 5 and 9 wait
+on step 12, which needs blog edits made with the current ticfinder.
+Row 6 is a standing maintenance note. Rows 8, 10 and 11 moved to
+Future Work on 2026-11-30, when the roadmap was marked done except
+step 12.
 
 | #   | Item                   | Comments                                              |
 |-----|------------------------|-------------------------------------------------------|
 | 5   | density H1 on a thin base | TF-019 H1 holds (prec* 1.00 dense, 0.61 not dense, difference 0.39, 0.25 to 0.53), but only 25 accepted findings could be measured in the draft: 107 of 132 changed sentence after it. The dense side has 0 accepted, and about 10 would remove the difference. Recheck with the cut unchanged on blog labels harvested after TF-019, with step 12's new labels. Evidence: roadmap s.26. |
 | 6   | density rule kept in two places | The paragraph split, the Poisson tail and the dense rule are in `eval/density.py` (with its selftest) and again in `tools/ticfinder.py` for `--density`, to keep ticfinder one script. They agree on the 7 final blogs (TF-019 phase 3). A change to either needs the same change in the other and a rerun of that check. `density.py analyse` and `harvest` are pinned to 572d579f6330 and need `--any-version` at a later ticfinder. |
-| 8   | stacked clauses not yet a construction | The fourth TF-020 group (ranks 3, 32, 39, 41, 50): a clause the parser hangs as a complement of the next one with no linking word, and a colon in mid-sentence before the full stop. Held-out 4.02 to 6.15, arXiv 1.24 to 2.02 (roadmap s.27). Needs test rows first, a construction id and patterns, an H1 to H5 check as TF-021 did, and an LR against the pool before any level. |
 | 9   | new constructions untested on the blogs | TF-021 H4 could not be tested: every waiver predates `SEMICOLON_JOIN`, `ABSOLUTE_QUANTIFIER` and `PRONOUN_REFERENCE`, so none of their findings can be accepted, and the editor never saw them (13 rewritten, 0 accepted, 124 open). Retest prec* against existing constructions on blogs edited with these reported, with step 12's labels. Evidence: roadmap s.28. |
+
+---
+
+## Future Work
+
+Possible work, not planned. The roadmap is done except step 12
+(roadmap s.7). These rows keep their debt numbers.
+
+| #   | Item                   | Comments                                              |
+|-----|------------------------|-------------------------------------------------------|
+| 8   | stacked clauses not yet a construction | The fourth TF-020 group (ranks 3, 32, 39, 41, 50): a clause the parser hangs as a complement of the next one with no linking word, and a colon in mid-sentence before the full stop. Held-out 4.02 to 6.15, arXiv 1.24 to 2.02 (roadmap s.27). Needs test rows first, a construction id and patterns, an H1 to H5 check as TF-021 did, and an LR against the pool before any level. |
 | 10  | `semicolon_join` shape reading short | After its guards, about 13 of 16 LLM-corpus findings and 16 of 18 pool findings have the defined shape, under the 18 of 20 bar; the guard kept 13 of 15 real LLM findings (87%) and 29 of 31 overall. Left failures: `though` inside a clause, numbered series written as clauses, lists in brackets. Fix with test rows first and a fresh draw. The level is `high` from its held-out LR. Evidence: roadmap s.28. |
 | 11  | eval pins behind ticfinder | `spec_baseline.py` and `llm_specs.py` pin the d35bdf75e9fe tables (TF-021 phase 2); setting levels moved ticfinder to 94304bee9367, so a report rebuild at the new sha256 needs the next rerun. Confidence does not change counts. `eval/mine.py count` stays pinned to b52f0200c5c9 (from row 7) and needs `--any-version` at a later ticfinder. |
 
@@ -50,7 +64,7 @@ moves there in the planning update that closes it.
 
 | Priority | Item                                    | Status              |
 |----------|-----------------------------------------|---------------------|
-| low | clause-list hypothesis (`TRICOLON`): rewritten findings are mostly lists of clauses, accepted ones mostly lists of noun phrases. Found post hoc in TF-003 phase 2. Clause series: 15 of 19 rewritten, 44 of 84 accepted (prec* 0.25). Noun-phrase series: 4 rewritten, 40 accepted (prec* 0.09; only 4 rewritten, so weak). Evidence: `notes/tricolon-referent-null-2026-11-18.md`, roadmap s.10. | Untested. Test on labels harvested after 2026-11-18, with the cut fixed before looking. If it holds: a `[clausal]` subtype (no waiver moves) or a `tricolon_clausal` pattern (mutable on its own, moved waivers go stale), as in TF-003 options (a)/(b). If not: record a null result and close. |
+| low | clause-list hypothesis (`TRICOLON`): rewritten findings are mostly lists of clauses, accepted ones mostly lists of noun phrases. Found post hoc in TF-003 phase 2. Clause series: 15 of 19 rewritten, 44 of 84 accepted (prec* 0.25). Noun-phrase series: 4 rewritten, 40 accepted (prec* 0.09; only 4 rewritten, so weak). Evidence: `notes/tricolon-referent-null-2026-11-18.md`, roadmap s.10. | Part of step 12, waiting on blog edits. Untested. Test on labels harvested after 2026-11-18, with the cut fixed before looking. If it holds: a `[clausal]` subtype (no waiver moves) or a `tricolon_clausal` pattern (mutable on its own, moved waivers go stale), as in TF-003 options (a)/(b). If not: record a null result and close. |
 | -   | `harvest.py --by-subtype` | Closed: delivered in TF-004 with `--summary-only` (roadmap s.11). |
 
 ---

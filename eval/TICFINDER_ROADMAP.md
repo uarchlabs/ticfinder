@@ -395,6 +395,13 @@ Done: steps 1 to 11 and 13 to 23. Step 13 was done in two halves:
 density as step 21 and subtree mining as step 22. Planned: step 12. The list stays in step
 order, so the numbers render as written.
 
+The roadmap is done except step 12 (2026-11-30). Step 12 waits on
+blog edits made with the current ticfinder report, which give the
+accepted labels it needs. Debt rows 5 and 9 wait on the same labels.
+Further work (stacked clauses, the `semicolon_join` shape, the eval
+pins) is listed as Future Work in `planning/PROJECT_STATUS.md` and is
+not planned.
+
 1. Drop `harvest.py` into `ticfinder/eval/`, run it, and confirm the
    baseline numbers (TF-001, section 8).
 2. Fix section 3 bugs 1 to 3, with a `tests.py` case for each (TF-001).
@@ -708,6 +715,7 @@ TF-021 (step 23) built three of the four groups and set their levels
 from held-out LRs. Stacked clauses wait for a later task. The blog
 test of the new constructions needs accepted labels, so it goes with
 12's editing.
+After TF-021 the roadmap was marked done except step 12.
 
 Technical debt outside the steps is in `planning/PROJECT_STATUS.md`,
 and closed rows are in `planning/CLOSED_TECH_DEBT.md`. TF-018 closed
