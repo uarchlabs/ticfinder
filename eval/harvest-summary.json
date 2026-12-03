@@ -1,17 +1,17 @@
 {
  "schema": 1,
  "kind": "harvest-summary",
- "tf_commit": "28642ea with uncommitted changes",
- "tf_sha256": "9a03a6bfeeb4",
- "generated": "2026-11-26",
+ "tf_commit": "d0318ac",
+ "tf_sha256": "94304bee9367",
+ "generated": "2026-12-03",
  "labels": "labels.jsonl",
- "labels_sha256": "05c6683e07da",
+ "labels_sha256": "2183027920b4",
  "prec_definition": "rewritten / (rewritten + accepted); deleted excluded; null when both are 0",
  "totals": {
-  "rewritten": 52,
-  "deleted": 292,
+  "rewritten": 54,
+  "deleted": 300,
   "accepted": 132,
-  "open": 3
+  "open": 8
  },
  "patterns": [
   {
@@ -141,6 +141,24 @@
    "prec": 0.0
   },
   {
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "aux_object_relative",
+   "rewritten": 0,
+   "deleted": 1,
+   "accepted": 0,
+   "open": 0,
+   "prec": null
+  },
+  {
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "zero_object_relative",
+   "rewritten": 2,
+   "deleted": 6,
+   "accepted": 0,
+   "open": 5,
+   "prec": 1.0
+  },
+  {
    "construction": "PARTICIPIAL_TAIL",
    "pattern": "participial_tail",
    "rewritten": 6,
@@ -148,6 +166,15 @@
    "accepted": 9,
    "open": 0,
    "prec": 0.4
+  },
+  {
+   "construction": "TRAILING_LIGHT_VERB",
+   "pattern": "trailing_light_verb",
+   "rewritten": 0,
+   "deleted": 1,
+   "accepted": 0,
+   "open": 0,
+   "prec": null
   },
   {
    "construction": "TRICOLON",
@@ -400,6 +427,46 @@
    "prec": 0.0
   },
   {
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "aux_object_relative",
+   "subtype": "zero, load 1",
+   "rewritten": 0,
+   "deleted": 1,
+   "accepted": 0,
+   "open": 0,
+   "prec": null
+  },
+  {
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "zero_object_relative",
+   "subtype": "load 0",
+   "rewritten": 0,
+   "deleted": 1,
+   "accepted": 0,
+   "open": 1,
+   "prec": null
+  },
+  {
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "zero_object_relative",
+   "subtype": "load 1",
+   "rewritten": 2,
+   "deleted": 2,
+   "accepted": 0,
+   "open": 3,
+   "prec": 1.0
+  },
+  {
+   "construction": "OBJECT_RELATIVE",
+   "pattern": "zero_object_relative",
+   "subtype": "load 2",
+   "rewritten": 0,
+   "deleted": 3,
+   "accepted": 0,
+   "open": 1,
+   "prec": null
+  },
+  {
    "construction": "PARTICIPIAL_TAIL",
    "pattern": "participial_tail",
    "subtype": "apply",
@@ -593,6 +660,16 @@
    "construction": "PARTICIPIAL_TAIL",
    "pattern": "participial_tail",
    "subtype": "walk",
+   "rewritten": 0,
+   "deleted": 1,
+   "accepted": 0,
+   "open": 0,
+   "prec": null
+  },
+  {
+   "construction": "TRAILING_LIGHT_VERB",
+   "pattern": "trailing_light_verb",
+   "subtype": "make",
    "rewritten": 0,
    "deleted": 1,
    "accepted": 0,
