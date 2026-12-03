@@ -88,7 +88,7 @@ Structural (dependency parse):
 
 | id | what |
 |---|---|
-| `CORRECTIVE_CONTRAST` | rejects X, asserts Y — four surface forms |
+| `CORRECTIVE_CONTRAST` | rejects X, asserts Y: five surface forms |
 | `ALTERNATIVE_FRAMING` | rather than / instead of / less…than |
 | `NEG_ESCALATION` | didn't X, and couldn't have |
 | `GAPPED_ANTITHESIS` | failed before the fix and passed after |
@@ -114,8 +114,10 @@ Phrasal (token patterns, built in):
 | `EM_DASH` | split by function; pivot uses ranked high |
 
 Word and phrase lists are not built in. They live in
-`ticfinder-phrases.json`, which ships with five groups: `BORROWED_RIGOUR`,
-`CONSULTANT_REGISTER`, `LLM_DICTION`, `EMPTY_FRAME` and `VAGUE_QUANTIFIER`.
+`ticfinder-phrases.json`, which ships with six groups: `BORROWED_RIGOUR`,
+`CONSULTANT_REGISTER`, `LLM_DICTION`, `EMPTY_FRAME`, `VAGUE_QUANTIFIER` and
+`HOUSE_STYLE`. `HOUSE_STYLE` holds two of the author's own word
+preferences. Edit or empty it to suit your own style.
 See [13. Phrase lists](#13-phrase-lists).
 
 ## 4. Output encoding
@@ -632,10 +634,12 @@ def cc_coordinated(doc, nlp): ...      # not X but Y
 def cc_parallel_sibling(doc, nlp): ... # X, not Y
 ```
 
-`CORRECTIVE_CONTRAST` currently has four patterns because the same move parses
-four different ways -- coordinated with `but`, two-clause cleft (including
-across a sentence boundary), asyndetic sibling phrases, and negated
-apposition. Findings report which pattern fired in brackets, so a subtype that
+`CORRECTIVE_CONTRAST` currently has five patterns. Four cover the same
+corrective move, which parses four different ways: coordinated with `but`, a
+two-clause cleft (including across a sentence boundary), asyndetic sibling
+phrases and negated apposition. The fifth pattern, `cc_additive`, matches the
+additive form of the coordinated pattern, which adds to the first term and has
+its own precision. Findings report which pattern fired in brackets, so a subtype that
 turns out to be noisy can be removed without touching the id.
 
 `@pattern` takes an optional confidence applying to every finding it produces:

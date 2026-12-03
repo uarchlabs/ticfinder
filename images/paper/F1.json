@@ -1,0 +1,317 @@
+{
+ "figure": "F1",
+ "items": [
+  {
+   "label": "cc_negated_apposition",
+   "plot": {
+    "lr": 19.57,
+    "lr_lo": 14.68,
+    "lr_hi": 26.18,
+    "flag": "precision"
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "CORRECTIVE_CONTRAST|cc_negated_apposition"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "zero_object_relative",
+   "plot": {
+    "lr": 14.32,
+    "lr_lo": 7.427,
+    "lr_hi": 27.9,
+    "flag": ""
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "OBJECT_RELATIVE|zero_object_relative"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "cc_parallel_sibling",
+   "plot": {
+    "lr": 9.844,
+    "lr_lo": 5.778,
+    "lr_hi": 17.047,
+    "flag": "precision"
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "CORRECTIVE_CONTRAST|cc_parallel_sibling"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "OBJECT_RELATIVE",
+   "plot": {
+    "lr": 7.004,
+    "lr_lo": 4.259,
+    "lr_hi": 10.851,
+    "flag": ""
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "OBJECT_RELATIVE"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "CORRECTIVE_CONTRAST",
+   "plot": {
+    "lr": 6.602,
+    "lr_lo": 5.257,
+    "lr_hi": 8.239,
+    "flag": "precision"
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "CORRECTIVE_CONTRAST"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "BORROWED_RIGOUR",
+   "plot": {
+    "lr": 2.328,
+    "lr_lo": 1.164,
+    "lr_hi": 4.034,
+    "flag": "vocabulary"
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "BORROWED_RIGOUR"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "af_rather_than",
+   "plot": {
+    "lr": 2.262,
+    "lr_lo": 1.518,
+    "lr_hi": 3.049,
+    "flag": ""
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "ALTERNATIVE_FRAMING|af_rather_than"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "TRICOLON",
+   "plot": {
+    "lr": 2.028,
+    "lr_lo": 1.836,
+    "lr_hi": 2.254,
+    "flag": ""
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "TRICOLON"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "ALTERNATIVE_FRAMING",
+   "plot": {
+    "lr": 1.199,
+    "lr_lo": 0.83,
+    "lr_hi": 1.559,
+    "flag": ""
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "ALTERNATIVE_FRAMING"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "EMPHATIC_REFLEXIVE",
+   "plot": {
+    "lr": 0.8762,
+    "lr_lo": 0.6016,
+    "lr_hi": 1.179,
+    "flag": ""
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "EMPHATIC_REFLEXIVE"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "PARTICIPIAL_TAIL",
+   "plot": {
+    "lr": 0.5398,
+    "lr_lo": 0.364,
+    "lr_hi": 0.7448,
+    "flag": ""
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "PARTICIPIAL_TAIL"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "ABSTRACT_ADVERB",
+   "plot": {
+    "lr": 0.451,
+    "lr_lo": 0.252,
+    "lr_hi": 0.7083,
+    "flag": "vocabulary"
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "ABSTRACT_ADVERB"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  },
+  {
+   "label": "LLM_DICTION",
+   "plot": {
+    "lr": 0.3667,
+    "lr_lo": 0.07123,
+    "lr_hi": 0.9376,
+    "flag": "vocabulary"
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "LLM_DICTION"
+     },
+     "fields": {
+      "lr": "lr",
+      "lr_lo": "lr_lo",
+      "lr_hi": "lr_hi",
+      "flag": "flag"
+     }
+    }
+   ]
+  }
+ ]
+}

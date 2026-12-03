@@ -1,0 +1,2040 @@
+{
+ "figure": "F6",
+ "items": [
+  {
+   "label": "ROOT:NOUN(>punct:PUNCT:.)",
+   "plot": {
+    "held": 4.2459,
+    "held_lo": 3.2807,
+    "held_hi": 5.3251,
+    "replicates": true,
+    "arxiv": 1.512,
+    "arxiv_lo": 1.4137,
+    "arxiv_hi": 1.6179
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 1
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 1
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 1,
+   "group": ""
+  },
+  {
+   "label": "ROOT:VERB(<punct:PUNCT:;)",
+   "plot": {
+    "held": 8.0554,
+    "held_lo": 6.2618,
+    "held_hi": 10.0005,
+    "replicates": true,
+    "arxiv": 2.581,
+    "arxiv_lo": 2.1954,
+    "arxiv_hi": 3.0467
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 2
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 2
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 2,
+   "group": "S"
+  },
+  {
+   "label": "ROOT:VERB(<ccomp:VERB)",
+   "plot": {
+    "held": 4.1634,
+    "held_lo": 3.5185,
+    "held_hi": 4.8549,
+    "replicates": true,
+    "arxiv": 1.8389,
+    "arxiv_lo": 1.6728,
+    "arxiv_hi": 2.025
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 3
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 3
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 3,
+   "group": "C"
+  },
+  {
+   "label": "poss:NOUN(>case:PART:'s)",
+   "plot": {
+    "held": 5.2782,
+    "held_lo": 3.5011,
+    "held_hi": 8.3643,
+    "replicates": true,
+    "arxiv": 1.2573,
+    "arxiv_lo": 1.077,
+    "arxiv_hi": 1.4659
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 4
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 4
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 4,
+   "group": ""
+  },
+  {
+   "label": "prep:ADP:per(>pobj:NOUN)",
+   "plot": {
+    "held": 12.1898,
+    "held_lo": 8.1396,
+    "held_hi": 17.3147,
+    "replicates": true,
+    "arxiv": 1.4462,
+    "arxiv_lo": 1.2755,
+    "arxiv_hi": 1.639
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 5
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 5
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 5,
+   "group": ""
+  },
+  {
+   "label": "appos:NOUN(>punct:PUNCT:,)",
+   "plot": {
+    "held": 5.1717,
+    "held_lo": 3.8524,
+    "held_hi": 6.6788,
+    "replicates": true,
+    "arxiv": 1.656,
+    "arxiv_lo": 1.5068,
+    "arxiv_hi": 1.8257
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 6
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 6
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 6,
+   "group": ""
+  },
+  {
+   "label": "attr:NOUN(<det:DET:the)",
+   "plot": {
+    "held": 4.1534,
+    "held_lo": 3.5053,
+    "held_hi": 4.9532,
+    "replicates": true,
+    "arxiv": 0.9377,
+    "arxiv_lo": 0.8617,
+    "arxiv_hi": 1.024
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 7
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 7
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 7,
+   "group": ""
+  },
+  {
+   "label": "ROOT:AUX:be(>attr:NOUN)",
+   "plot": {
+    "held": 2.7546,
+    "held_lo": 2.3862,
+    "held_hi": 3.2225,
+    "replicates": true,
+    "arxiv": 0.7817,
+    "arxiv_lo": 0.724,
+    "arxiv_hi": 0.8421
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 8
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 8
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 8,
+   "group": ""
+  },
+  {
+   "label": "prep:ADP:at(>pobj:PROPN)",
+   "plot": {
+    "held": 14.2207,
+    "held_lo": 7.0374,
+    "held_hi": 25.9806,
+    "replicates": true,
+    "arxiv": 1.3363,
+    "arxiv_lo": 1.0403,
+    "arxiv_hi": 1.698
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 9
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 9
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 9,
+   "group": ""
+  },
+  {
+   "label": "prep:ADP:at(>pobj:NOUN)",
+   "plot": {
+    "held": 3.1377,
+    "held_lo": 2.5862,
+    "held_hi": 3.6965,
+    "replicates": true,
+    "arxiv": 1.1749,
+    "arxiv_lo": 1.0962,
+    "arxiv_hi": 1.2657
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 10
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 10
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 10,
+   "group": ""
+  },
+  {
+   "label": "pobj:NOUN(<det:DET:every)",
+   "plot": {
+    "held": 6.2369,
+    "held_lo": 4.1565,
+    "held_hi": 8.5346,
+    "replicates": true,
+    "arxiv": 1.306,
+    "arxiv_lo": 1.072,
+    "arxiv_hi": 1.6069
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 11
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 11
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 11,
+   "group": "Q"
+  },
+  {
+   "label": "appos:PROPN(>punct:PUNCT:,)",
+   "plot": {
+    "held": 5.3763,
+    "held_lo": 3.6526,
+    "held_hi": 7.6159,
+    "replicates": true,
+    "arxiv": 1.5218,
+    "arxiv_lo": 1.352,
+    "arxiv_hi": 1.7247
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 12
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 12
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 12,
+   "group": ""
+  },
+  {
+   "label": "conj:VERB(<nsubj:NOUN)",
+   "plot": {
+    "held": 3.2442,
+    "held_lo": 2.6164,
+    "held_hi": 3.9438,
+    "replicates": true,
+    "arxiv": 1.5831,
+    "arxiv_lo": 1.4519,
+    "arxiv_hi": 1.7275
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 13
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 13
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 13,
+   "group": ""
+  },
+  {
+   "label": "ROOT:VERB(<nsubj:PROPN, >punct:PUNCT:.)",
+   "plot": {
+    "held": 2.6953,
+    "held_lo": 2.183,
+    "held_hi": 3.2769,
+    "replicates": true,
+    "arxiv": 1.2637,
+    "arxiv_lo": 1.1659,
+    "arxiv_hi": 1.3634
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 14
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 14
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 14,
+   "group": ""
+  },
+  {
+   "label": "attr:NOUN(>punct:PUNCT:,)",
+   "plot": {
+    "held": 4.776,
+    "held_lo": 3.6889,
+    "held_hi": 6.2807,
+    "replicates": true,
+    "arxiv": 0.9181,
+    "arxiv_lo": 0.8236,
+    "arxiv_hi": 1.0243
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 15
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 15
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 15,
+   "group": ""
+  },
+  {
+   "label": "poss:PROPN(>case:PART:'s)",
+   "plot": {
+    "held": 3.259,
+    "held_lo": 2.1323,
+    "held_hi": 4.5862,
+    "replicates": true,
+    "arxiv": 1.3349,
+    "arxiv_lo": 1.1421,
+    "arxiv_hi": 1.5462
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 16
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 16
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 16,
+   "group": ""
+  },
+  {
+   "label": "conj:NOUN(<det:DET:the)",
+   "plot": {
+    "held": 3.4861,
+    "held_lo": 2.8696,
+    "held_hi": 4.2658,
+    "replicates": true,
+    "arxiv": 0.856,
+    "arxiv_lo": 0.7995,
+    "arxiv_hi": 0.9147
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 17
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 17
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 17,
+   "group": ""
+  },
+  {
+   "label": "attr:NOUN(>appos:NOUN)",
+   "plot": {
+    "held": 10.8935,
+    "held_lo": 7.917,
+    "held_hi": 14.9672,
+    "replicates": true,
+    "arxiv": 1.0789,
+    "arxiv_lo": 0.914,
+    "arxiv_hi": 1.3006
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 18
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 18
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 18,
+   "group": ""
+  },
+  {
+   "label": "nsubj:NOUN(<nummod:NUM)",
+   "plot": {
+    "held": 3.3942,
+    "held_lo": 2.7167,
+    "held_hi": 4.1937,
+    "replicates": true,
+    "arxiv": 1.286,
+    "arxiv_lo": 1.1692,
+    "arxiv_hi": 1.4215
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 19
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 19
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 19,
+   "group": ""
+  },
+  {
+   "label": "pobj:NOUN(<nummod:NUM)",
+   "plot": {
+    "held": 1.7898,
+    "held_lo": 1.4377,
+    "held_hi": 2.1452,
+    "replicates": true,
+    "arxiv": 1.117,
+    "arxiv_lo": 1.0553,
+    "arxiv_hi": 1.1797
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 20
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 20
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 20,
+   "group": ""
+  },
+  {
+   "label": "appos:NOUN(<det:DET:the)",
+   "plot": {
+    "held": 6.3029,
+    "held_lo": 4.6519,
+    "held_hi": 8.0675,
+    "replicates": true,
+    "arxiv": 1.0488,
+    "arxiv_lo": 0.9508,
+    "arxiv_hi": 1.1605
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 21
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 21
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 21,
+   "group": ""
+  },
+  {
+   "label": "attr:NOUN(<compound:NOUN)",
+   "plot": {
+    "held": 2.8647,
+    "held_lo": 2.2419,
+    "held_hi": 3.6256,
+    "replicates": true,
+    "arxiv": 0.9657,
+    "arxiv_lo": 0.8924,
+    "arxiv_hi": 1.0432
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 22
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 22
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 22,
+   "group": ""
+  },
+  {
+   "label": "ROOT:AUX:be(<punct:PUNCT:;)",
+   "plot": {
+    "held": 10.344,
+    "held_lo": 7.3482,
+    "held_hi": 14.2945,
+    "replicates": true,
+    "arxiv": 2.1731,
+    "arxiv_lo": 1.704,
+    "arxiv_hi": 2.7519
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 23
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 23
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 23,
+   "group": "S"
+  },
+  {
+   "label": "ROOT:VERB(>prep:ADP:at)",
+   "plot": {
+    "held": 4.7899,
+    "held_lo": 3.6309,
+    "held_hi": 6.1353,
+    "replicates": true,
+    "arxiv": 1.2686,
+    "arxiv_lo": 1.1667,
+    "arxiv_hi": 1.3803
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 24
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 24
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 24,
+   "group": ""
+  },
+  {
+   "label": "ROOT:VERB(>dobj:PRON:it, >punct:PUNCT:.)",
+   "plot": {
+    "held": 16.8202,
+    "held_lo": 11.4464,
+    "held_hi": 25.2062,
+    "replicates": true,
+    "arxiv": 1.676,
+    "arxiv_lo": 1.3714,
+    "arxiv_hi": 2.0495
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 25
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 25
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 25,
+   "group": "P"
+  },
+  {
+   "label": "dobj:NOUN(<det:DET:no)",
+   "plot": {
+    "held": 7.4103,
+    "held_lo": 5.2463,
+    "held_hi": 10.6855,
+    "replicates": true,
+    "arxiv": 1.462,
+    "arxiv_lo": 1.2344,
+    "arxiv_hi": 1.7427
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 26
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 26
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 26,
+   "group": "Q"
+  },
+  {
+   "label": "nsubj:NOUN(<det:DET:every)",
+   "plot": {
+    "held": 11.7443,
+    "held_lo": 7.4484,
+    "held_hi": 19.5751,
+    "replicates": true,
+    "arxiv": 1.9282,
+    "arxiv_lo": 1.456,
+    "arxiv_hi": 2.5252
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 27
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 27
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 27,
+   "group": "Q"
+  },
+  {
+   "label": "nsubj:NOUN(<det:DET:no)",
+   "plot": {
+    "held": 8.673,
+    "held_lo": 5.5372,
+    "held_hi": 13.6669,
+    "replicates": true,
+    "arxiv": 1.6611,
+    "arxiv_lo": 1.3425,
+    "arxiv_hi": 2.0562
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 28
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 28
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 28,
+   "group": "Q"
+  },
+  {
+   "label": "appos:NOUN(<compound:NOUN)",
+   "plot": {
+    "held": 3.9792,
+    "held_lo": 2.9663,
+    "held_hi": 5.0309,
+    "replicates": true,
+    "arxiv": 1.4469,
+    "arxiv_lo": 1.3403,
+    "arxiv_hi": 1.5673
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 29
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 29
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 29,
+   "group": ""
+  },
+  {
+   "label": "ccomp:VERB(<nsubj:PROPN)",
+   "plot": {
+    "held": 5.5369,
+    "held_lo": 4.1267,
+    "held_hi": 7.0393,
+    "replicates": true,
+    "arxiv": 1.3927,
+    "arxiv_lo": 1.2442,
+    "arxiv_hi": 1.5512
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 30
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 30
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 30,
+   "group": ""
+  },
+  {
+   "label": "nsubj:NOUN(>appos:NOUN, >punct:PUNCT:,)",
+   "plot": {
+    "held": 4.7533,
+    "held_lo": 2.502,
+    "held_hi": 8.2988,
+    "replicates": true,
+    "arxiv": 1.8457,
+    "arxiv_lo": 1.5586,
+    "arxiv_hi": 2.2186
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 31
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 31
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 31,
+   "group": ""
+  },
+  {
+   "label": "ROOT:AUX:be(<ccomp:VERB)",
+   "plot": {
+    "held": 6.1458,
+    "held_lo": 4.7561,
+    "held_hi": 7.7807,
+    "replicates": true,
+    "arxiv": 1.3663,
+    "arxiv_lo": 1.1729,
+    "arxiv_hi": 1.579
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 32
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 32
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 32,
+   "group": "C"
+  },
+  {
+   "label": "appos:NOUN(<amod:ADJ)",
+   "plot": {
+    "held": 3.5255,
+    "held_lo": 2.274,
+    "held_hi": 4.9653,
+    "replicates": true,
+    "arxiv": 1.4761,
+    "arxiv_lo": 1.3545,
+    "arxiv_hi": 1.6051
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 33
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 33
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 33,
+   "group": ""
+  },
+  {
+   "label": "ROOT:AUX:be(>punct:PUNCT:.)",
+   "plot": {
+    "held": 1.6849,
+    "held_lo": 1.5034,
+    "held_hi": 1.9039,
+    "replicates": true,
+    "arxiv": 0.7045,
+    "arxiv_lo": 0.669,
+    "arxiv_hi": 0.7394
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 34
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 34
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 34,
+   "group": ""
+  },
+  {
+   "label": "ROOT:NOUN(>punct:PUNCT:,)",
+   "plot": {
+    "held": 4.0028,
+    "held_lo": 2.9022,
+    "held_hi": 5.2175,
+    "replicates": true,
+    "arxiv": 1.9452,
+    "arxiv_lo": 1.7658,
+    "arxiv_hi": 2.1449
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 35
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 35
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 35,
+   "group": ""
+  },
+  {
+   "label": "conj:PROPN(>punct:PUNCT:,)",
+   "plot": {
+    "held": 1.3035,
+    "held_lo": 0.8183,
+    "held_hi": 2.2583,
+    "replicates": false
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 36
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    }
+   ],
+   "rank": 36,
+   "group": ""
+  },
+  {
+   "label": "appos:NOUN(<nummod:NUM)",
+   "plot": {
+    "held": 4.7472,
+    "held_lo": 2.6741,
+    "held_hi": 8.0417,
+    "replicates": true,
+    "arxiv": 1.3898,
+    "arxiv_lo": 1.2186,
+    "arxiv_hi": 1.5856
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 37
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 37
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 37,
+   "group": ""
+  },
+  {
+   "label": "dobj:NOUN(<nummod:NUM)",
+   "plot": {
+    "held": 2.2833,
+    "held_lo": 1.8131,
+    "held_hi": 2.8431,
+    "replicates": true,
+    "arxiv": 1.1175,
+    "arxiv_lo": 1.0528,
+    "arxiv_hi": 1.1873
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 38
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 38
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 38,
+   "group": ""
+  },
+  {
+   "label": "ROOT:VERB(>punct:PUNCT:., >punct:PUNCT::)",
+   "plot": {
+    "held": 4.0192,
+    "held_lo": 2.5583,
+    "held_hi": 5.5368,
+    "replicates": true,
+    "arxiv": 2.0204,
+    "arxiv_lo": 1.8013,
+    "arxiv_hi": 2.2646
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 39
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 39
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 39,
+   "group": "C"
+  },
+  {
+   "label": "agent:ADP:by(>pobj:PROPN)",
+   "plot": {
+    "held": 4.5925,
+    "held_lo": 3.1004,
+    "held_hi": 6.4261,
+    "replicates": true,
+    "arxiv": 0.908,
+    "arxiv_lo": 0.8117,
+    "arxiv_hi": 1.0212
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 40
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 40
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 40,
+   "group": ""
+  },
+  {
+   "label": "ROOT:VERB(<ccomp:AUX:be)",
+   "plot": {
+    "held": 4.4529,
+    "held_lo": 3.3782,
+    "held_hi": 5.601,
+    "replicates": true,
+    "arxiv": 1.5249,
+    "arxiv_lo": 1.3343,
+    "arxiv_hi": 1.7515
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 41
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 41
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 41,
+   "group": "C"
+  },
+  {
+   "label": "nsubj:NOUN(<poss:PRON:its)",
+   "plot": {
+    "held": 7.6124,
+    "held_lo": 4.5878,
+    "held_hi": 12.7439,
+    "replicates": true,
+    "arxiv": 2.1343,
+    "arxiv_lo": 1.8682,
+    "arxiv_hi": 2.4225
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 42
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 42
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 42,
+   "group": "P"
+  },
+  {
+   "label": "pobj:NOUN(>appos:NUM)",
+   "plot": {
+    "held": 6.47,
+    "held_lo": 3.8794,
+    "held_hi": 10.1426,
+    "replicates": true,
+    "arxiv": 0.8805,
+    "arxiv_lo": 0.7493,
+    "arxiv_hi": 1.045
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 43
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 43
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 43,
+   "group": ""
+  },
+  {
+   "label": "prep:ADP:at(>pobj:NUM)",
+   "plot": {
+    "held": 29.2108,
+    "held_lo": 10.2696,
+    "held_hi": 80.7783,
+    "replicates": true,
+    "arxiv": 1.2606,
+    "arxiv_lo": 0.9523,
+    "arxiv_hi": 1.6567
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 44
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 44
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 44,
+   "group": ""
+  },
+  {
+   "label": "conj:VERB(<nsubj:PROPN)",
+   "plot": {
+    "held": 6.2425,
+    "held_lo": 4.6299,
+    "held_hi": 8.522,
+    "replicates": true,
+    "arxiv": 1.6248,
+    "arxiv_lo": 1.4174,
+    "arxiv_hi": 1.8767
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 45
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 45
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 45,
+   "group": ""
+  },
+  {
+   "label": "ROOT:VERB(>punct:PUNCT:.)",
+   "plot": {
+    "held": 1.2469,
+    "held_lo": 1.165,
+    "held_hi": 1.3526,
+    "replicates": true,
+    "arxiv": 1.0428,
+    "arxiv_lo": 1.0231,
+    "arxiv_hi": 1.0612
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 46
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 46
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 46,
+   "group": ""
+  },
+  {
+   "label": "appos:NOUN(>punct:PUNCT:))",
+   "plot": {
+    "held": 3.8399,
+    "held_lo": 2.5504,
+    "held_hi": 5.2954,
+    "replicates": true,
+    "arxiv": 1.1311,
+    "arxiv_lo": 1.0289,
+    "arxiv_hi": 1.2464
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 47
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 47
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 47,
+   "group": ""
+  },
+  {
+   "label": "ROOT:PROPN(>punct:PUNCT:.)",
+   "plot": {
+    "held": 5.1083,
+    "held_lo": 3.3314,
+    "held_hi": 7.1993,
+    "replicates": true,
+    "arxiv": 1.4985,
+    "arxiv_lo": 1.2768,
+    "arxiv_hi": 1.7846
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 48
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 48
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 48,
+   "group": ""
+  },
+  {
+   "label": "prep:SCONJ:since(>pobj:PROPN)",
+   "plot": {
+    "held": 48.9209,
+    "held_lo": 18.0219,
+    "held_hi": 217.9483,
+    "replicates": true,
+    "arxiv": 0.5377,
+    "arxiv_lo": 0.2148,
+    "arxiv_hi": 1.103
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 49
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 49
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 49,
+   "group": ""
+  },
+  {
+   "label": "ROOT:AUX:be(<ccomp:AUX:be)",
+   "plot": {
+    "held": 5.4833,
+    "held_lo": 3.6087,
+    "held_hi": 7.8823,
+    "replicates": true,
+    "arxiv": 1.2424,
+    "arxiv_lo": 1.0078,
+    "arxiv_hi": 1.5269
+   },
+   "sources": [
+    {
+     "report": "mine",
+     "table": "Candidates: primary",
+     "match": {
+      "rank": 50
+     },
+     "fields": {
+      "held": "heldout.value",
+      "held_lo": "heldout.lo",
+      "held_hi": "heldout.hi",
+      "replicates": "replicates"
+     }
+    },
+    {
+     "report": "mine",
+     "table": "H3: arXiv, primary",
+     "match": {
+      "rank": 50
+     },
+     "fields": {
+      "arxiv": "arxiv.value",
+      "arxiv_lo": "arxiv.lo",
+      "arxiv_hi": "arxiv.hi"
+     }
+    }
+   ],
+   "rank": 50,
+   "group": "C"
+  }
+ ]
+}

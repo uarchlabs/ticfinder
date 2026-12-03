@@ -133,7 +133,12 @@ AI-text detection.
    to detector to measured LR 14.3).
 6. **Results: what editors rewrite.** prec* per construction, and the
    cases where corpus frequency and editor judgment disagree
-   (`TRICOLON`, `cc_negated_apposition`).
+   (`TRICOLON`, `cc_negated_apposition`). The prec* table gets a
+   deleted column (or deleted share) per construction, from the
+   harvest current when the section is drafted. Deletions are 48 to
+   70% for the four largest constructions in the TF-019 harvest. Only
+   `TRICOLON` (103) and `ALTERNATIVE_FRAMING` (34) have more than 15
+   labelled findings, so mark prec* rows that rest on few labels.
 7. **Precision in human text.** Detectors firing on normative spec
    language; guards measured on held-out readings; the `md` and `trf`
    parsers compared.

@@ -1,0 +1,347 @@
+{
+ "figure": "F2",
+ "items": [
+  {
+   "label": "cc_negated_apposition",
+   "plot": {
+    "whole_lr": 19.57,
+    "whole_lr_lo": 14.68,
+    "whole_lr_hi": 26.18,
+    "held_lr": 16.58,
+    "held_lr_lo": 10.99,
+    "held_lr_hi": 24.91
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "CORRECTIVE_CONTRAST|cc_negated_apposition"
+     },
+     "fields": {
+      "whole_lr": "lr",
+      "whole_lr_lo": "lr_lo",
+      "whole_lr_hi": "lr_hi"
+     }
+    },
+    {
+     "report": "llm",
+     "table": "Held-out LRs",
+     "match": {
+      "key": "CORRECTIVE_CONTRAST|cc_negated_apposition"
+     },
+     "fields": {
+      "held_lr": "lr",
+      "held_lr_lo": "lr_lo",
+      "held_lr_hi": "lr_hi"
+     }
+    }
+   ],
+   "group": "hand-written"
+  },
+  {
+   "label": "zero_object_relative",
+   "plot": {
+    "whole_lr": 14.32,
+    "whole_lr_lo": 7.427,
+    "whole_lr_hi": 27.9,
+    "held_lr": 14.22,
+    "held_lr_lo": 5.881,
+    "held_lr_hi": 34.37
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "OBJECT_RELATIVE|zero_object_relative"
+     },
+     "fields": {
+      "whole_lr": "lr",
+      "whole_lr_lo": "lr_lo",
+      "whole_lr_hi": "lr_hi"
+     }
+    },
+    {
+     "report": "llm",
+     "table": "Held-out LRs",
+     "match": {
+      "key": "OBJECT_RELATIVE|zero_object_relative"
+     },
+     "fields": {
+      "held_lr": "lr",
+      "held_lr_lo": "lr_lo",
+      "held_lr_hi": "lr_hi"
+     }
+    }
+   ],
+   "group": "hand-written"
+  },
+  {
+   "label": "cc_parallel_sibling",
+   "plot": {
+    "whole_lr": 9.844,
+    "whole_lr_lo": 5.778,
+    "whole_lr_hi": 17.047,
+    "held_lr": 6.656,
+    "held_lr_lo": 3.393,
+    "held_lr_hi": 13.94
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "CORRECTIVE_CONTRAST|cc_parallel_sibling"
+     },
+     "fields": {
+      "whole_lr": "lr",
+      "whole_lr_lo": "lr_lo",
+      "whole_lr_hi": "lr_hi"
+     }
+    },
+    {
+     "report": "llm",
+     "table": "Held-out LRs",
+     "match": {
+      "key": "CORRECTIVE_CONTRAST|cc_parallel_sibling"
+     },
+     "fields": {
+      "held_lr": "lr",
+      "held_lr_lo": "lr_lo",
+      "held_lr_hi": "lr_hi"
+     }
+    }
+   ],
+   "group": "hand-written"
+  },
+  {
+   "label": "every_subject",
+   "plot": {
+    "whole_lr": 11.1,
+    "whole_lr_lo": 6.662,
+    "whole_lr_hi": 18.24,
+    "held_lr": 11.31,
+    "held_lr_lo": 6.79,
+    "held_lr_hi": 19.44
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "ABSOLUTE_QUANTIFIER|every_subject"
+     },
+     "fields": {
+      "whole_lr": "lr",
+      "whole_lr_lo": "lr_lo",
+      "whole_lr_hi": "lr_hi"
+     }
+    },
+    {
+     "report": "llm",
+     "table": "Held-out LRs",
+     "match": {
+      "key": "ABSOLUTE_QUANTIFIER|every_subject"
+     },
+     "fields": {
+      "held_lr": "lr",
+      "held_lr_lo": "lr_lo",
+      "held_lr_hi": "lr_hi"
+     }
+    }
+   ],
+   "group": "mined"
+  },
+  {
+   "label": "semicolon_join",
+   "plot": {
+    "whole_lr": 10.03,
+    "whole_lr_lo": 8.441,
+    "whole_lr_hi": 12.02,
+    "held_lr": 10.07,
+    "held_lr_lo": 8.154,
+    "held_lr_hi": 12.68
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: construction",
+     "match": {
+      "key": "SEMICOLON_JOIN"
+     },
+     "fields": {
+      "whole_lr": "lr",
+      "whole_lr_lo": "lr_lo",
+      "whole_lr_hi": "lr_hi"
+     }
+    },
+    {
+     "report": "llm",
+     "table": "Held-out LRs",
+     "match": {
+      "key": "SEMICOLON_JOIN|semicolon_join"
+     },
+     "fields": {
+      "held_lr": "lr",
+      "held_lr_lo": "lr_lo",
+      "held_lr_hi": "lr_hi"
+     }
+    }
+   ],
+   "group": "mined"
+  },
+  {
+   "label": "no_subject",
+   "plot": {
+    "whole_lr": 9.502,
+    "whole_lr_lo": 7.157,
+    "whole_lr_hi": 13.42,
+    "held_lr": 9.309,
+    "held_lr_lo": 6.197,
+    "held_lr_hi": 14.86
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "ABSOLUTE_QUANTIFIER|no_subject"
+     },
+     "fields": {
+      "whole_lr": "lr",
+      "whole_lr_lo": "lr_lo",
+      "whole_lr_hi": "lr_hi"
+     }
+    },
+    {
+     "report": "llm",
+     "table": "Held-out LRs",
+     "match": {
+      "key": "ABSOLUTE_QUANTIFIER|no_subject"
+     },
+     "fields": {
+      "held_lr": "lr",
+      "held_lr_lo": "lr_lo",
+      "held_lr_hi": "lr_hi"
+     }
+    }
+   ],
+   "group": "mined"
+  },
+  {
+   "label": "every_object",
+   "plot": {
+    "whole_lr": 7.721,
+    "whole_lr_lo": 5.602,
+    "whole_lr_hi": 10.51,
+    "held_lr": 6.417,
+    "held_lr_lo": 4.278,
+    "held_lr_hi": 8.85
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "ABSOLUTE_QUANTIFIER|every_object"
+     },
+     "fields": {
+      "whole_lr": "lr",
+      "whole_lr_lo": "lr_lo",
+      "whole_lr_hi": "lr_hi"
+     }
+    },
+    {
+     "report": "llm",
+     "table": "Held-out LRs",
+     "match": {
+      "key": "ABSOLUTE_QUANTIFIER|every_object"
+     },
+     "fields": {
+      "held_lr": "lr",
+      "held_lr_lo": "lr_lo",
+      "held_lr_hi": "lr_hi"
+     }
+    }
+   ],
+   "group": "mined"
+  },
+  {
+   "label": "its_subject",
+   "plot": {
+    "whole_lr": 7.422,
+    "whole_lr_lo": 5.312,
+    "whole_lr_hi": 10.56,
+    "held_lr": 7.998,
+    "held_lr_lo": 4.685,
+    "held_lr_hi": 13.1
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "PRONOUN_REFERENCE|its_subject"
+     },
+     "fields": {
+      "whole_lr": "lr",
+      "whole_lr_lo": "lr_lo",
+      "whole_lr_hi": "lr_hi"
+     }
+    },
+    {
+     "report": "llm",
+     "table": "Held-out LRs",
+     "match": {
+      "key": "PRONOUN_REFERENCE|its_subject"
+     },
+     "fields": {
+      "held_lr": "lr",
+      "held_lr_lo": "lr_lo",
+      "held_lr_hi": "lr_hi"
+     }
+    }
+   ],
+   "group": "mined"
+  },
+  {
+   "label": "no_object",
+   "plot": {
+    "whole_lr": 6.625,
+    "whole_lr_lo": 5.323,
+    "whole_lr_hi": 8.47,
+    "held_lr": 7.41,
+    "held_lr_lo": 5.414,
+    "held_lr_hi": 10.65
+   },
+   "sources": [
+    {
+     "report": "llm",
+     "table": "LRs: pattern",
+     "match": {
+      "key": "ABSOLUTE_QUANTIFIER|no_object"
+     },
+     "fields": {
+      "whole_lr": "lr",
+      "whole_lr_lo": "lr_lo",
+      "whole_lr_hi": "lr_hi"
+     }
+    },
+    {
+     "report": "llm",
+     "table": "Held-out LRs",
+     "match": {
+      "key": "ABSOLUTE_QUANTIFIER|no_object"
+     },
+     "fields": {
+      "held_lr": "lr",
+      "held_lr_lo": "lr_lo",
+      "held_lr_hi": "lr_hi"
+     }
+    }
+   ],
+   "group": "mined"
+  }
+ ]
+}

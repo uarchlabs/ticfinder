@@ -1,0 +1,345 @@
+{
+ "figure": "F3",
+ "items": [
+  {
+   "label": "PARTICIPIAL_TAIL",
+   "plot": {
+    "abstract": 2.826,
+    "abstract_lo": 2.466,
+    "abstract_hi": 3.28,
+    "body": 3.549,
+    "body_lo": 3.261,
+    "body_hi": 3.886,
+    "inside": false,
+    "n_abstract_pre": 293,
+    "n_abstract_post": 834
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "PARTICIPIAL_TAIL"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  },
+  {
+   "label": "ALTERNATIVE_FRAMING",
+   "plot": {
+    "abstract": 1.768,
+    "abstract_lo": 1.163,
+    "abstract_hi": 2.797,
+    "body": 2.376,
+    "body_lo": 2.094,
+    "body_hi": 2.7,
+    "inside": true,
+    "n_abstract_pre": 32,
+    "n_abstract_post": 57
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "ALTERNATIVE_FRAMING"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  },
+  {
+   "label": "ABSTRACT_ADVERB",
+   "plot": {
+    "abstract": 1.186,
+    "abstract_lo": 0.8914,
+    "abstract_hi": 1.564,
+    "body": 1.638,
+    "body_lo": 1.478,
+    "body_hi": 1.8253,
+    "inside": false,
+    "n_abstract_pre": 103,
+    "n_abstract_post": 123
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "ABSTRACT_ADVERB"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  },
+  {
+   "label": "ABSOLUTE_QUANTIFIER",
+   "plot": {
+    "abstract": 2.169,
+    "abstract_lo": 1.343,
+    "abstract_hi": 3.76,
+    "body": 1.556,
+    "body_lo": 1.312,
+    "body_hi": 1.839,
+    "inside": true,
+    "n_abstract_pre": 27,
+    "n_abstract_post": 59
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "ABSOLUTE_QUANTIFIER"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  },
+  {
+   "label": "CONSULTANT_REGISTER",
+   "plot": {
+    "abstract": 1.362,
+    "abstract_lo": 1.131,
+    "abstract_hi": 1.636,
+    "body": 1.442,
+    "body_lo": 1.251,
+    "body_hi": 1.672,
+    "inside": true,
+    "n_abstract_pre": 245,
+    "n_abstract_post": 336
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "CONSULTANT_REGISTER"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  },
+  {
+   "label": "BORROWED_RIGOUR",
+   "plot": {
+    "abstract": 1.101,
+    "abstract_lo": 0.6993,
+    "abstract_hi": 1.679,
+    "body": 1.418,
+    "body_lo": 1.179,
+    "body_hi": 1.73,
+    "inside": true,
+    "n_abstract_pre": 46,
+    "n_abstract_post": 51
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "BORROWED_RIGOUR"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  },
+  {
+   "label": "tricolon",
+   "plot": {
+    "abstract": 1.442,
+    "abstract_lo": 1.294,
+    "abstract_hi": 1.612,
+    "body": 1.3847,
+    "body_lo": 1.294,
+    "body_hi": 1.479,
+    "inside": true,
+    "n_abstract_pre": 626,
+    "n_abstract_post": 909
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "TRICOLON|tricolon"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  },
+  {
+   "label": "TRICOLON",
+   "plot": {
+    "abstract": 1.442,
+    "abstract_lo": 1.294,
+    "abstract_hi": 1.612,
+    "body": 1.3846,
+    "body_lo": 1.293,
+    "body_hi": 1.479,
+    "inside": true,
+    "n_abstract_pre": 626,
+    "n_abstract_post": 909
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "TRICOLON"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  },
+  {
+   "label": "LLM_DICTION",
+   "plot": {
+    "abstract": 1.221,
+    "abstract_lo": 1.058,
+    "abstract_hi": 1.415,
+    "body": 1.291,
+    "body_lo": 1.156,
+    "body_hi": 1.453,
+    "inside": true,
+    "n_abstract_pre": 440,
+    "n_abstract_post": 541
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "LLM_DICTION"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  },
+  {
+   "label": "VAGUE_QUANTIFIER",
+   "plot": {
+    "abstract": 0.831,
+    "abstract_lo": 0.6466,
+    "abstract_hi": 1.051,
+    "body": 0.962,
+    "body_lo": 0.7932,
+    "body_hi": 1.168,
+    "inside": true,
+    "n_abstract_pre": 135,
+    "n_abstract_post": 113
+   },
+   "sources": [
+    {
+     "report": "arxiv",
+     "table": "Abstract against body",
+     "match": {
+      "key": "VAGUE_QUANTIFIER"
+     },
+     "fields": {
+      "abstract": "ratio_a.value",
+      "abstract_lo": "ratio_a.lo",
+      "abstract_hi": "ratio_a.hi",
+      "body": "ratio_b.value",
+      "body_lo": "ratio_b.lo",
+      "body_hi": "ratio_b.hi",
+      "inside": "inside",
+      "n_abstract_pre": "n_a.pre",
+      "n_abstract_post": "n_a.post"
+     }
+    }
+   ]
+  }
+ ]
+}

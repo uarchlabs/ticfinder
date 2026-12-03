@@ -1,0 +1,4325 @@
+{
+ "figure": "F5",
+ "blog": "BLOG_bpu_14_directed_validation.md",
+ "reading": "primary",
+ "items": [
+  {
+   "label": "draft 0",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 6
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 0
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 0
+  },
+  {
+   "label": "draft 1",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 9
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 1
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 1
+  },
+  {
+   "label": "draft 2",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 1
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 2
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 2
+  },
+  {
+   "label": "draft 3",
+   "plot": {
+    "load": 2.14,
+    "dense": [],
+    "words": 270
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 3
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 3
+  },
+  {
+   "label": "draft 4",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 4
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 4
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 4
+  },
+  {
+   "label": "draft 5",
+   "plot": {
+    "load": 1.64,
+    "dense": [],
+    "words": 88
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 5
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 5
+  },
+  {
+   "label": "draft 6",
+   "plot": {
+    "load": 2.19,
+    "dense": [],
+    "words": 66
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 6
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 6
+  },
+  {
+   "label": "draft 7",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 21
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 7
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 7
+  },
+  {
+   "label": "draft 8",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 6
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 8
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 8
+  },
+  {
+   "label": "draft 9",
+   "plot": {
+    "load": 2.78,
+    "dense": [],
+    "words": 104
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 9
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 9
+  },
+  {
+   "label": "draft 10",
+   "plot": {
+    "load": 4.61,
+    "dense": [],
+    "words": 94
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 10
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 10
+  },
+  {
+   "label": "draft 11",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 80
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 11
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 11
+  },
+  {
+   "label": "draft 12",
+   "plot": {
+    "load": 1.74,
+    "dense": [],
+    "words": 83
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 12
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 12
+  },
+  {
+   "label": "draft 13",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 4
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 13
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 13
+  },
+  {
+   "label": "draft 14",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 14
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 14
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 14
+  },
+  {
+   "label": "draft 15",
+   "plot": {
+    "load": 3.32,
+    "dense": [],
+    "words": 87
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 15
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 15
+  },
+  {
+   "label": "draft 16",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 33
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 16
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 16
+  },
+  {
+   "label": "draft 17",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 85
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 17
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 17
+  },
+  {
+   "label": "draft 18",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 77
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 18
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 18
+  },
+  {
+   "label": "draft 19",
+   "plot": {
+    "load": 6.28,
+    "dense": [],
+    "words": 69
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 19
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 19
+  },
+  {
+   "label": "draft 20",
+   "plot": {
+    "load": 1.06,
+    "dense": [],
+    "words": 136
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 20
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 20
+  },
+  {
+   "label": "draft 21",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 6
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 21
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 21
+  },
+  {
+   "label": "draft 22",
+   "plot": {
+    "load": 2.78,
+    "dense": [],
+    "words": 52
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 22
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 22
+  },
+  {
+   "label": "draft 23",
+   "plot": {
+    "load": 2.78,
+    "dense": [],
+    "words": 52
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 23
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 23
+  },
+  {
+   "label": "draft 24",
+   "plot": {
+    "load": 3.17,
+    "dense": [],
+    "words": 91
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 24
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 24
+  },
+  {
+   "label": "draft 25",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 48
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 25
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 25
+  },
+  {
+   "label": "draft 26",
+   "plot": {
+    "load": 6.94,
+    "dense": [],
+    "words": 104
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 26
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 26
+  },
+  {
+   "label": "draft 27",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 45
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 27
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 27
+  },
+  {
+   "label": "draft 28",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 9
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 28
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 28
+  },
+  {
+   "label": "draft 29",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 31
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 29
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 29
+  },
+  {
+   "label": "draft 30",
+   "plot": {
+    "load": 2.03,
+    "dense": [],
+    "words": 71
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 30
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 30
+  },
+  {
+   "label": "draft 31",
+   "plot": {
+    "load": 3.4,
+    "dense": [],
+    "words": 85
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 31
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 31
+  },
+  {
+   "label": "draft 32",
+   "plot": {
+    "load": 1.93,
+    "dense": [],
+    "words": 75
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 32
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 32
+  },
+  {
+   "label": "draft 33",
+   "plot": {
+    "load": 3.11,
+    "dense": [],
+    "words": 93
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 33
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 33
+  },
+  {
+   "label": "draft 34",
+   "plot": {
+    "load": 1.47,
+    "dense": [],
+    "words": 98
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 34
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 34
+  },
+  {
+   "label": "draft 35",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 2
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 35
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 35
+  },
+  {
+   "label": "draft 36",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 25
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 36
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 36
+  },
+  {
+   "label": "draft 37",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 111
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 37
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 37
+  },
+  {
+   "label": "draft 38",
+   "plot": {
+    "load": 4.51,
+    "dense": [
+     "ALTERNATIVE_FRAMING"
+    ],
+    "words": 96
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 38
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 38
+  },
+  {
+   "label": "draft 39",
+   "plot": {
+    "load": 5.25,
+    "dense": [
+     "EM_DASH"
+    ],
+    "words": 110
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 39
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 39
+  },
+  {
+   "label": "draft 40",
+   "plot": {
+    "load": 1.49,
+    "dense": [],
+    "words": 97
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 40
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 40
+  },
+  {
+   "label": "draft 41",
+   "plot": {
+    "load": 4.21,
+    "dense": [],
+    "words": 103
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 41
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 41
+  },
+  {
+   "label": "draft 42",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 4
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 42
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 42
+  },
+  {
+   "label": "draft 43",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 21
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 43
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 43
+  },
+  {
+   "label": "draft 44",
+   "plot": {
+    "load": 1.6,
+    "dense": [],
+    "words": 90
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 44
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 44
+  },
+  {
+   "label": "draft 45",
+   "plot": {
+    "load": 5.35,
+    "dense": [],
+    "words": 81
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 45
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 45
+  },
+  {
+   "label": "draft 46",
+   "plot": {
+    "load": 4.86,
+    "dense": [
+     "ALTERNATIVE_FRAMING"
+    ],
+    "words": 119
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 46
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 46
+  },
+  {
+   "label": "draft 47",
+   "plot": {
+    "load": 1.6,
+    "dense": [],
+    "words": 90
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 47
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 47
+  },
+  {
+   "label": "draft 48",
+   "plot": {
+    "load": 1.83,
+    "dense": [],
+    "words": 79
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 48
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 48
+  },
+  {
+   "label": "draft 49",
+   "plot": {
+    "load": 2.89,
+    "dense": [],
+    "words": 50
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 49
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 49
+  },
+  {
+   "label": "draft 50",
+   "plot": {
+    "load": 2.05,
+    "dense": [],
+    "words": 141
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 50
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 50
+  },
+  {
+   "label": "draft 51",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 3
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 51
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 51
+  },
+  {
+   "label": "draft 52",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 16
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 52
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 52
+  },
+  {
+   "label": "draft 53",
+   "plot": {
+    "load": 2.65,
+    "dense": [
+     "EM_DASH"
+    ],
+    "words": 109
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 53
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 53
+  },
+  {
+   "label": "draft 54",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 38
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 54
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 54
+  },
+  {
+   "label": "draft 55",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 2
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 55
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 55
+  },
+  {
+   "label": "draft 56",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 3
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 56
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 56
+  },
+  {
+   "label": "draft 57",
+   "plot": {
+    "load": 6.72,
+    "dense": [
+     "ALTERNATIVE_FRAMING"
+    ],
+    "words": 86
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 57
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 57
+  },
+  {
+   "label": "draft 58",
+   "plot": {
+    "load": 11.11,
+    "dense": [
+     "EM_DASH"
+    ],
+    "words": 39
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 58
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 58
+  },
+  {
+   "label": "draft 59",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 3
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 59
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 59
+  },
+  {
+   "label": "draft 60",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 28
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 60
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 60
+  },
+  {
+   "label": "draft 61",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 3
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 61
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 61
+  },
+  {
+   "label": "draft 62",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 5
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 62
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 62
+  },
+  {
+   "label": "draft 63",
+   "plot": {
+    "load": 8.14,
+    "dense": [
+     "EM_DASH"
+    ],
+    "words": 71
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 63
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 63
+  },
+  {
+   "label": "draft 64",
+   "plot": {
+    "load": 2.45,
+    "dense": [],
+    "words": 59
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 64
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 64
+  },
+  {
+   "label": "draft 65",
+   "plot": {
+    "load": 4.21,
+    "dense": [],
+    "words": 103
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 65
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 65
+  },
+  {
+   "label": "draft 66",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 5
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 66
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 66
+  },
+  {
+   "label": "draft 67",
+   "plot": {
+    "load": 3.44,
+    "dense": [],
+    "words": 42
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 67
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 67
+  },
+  {
+   "label": "draft 68",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 65
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 68
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 68
+  },
+  {
+   "label": "draft 69",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 22
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 69
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 69
+  },
+  {
+   "label": "draft 70",
+   "plot": {
+    "load": 5.22,
+    "dense": [
+     "EM_DASH"
+    ],
+    "words": 83
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 70
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 70
+  },
+  {
+   "label": "draft 71",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 4
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 71
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 71
+  },
+  {
+   "label": "draft 72",
+   "plot": {
+    "load": 4.13,
+    "dense": [
+     "ALTERNATIVE_FRAMING"
+    ],
+    "words": 70
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 72
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 72
+  },
+  {
+   "label": "draft 73",
+   "plot": {
+    "load": 6.28,
+    "dense": [],
+    "words": 23
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 73
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 73
+  },
+  {
+   "label": "draft 74",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 2
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 74
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 74
+  },
+  {
+   "label": "draft 75",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 51
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 75
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 75
+  },
+  {
+   "label": "draft 76",
+   "plot": {
+    "load": 2.8,
+    "dense": [
+     "EM_DASH"
+    ],
+    "words": 103
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 76
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 76
+  },
+  {
+   "label": "draft 77",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 111
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 77
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 77
+  },
+  {
+   "label": "draft 78",
+   "plot": {
+    "load": 1.34,
+    "dense": [],
+    "words": 108
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 78
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 78
+  },
+  {
+   "label": "draft 79",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 1
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 79
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 79
+  },
+  {
+   "label": "draft 80",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 6
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 80
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 80
+  },
+  {
+   "label": "draft 81",
+   "plot": {
+    "load": 4.81,
+    "dense": [],
+    "words": 90
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 81
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 81
+  },
+  {
+   "label": "draft 82",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 3
+   },
+   "sources": [
+    {
+     "report": "f5draft",
+     "table": "paragraphs",
+     "match": {
+      "index": 82
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "draft",
+   "index": 82
+  },
+  {
+   "label": "final 0",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 6
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 0
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 0
+  },
+  {
+   "label": "final 1",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 9
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 1
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 1
+  },
+  {
+   "label": "final 2",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 1
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 2
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 2
+  },
+  {
+   "label": "final 3",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 1
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 3
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 3
+  },
+  {
+   "label": "final 4",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 115
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 4
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 4
+  },
+  {
+   "label": "final 5",
+   "plot": {
+    "load": 3.07,
+    "dense": [
+     "OBJECT_RELATIVE"
+    ],
+    "words": 94
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 5
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 5
+  },
+  {
+   "label": "final 6",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 63
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 6
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 6
+  },
+  {
+   "label": "final 7",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 60
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 7
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 7
+  },
+  {
+   "label": "final 8",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 5
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 8
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 8
+  },
+  {
+   "label": "final 9",
+   "plot": {
+    "load": 2.16,
+    "dense": [],
+    "words": 67
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 9
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 9
+  },
+  {
+   "label": "final 10",
+   "plot": {
+    "load": 1.64,
+    "dense": [],
+    "words": 88
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 10
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 10
+  },
+  {
+   "label": "final 11",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 49
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 11
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 11
+  },
+  {
+   "label": "final 12",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 39
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 12
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 12
+  },
+  {
+   "label": "final 13",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 6
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 13
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 13
+  },
+  {
+   "label": "final 14",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 65
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 14
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 14
+  },
+  {
+   "label": "final 15",
+   "plot": {
+    "load": 1.39,
+    "dense": [],
+    "words": 104
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 15
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 15
+  },
+  {
+   "label": "final 16",
+   "plot": {
+    "load": 1.13,
+    "dense": [],
+    "words": 128
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 16
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 16
+  },
+  {
+   "label": "final 17",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 80
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 17
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 17
+  },
+  {
+   "label": "final 18",
+   "plot": {
+    "load": 1.66,
+    "dense": [],
+    "words": 87
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 18
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 18
+  },
+  {
+   "label": "final 19",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 4
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 19
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 19
+  },
+  {
+   "label": "final 20",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 14
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 20
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 20
+  },
+  {
+   "label": "final 21",
+   "plot": {
+    "load": 2.83,
+    "dense": [],
+    "words": 102
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 21
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 21
+  },
+  {
+   "label": "final 22",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 32
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 22
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 22
+  },
+  {
+   "label": "final 23",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 85
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 23
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 23
+  },
+  {
+   "label": "final 24",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 86
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 24
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 24
+  },
+  {
+   "label": "final 25",
+   "plot": {
+    "load": 4.31,
+    "dense": [],
+    "words": 67
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 25
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 25
+  },
+  {
+   "label": "final 26",
+   "plot": {
+    "load": 2.12,
+    "dense": [],
+    "words": 136
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 26
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 26
+  },
+  {
+   "label": "final 27",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 6
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 27
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 27
+  },
+  {
+   "label": "final 28",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 52
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 28
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 28
+  },
+  {
+   "label": "final 29",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 54
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 29
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 29
+  },
+  {
+   "label": "final 30",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 94
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 30
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 30
+  },
+  {
+   "label": "final 31",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 48
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 31
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 31
+  },
+  {
+   "label": "final 32",
+   "plot": {
+    "load": 4.29,
+    "dense": [],
+    "words": 101
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 32
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 32
+  },
+  {
+   "label": "final 33",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 45
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 33
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 33
+  },
+  {
+   "label": "final 34",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 6
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 34
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 34
+  },
+  {
+   "label": "final 35",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 31
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 35
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 35
+  },
+  {
+   "label": "final 36",
+   "plot": {
+    "load": 2.03,
+    "dense": [],
+    "words": 71
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 36
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 36
+  },
+  {
+   "label": "final 37",
+   "plot": {
+    "load": 5.1,
+    "dense": [],
+    "words": 85
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 37
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 37
+  },
+  {
+   "label": "final 38",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 21
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 38
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 38
+  },
+  {
+   "label": "final 39",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 69
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 39
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 39
+  },
+  {
+   "label": "final 40",
+   "plot": {
+    "load": 1.5,
+    "dense": [],
+    "words": 96
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 40
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 40
+  },
+  {
+   "label": "final 41",
+   "plot": {
+    "load": 2.58,
+    "dense": [],
+    "words": 56
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 41
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 41
+  },
+  {
+   "label": "final 42",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 20
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 42
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 42
+  },
+  {
+   "label": "final 43",
+   "plot": {
+    "load": 1.78,
+    "dense": [],
+    "words": 81
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 43
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 43
+  },
+  {
+   "label": "final 44",
+   "plot": {
+    "load": 1.59,
+    "dense": [],
+    "words": 91
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 44
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 44
+  },
+  {
+   "label": "final 45",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 2
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 45
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 45
+  },
+  {
+   "label": "final 46",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 25
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 46
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 46
+  },
+  {
+   "label": "final 47",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 106
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 47
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 47
+  },
+  {
+   "label": "final 48",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 115
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 48
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 48
+  },
+  {
+   "label": "final 49",
+   "plot": {
+    "load": 2.65,
+    "dense": [],
+    "words": 109
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 49
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 49
+  },
+  {
+   "label": "final 50",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 98
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 50
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 50
+  },
+  {
+   "label": "final 51",
+   "plot": {
+    "load": 2.83,
+    "dense": [],
+    "words": 102
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 51
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 51
+  },
+  {
+   "label": "final 52",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 4
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 52
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 52
+  },
+  {
+   "label": "final 53",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 21
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 53
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 53
+  },
+  {
+   "label": "final 54",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 90
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 54
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 54
+  },
+  {
+   "label": "final 55",
+   "plot": {
+    "load": 1.7,
+    "dense": [],
+    "words": 85
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 55
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 55
+  },
+  {
+   "label": "final 56",
+   "plot": {
+    "load": 3.67,
+    "dense": [],
+    "words": 118
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 56
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 56
+  },
+  {
+   "label": "final 57",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 91
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 57
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 57
+  },
+  {
+   "label": "final 58",
+   "plot": {
+    "load": 1.72,
+    "dense": [],
+    "words": 84
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 58
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 58
+  },
+  {
+   "label": "final 59",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 50
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 59
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 59
+  },
+  {
+   "label": "final 60",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 141
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 60
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 60
+  },
+  {
+   "label": "final 61",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 3
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 61
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 61
+  },
+  {
+   "label": "final 62",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 13
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 62
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 62
+  },
+  {
+   "label": "final 63",
+   "plot": {
+    "load": 1.17,
+    "dense": [],
+    "words": 123
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 63
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 63
+  },
+  {
+   "label": "final 64",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 38
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 64
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 64
+  },
+  {
+   "label": "final 65",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 2
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 65
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 65
+  },
+  {
+   "label": "final 66",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 42
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 66
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 66
+  },
+  {
+   "label": "final 67",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 3
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 67
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 67
+  },
+  {
+   "label": "final 68",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 82
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 68
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 68
+  },
+  {
+   "label": "final 69",
+   "plot": {
+    "load": 3.7,
+    "dense": [],
+    "words": 39
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 69
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 69
+  },
+  {
+   "label": "final 70",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 3
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 70
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 70
+  },
+  {
+   "label": "final 71",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 29
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 71
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 71
+  },
+  {
+   "label": "final 72",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 3
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 72
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 72
+  },
+  {
+   "label": "final 73",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 5
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 73
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 73
+  },
+  {
+   "label": "final 74",
+   "plot": {
+    "load": 1.98,
+    "dense": [],
+    "words": 73
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 74
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 74
+  },
+  {
+   "label": "final 75",
+   "plot": {
+    "load": 1.66,
+    "dense": [],
+    "words": 87
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 75
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 75
+  },
+  {
+   "label": "final 76",
+   "plot": {
+    "load": 2.83,
+    "dense": [],
+    "words": 102
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 76
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 76
+  },
+  {
+   "label": "final 77",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 5
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 77
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 77
+  },
+  {
+   "label": "final 78",
+   "plot": {
+    "load": 3.44,
+    "dense": [],
+    "words": 42
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 78
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 78
+  },
+  {
+   "label": "final 79",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 68
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 79
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 79
+  },
+  {
+   "label": "final 80",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 22
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 80
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 80
+  },
+  {
+   "label": "final 81",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 81
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 81
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 81
+  },
+  {
+   "label": "final 82",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 4
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 82
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 82
+  },
+  {
+   "label": "final 83",
+   "plot": {
+    "load": 2.12,
+    "dense": [],
+    "words": 68
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 83
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 83
+  },
+  {
+   "label": "final 84",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 22
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 84
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 84
+  },
+  {
+   "label": "final 85",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 5
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 85
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 85
+  },
+  {
+   "label": "final 86",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 25
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 86
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 86
+  },
+  {
+   "label": "final 87",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 25
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 87
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 87
+  },
+  {
+   "label": "final 88",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 2
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 88
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 88
+  },
+  {
+   "label": "final 89",
+   "plot": {
+    "load": 3.07,
+    "dense": [],
+    "words": 47
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 89
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 89
+  },
+  {
+   "label": "final 90",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 120
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 90
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 90
+  },
+  {
+   "label": "final 91",
+   "plot": {
+    "load": 4.51,
+    "dense": [],
+    "words": 32
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 91
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 91
+  },
+  {
+   "label": "final 92",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 97
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 92
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 92
+  },
+  {
+   "label": "final 93",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 1
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 93
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 93
+  },
+  {
+   "label": "final 94",
+   "plot": {
+    "load": 0.0,
+    "dense": [],
+    "words": 6
+   },
+   "sources": [
+    {
+     "report": "f5final",
+     "table": "paragraphs",
+     "match": {
+      "index": 94
+     },
+     "fields": {
+      "load": "load",
+      "dense": "dense",
+      "words": "words"
+     }
+    }
+   ],
+   "version": "final",
+   "index": 94
+  }
+ ],
+ "counts": {
+  "label": "counts",
+  "plot": {
+   "draft.paragraphs": 83,
+   "draft.dense": 10,
+   "final.paragraphs": 95,
+   "final.dense": 1
+  },
+  "sources": [
+   {
+    "report": "density",
+    "table": "H3: dense paragraphs, draft and final",
+    "match": {
+     "key": "BLOG_bpu_14_directed_validation.md|primary"
+    },
+    "fields": {
+     "draft.paragraphs": "draft.paragraphs",
+     "draft.dense": "draft.dense",
+     "final.paragraphs": "final.paragraphs",
+     "final.dense": "final.dense"
+    }
+   }
+  ]
+ }
+}

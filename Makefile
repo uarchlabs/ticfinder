@@ -32,3 +32,4 @@ regress:
 	python3 eval/llm_specs.py selftest
 	python3 eval/density.py selftest
 	python3 eval/mine.py selftest
+	python3 eval/figures.py selftest

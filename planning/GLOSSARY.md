@@ -48,6 +48,7 @@ meaning outside this project.
 | G2 | the log-likelihood ratio: a score for how surprising a count in one corpus is next to the count in another, given their sizes; larger means more unusual |
 | frequent-subtree mining | counting every small subtree in two corpora and listing the ones one side uses far more often, for a person to read |
 | surprisal | how unexpected a word is, given the words before it: the negative log of the probability a language model gives it; a high value marks where a reader is likely to slow down (Hale 2001, Levy 2008) |
+| TrueType, Type 3, CFF (PDF fonts) | ways a PDF carries a font. TrueType embeds the font itself, so text stays searchable and editable; Type 3 draws each letter as a small program, which some publishers reject; CFF is the outline format inside OpenType fonts such as Latin Modern |
 
 ## Table 2. Project terms: borrowed words with a ticfinder meaning, defined in CLAUDE.md or the roadmap
 
@@ -199,3 +200,5 @@ meaning outside this project.
 | vacuous prec* | a prec* of 1.00 that says nothing, because no finding could have been accepted: the waivers were written before the construction existed | TF-021 H4 |
 | whole-corpus LR | the LR over every document of the LLM corpus and the pool, as the headline figures were first measured; the held-out LR uses half of each | TF-022 |
 | development overlap | development findings (the ones a detector's guards were designed on) that sit in held-out documents; a held-out LR is less independent of the guard design the more there are | TF-022 |
+| plotted data file | the `.json` written beside each figure in `images/paper/`: every value the figure draws, with the report, table, row and field it came from | TF-023 |
+| printed match | how `figures.py check` compares a plotted value with its source: the two must print the same at the report's precision (2 decimals; counts, flags and yes or no exactly), and the source row must be a row of the markdown report | TF-023 |

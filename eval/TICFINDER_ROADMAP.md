@@ -391,7 +391,7 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11, 13 to 23 and 26. Step 13 was done in two halves:
+Done: steps 1 to 11, 13 to 23, 26 and 27. Step 13 was done in two halves:
 density as step 21 and subtree mining as step 22. Planned: steps 12, 24 and 25. The list stays in step
 order, so the numbers render as written.
 
@@ -761,6 +761,13 @@ not planned.
     report it. Debt row 11 (eval pins) applies. Done (TF-022): all
     three cleared the cut and hold on the held-out halves; see
     section 29.
+27. **Figures for the article** (TF-023, added 2026-12-03). One
+    script, `eval/figures.py`, draws six figures for the draft from the
+    committed reports, and one from a ticfinder run on two versions of
+    a `pacino` blog. A `check` subcommand compares every plotted value
+    with its report row. No detector, count or report changes. Done:
+    six figures in `images/paper/` as SVG, PNG and PDF, each matching
+    its sources; see section 30.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -4593,3 +4600,93 @@ to 14.28 by removing more pool findings than LLM findings.
 **Verdict.** H1 and H2 hold. The three headline overuse figures keep
 their signal on the held-out halves, with the zero form's pool side
 partly overlapping its guard-design documents.
+
+## 30. TF-023 results (2026-12-03)
+
+Step 27: figures for the article. ticfinder stayed at d0318ac
+(sha256 94304bee9367); no detector, pattern, level, fingerprint,
+waiver or report changed. matplotlib 3.10.7 is a new dependency of
+`eval/figures.py` only. `make regress` passed before and after, and
+now runs `python3 eval/figures.py selftest` (22 rows).
+
+### The figures
+
+Each figure is 3.5 inches wide and has no title. It is written to
+`images/paper/` as `.svg`, `.png` (300 dpi) and `.pdf`, with a `.json`
+of its plotted values and their sources. `images/paper/README.md`
+holds the proposed captions.
+
+| figure | shows | article | source |
+|---|---|---|---|
+| F1 | LR and interval of the 13 Table 1 rows, log scale, cuts at 1 and 3, flags by marker | 5.1 | `llm-lr-2026-12-03` |
+| F2 | whole-corpus and held-out LRs of the 3 C6 patterns and the 6 mined patterns | 5.1, 8.3 | `llm-lr-2026-12-03` |
+| F3 | arXiv ratios in abstracts and bodies, the 10 rows of "Abstract against body" | 5.2 | `arxiv-bodies-full-2026-11-30` |
+| F4 | LR against arXiv change for the Table 1 rows, both log scales | 5.2 | `llm-lr-2026-12-03` |
+| F5 | density heat strip of one blog, draft and published | 8.1 | two new ticfinder runs |
+| F6 | held-out ratio and arXiv change of the top 50 mined subtrees, the four chosen groups marked | 8.2 | `mine-2026-11-30` |
+
+F5 uses `BLOG_bpu_14_directed_validation.md`, whose dense paragraph
+count fell most of the seven harvested blogs: 10 of 83 paragraphs in
+the first commit (07b7d13) and 1 of 95 in the published version
+(`pacino` HEAD 1c9f772). The runs (`--density --json --no-waivers`,
+`en_core_web_md`) are under `private/tf023/` and give the same counts
+as `eval/density-2026-11-29.json`. The draft's dense paragraphs are 4
+for `ALTERNATIVE_FRAMING` and 6 for `EM_DASH`. The published version's
+one dense paragraph is for `OBJECT_RELATIVE`. Cells are shaded by tic load, capped at 6.
+
+Three source choices. `SEMICOLON_JOIN` has one pattern, so the report
+leaves `semicolon_join` out of "LRs: pattern", and F2 takes its
+whole-corpus LR from the construction row. The mine report has no
+plain reading of each subtree (the readings are in the uncommitted
+`private/tf020/review.md`), so F6 labels rows by subtree string. The
+report prints arXiv ratios only for replicated candidates, so F6 has
+no arXiv point for rank 36.
+
+### H1: plotted values match their reports
+
+Holds. `figures.py check` re-reads each value from its source row and
+compares the two as the report prints them: 2 decimals, and counts,
+flags and yes or no exactly. It also renders the source row as
+`eval/jsoncheck.py` does and confirms it is a row of the markdown
+report holding that value. All six figures give MATCH, 1,211 values
+in all. F4's arXiv values are also compared with the all-section rows
+of `arxiv-bodies-full-2026-11-30`, and F5's counts with the density
+report. A plotted value edited by hand (3.91 for 3.89) was caught.
+
+### H2: grayscale and single-column width
+
+Holds after four fixes. The script measures every text at 7 pt or
+more and every saved figure at 3.5 inches. The figures use black and
+grays only. Marker shape, solid or dashed lines, bold with an
+asterisk, outlines and gray bands carry every distinction. The
+grayscale copies were read at full size and at print size. Fixed
+before review: the `med` and `high` labels of F1 overlapped, the F2
+legend sat on data, F4 labels collided at the left edge, and the F6
+subtree strings took three quarters of the width in DejaVu Sans Mono.
+F6 labels are set in a narrow face, and its axes were widened for a
+held-out interval reaching 218.
+
+### PDF output
+
+Added at the user's request after the first review. The PDFs embed
+TrueType fonts (`pdf.fonttype` 42) and carry no creation date, and two
+draws give byte-identical files. On the first draw, F6 set its labels
+in Latin Modern Mono Light Cond. That is a CFF font, and it was
+embedded under a TrueType label that `pdffonts` reports as a mismatch.
+No narrow monospaced TrueType font is installed: DejaVu Sans Mono,
+Liberation Mono and Noto Sans Mono need 2.41 inches for the longest
+subtree string. F6 labels moved to Liberation Sans Narrow (1.71
+inches), which is TrueType and not monospaced. All six PDFs now embed
+only TrueType fonts.
+
+### Notes
+
+ticfinder on `images/paper/README.md` reads the root README's waiver
+file, which has the same base name, and lists its entries as stale.
+No waiver file was written. The captions were checked with
+`--no-waivers`. The 13 findings left there are literal lists, one
+comparison of two measured ratios, and universal claims checked
+against the data.
+
+**Verdict.** H1 and H2 hold. The figures are ready to place. None is
+in the article yet.
