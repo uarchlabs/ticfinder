@@ -47,6 +47,7 @@ meaning outside this project.
 | subtree | a few words of one sentence that hang together in the dependency parse: one word at the top and every other word attached to a word in the set |
 | G2 | the log-likelihood ratio: a score for how surprising a count in one corpus is next to the count in another, given their sizes; larger means more unusual |
 | frequent-subtree mining | counting every small subtree in two corpora and listing the ones one side uses far more often, for a person to read |
+| surprisal | how unexpected a word is, given the words before it: the negative log of the probability a language model gives it; a high value marks where a reader is likely to slow down (Hale 2001, Levy 2008) |
 
 ## Table 2. Project terms: borrowed words with a ticfinder meaning, defined in CLAUDE.md or the roadmap
 

@@ -140,11 +140,10 @@ python3 eval/harvest.py $PACINO --waiver-dir waivers --docs <blogs>   # see road
 
 ## Data handling
 
-- The author's pre-LLM specifications are private. They are in
-  `$WRITING_SAMPLES`, mixed in with the other non-LLM writing samples,
-  so treat every file there as private. Never copy them into this repo,
-  commit them, or quote them in notes or commit messages. Report
-  aggregates only.
+- Files under `$WRITING_SAMPLES/private` are private. Never copy them
+  into this repo, commit them, quote them, or name them in any
+  document, note or commit message. Report aggregates only. Every
+  other file in `$WRITING_SAMPLES` may be quoted.
 - arXiv full texts carry mixed licenses: use them for counts, don't
   commit them. Cache corpora outside the repo or under a git-ignored
   directory.
