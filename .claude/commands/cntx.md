@@ -48,11 +48,14 @@ These are the explicit steps, in order :
    followed by the usage from /context.
 5. Overwrite any previous context-report.md file.
 6. In the task file, between :: HEADER:START :: and :: HEADER:END ::,
-   replace the Value cell of exactly three rows and nothing else:
+   replace the Value cell of exactly four rows and nothing else:
      Run time    the active duration from step 3 only, the first
                  field, as 2h.15m.41s; not the wall time, the times or
                  the /run name that follow it
      Ctx %       the percentage from step 1, as 19%
+     Model       model and effort of the /run, as "claude-opus-5-5 medium",
+                 from the transcript's .message.model and
+                 .message.output_config.effort
      Resume sha  the session id, the file name of the transcript of
                  step 2 without .jsonl
    Keep each row's Field and Notes cells. If a row is missing, report
