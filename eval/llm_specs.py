@@ -16,6 +16,11 @@ TF-012).
                report. --report-only rebuilds the report from the stored
                table. --json PATH also writes every report row as JSON.
                --sample KEY prints random LLM-corpus findings (console only).
+               --report-only --table-sha SHA reads every table (pool,
+               author, arXiv pre bodies, LLM corpus) at the ticfinder
+               sha256 prefix SHA, as spec_baseline.py's option does
+               (TF-022), so a report can be built after a ticfinder change
+               that moves no count.
 
 The human side is pinned: the TF-021 spec and author tables in
 private/specs/ and the TF-021 arXiv full tables in private/arxiv/bodies/,
@@ -105,6 +110,7 @@ SPEC_JSON = AR.HERE / "spec-baseline-2026-11-30.json"     # TF-021
 ARXIV_JSON = AR.HERE / "arxiv-bodies-full-2026-11-30.json"
 FLAGGED = "CORRECTIVE_CONTRAST"   # 49% real in the pool (TF-010, TF-011)
 SMALL_N = 50
+TABLE_SHA = None   # TF-022: --table-sha; None reads the current ticfinder
 
 
 def pacino():
@@ -522,7 +528,7 @@ def boots():
     tables: the pool (seed 9009), arXiv (seed 8008) and the LLM corpus
     (seed 12012)."""
     SB.use_tables(str(POOL_TABLES), str(ARXIV_TABLES), ARXIV_SHA)
-    ver, _, _, by, author, arxiv_pre = SB.load_tables()
+    ver, _, _, by, author, arxiv_pre = SB.load_tables(pin=TABLE_SHA)
     groups = {**{s: by[s] for s in SB.SOURCES}, "arxiv": arxiv_pre,
               "author": author}
     MB = SB.MBoot(groups, DRAWS, POOL_SEED)
@@ -645,7 +651,18 @@ HELDOUT_ROWS = [
     ("construction", "PRONOUN_REFERENCE"),
     ("pattern", "PRONOUN_REFERENCE|closing_it"),
     ("pattern", "PRONOUN_REFERENCE|its_subject"),
+    # TF-022: the C6 rows; only the three patterns are tested
+    ("construction", "CORRECTIVE_CONTRAST"),
+    ("pattern", "CORRECTIVE_CONTRAST|cc_negated_apposition"),
+    ("pattern", "CORRECTIVE_CONTRAST|cc_parallel_sibling"),
+    ("construction", "OBJECT_RELATIVE"),
+    ("pattern", "OBJECT_RELATIVE|zero_object_relative"),
+    ("construction", "TRICOLON"),
 ]
+# TF-022: the rows H1 and H2 test, held-out against whole-corpus
+C6_ROWS = [("pattern", "CORRECTIVE_CONTRAST|cc_negated_apposition"),
+           ("pattern", "OBJECT_RELATIVE|zero_object_relative"),
+           ("pattern", "CORRECTIVE_CONTRAST|cc_parallel_sibling")]
 
 
 def heldout_rows(by, llm, AX):
@@ -846,13 +863,48 @@ def cmd_analyse(args):
               f"{r.get('band_c', 'too few'):>7}")
     for j in zt:
         print("  " + AB.zt_line(j))
-    print("\nTF-021 held-out rows (LR over the pool, set C band):")
+    print("\nTF-021 and TF-022 held-out rows (LR over the pool, set C "
+          "band):")
     for r in build_rows.heldout:
         print(f"  {r['key'][:52]:52s} LLM {r['llm']['n']:4d} pool "
               f"{r['pool']['n']:4d} LR {lr_cell(r):>22} "
               f"{r.get('band_c', 'too few'):>7}")
+    print("\nTF-022 held-out against whole-corpus LRs:")
+    for c in c6_compare(rows):
+        print(f"  {c['key'][:52]:52s} held-out {c['h_llm_n']}/{c['h_pool_n']}"
+              f" {c['h_lr']:>22}  whole {c['w_llm_n']}/{c['w_pool_n']} "
+              f"{c['w_lr']:>22}  {c['outcome']}")
     if args.report:
         write_report(args, ver, rows, nfiles, words, checks)
+
+
+def c6_compare(rows):
+    """TF-022: each C6 pattern's held-out row beside its whole-corpus row,
+    with the H1/H2 outcome: "too few" without MIN_N findings on both
+    held-out sides; otherwise "holds" when the held-out lower end is above
+    1 and the held-out point lies inside the whole-corpus interval, and
+    "fails" (with the reason) when not."""
+    whole = {(r["level"], r["key"]): r for r in rows}
+    held = {(r["level"], r["key"]): r for r in build_rows.heldout}
+    out = []
+    for lk in C6_ROWS:
+        h, w = held[lk], whole[lk]
+        if "lr" not in h:
+            oc = "too few"
+        else:
+            why = []
+            if not h["lr_ci"][0] > 1:
+                why.append("lower end not above 1")
+            if not w["lr_ci"][0] <= h["lr"] <= w["lr_ci"][1]:
+                why.append("outside the whole-corpus interval")
+            oc = "holds" if not why else "fails: " + "; ".join(why)
+        out.append({"level": lk[0], "key": lk[1], "h": h, "w": w,
+                    "h_llm_n": h["llm"]["n"], "h_pool_n": h["pool"]["n"],
+                    "w_llm_n": w["llm"]["n"], "w_pool_n": w["pool"]["n"],
+                    "h_lr": lr_cell(h) if "lr" in h else "too few",
+                    "w_lr": lr_cell(w), "outcome": oc,
+                    "flag": flag_of(w)})
+    return out
 
 
 def lr_cell(r, k="lr"):
@@ -1041,6 +1093,13 @@ def write_report(args, ver, rows, nfiles, words, checks):
     p(f"| ticfinder | `tools/ticfinder.py` at {ver['commit']} (sha256 "
       f"{ver['sha256']}); defaults: `en_core_web_md`, code masker on, "
       "`ticfinder-phrases.json` |")
+    if TABLE_SHA:
+        cur = AR.tf_version()
+        p(f"| tables | every count comes from the tables written at sha256 "
+          f"{ver['sha256']} (`--table-sha`, TF-022), read without a rerun. "
+          f"The current `tools/ticfinder.py` ({cur['commit']}, sha256 "
+          f"{cur['sha256']}) differs from it only in levels, which move no "
+          "count |")
     p(f"| human side | the tables the spec and arXiv reports pin "
       f"({SPEC_JSON.name}, {ARXIV_JSON.name}): the equal-weight pool of "
       "five sources (`private/specs/`), the author's 36 specification "
@@ -1236,12 +1295,15 @@ def write_report(args, ver, rows, nfiles, words, checks):
         p("")
     orc_report(p, J)
     heldout_report(p, J)
+    c6_report(p, J, rows)
     out_path.write_text("\n".join(L), encoding="utf-8")
     print(f"wrote {out_path}", file=sys.stderr)
     if args.json:
         AR.write_json(args.json, "llm-lr", ver, AB.sig4({
             "report": out_path.name, "min_n": MIN_N, "pool_used": SB.POOL,
             "corpus_pin": PIN, "analysed_as": ANALYSE_AS,
+            "table_sha256": TABLE_SHA or ver["sha256"],
+            "current_tf": AR.tf_version() if TABLE_SHA else None,
             "bootstrap": {"draws": DRAWS, "seed": LLM_SEED,
                           "pool_seed": POOL_SEED, "arxiv_seed": ARXIV_SEED,
                           "interval": "percentile 95%, nearest rank for "
@@ -1356,10 +1418,13 @@ def heldout_report(p, J):
     """TF-021: the held-out LRs of the mined constructions."""
     rows = build_rows.heldout
     h = rows[0]["halves"]
-    p("## Held-out LRs for the mined constructions")
+    p("## Held-out LRs")
     p("")
     p("TF-021 rows: the three constructions built from the TF-020 mined "
-      "groups and every pattern of each. The LR is the rate on the held-out "
+      "groups and every pattern of each. TF-022 rows: the C6 patterns "
+      "`cc_negated_apposition`, `cc_parallel_sibling` and "
+      "`zero_object_relative`, with `CORRECTIVE_CONTRAST`, "
+      "`OBJECT_RELATIVE` and `TRICOLON` as context. The LR is the rate on the held-out "
       "half of the LLM corpus over the equal-weight rate of the held-out "
       "halves of the five pool sources, split by `mine.split_of()` (seed "
       f"20020): {h['llm']} LLM files and "
@@ -1376,7 +1441,7 @@ def heldout_report(p, J):
     p("|---|---|---|---|---|---|---|---|---|")
     for r in rows:
         L_, P_ = r["llm"], r["pool"]
-        J.append({"table": "Held-out LRs for the mined constructions",
+        J.append({"table": "Held-out LRs",
                   "level": r["level"], "key": r["key"],
                   **AR.split_key(r["level"], r["key"]),
                   "llm": SB.jrate(L_["rate"], L_["ci"], n=L_["n"],
@@ -1396,6 +1461,53 @@ def heldout_report(p, J):
                   "band_c": r.get("band_c")})
         p(render_orc(J[-1]))
     p("")
+
+
+def c6_report(p, J, rows):
+    """TF-022: the C6 patterns, held-out beside whole-corpus."""
+    p("## Held-out against whole-corpus LRs")
+    p("")
+    p("TF-022 rows: each C6 pattern's held-out LR (table above) beside its "
+      "whole-corpus LR (Likelihood ratios table). A row is tested only with "
+      f"{MIN_N} findings on both held-out sides (`too few` otherwise). It "
+      "holds when the held-out interval's lower end is above 1 and the "
+      "held-out LR lies inside the whole-corpus interval. "
+      "`CORRECTIVE_CONTRAST` rows carry the precision flag: pool findings "
+      "read 49% real (TF-010, TF-011), so their LRs are biased low.")
+    p("")
+    p("| row | held-out LLM n | held-out pool n | held-out LR (95% CI) | "
+      "whole-corpus LLM n | whole-corpus pool n | whole-corpus LR (95% CI) "
+      "| outcome | flag |")
+    p("|---|---|---|---|---|---|---|---|---|")
+    for c in c6_compare(rows):
+        h, w = c["h"], c["w"]
+        J.append({"table": "Held-out against whole-corpus LRs",
+                  "level": c["level"], "key": c["key"],
+                  **AR.split_key(c["level"], c["key"]),
+                  "heldout": {"llm_n": h["llm"]["n"], "pool_n": h["pool"]["n"],
+                              "lr": AR.jnum(h.get("lr")),
+                              "lr_lo": AR.jnum(h["lr_ci"][0]) if "lr" in h
+                              else None,
+                              "lr_hi": AR.jnum(h["lr_ci"][1]) if "lr" in h
+                              else None},
+                  "whole": {"llm_n": w["llm"]["n"], "pool_n": w["pool"]["n"],
+                            "lr": AR.jnum(w["lr"]),
+                            "lr_lo": AR.jnum(w["lr_ci"][0]),
+                            "lr_hi": AR.jnum(w["lr_ci"][1])},
+                  "outcome": c["outcome"], "flag": c["flag"]})
+        p(render_c6(J[-1]))
+    p("")
+
+
+def render_c6(j):
+    """One TF-022 row; jsoncheck.py renders the same way."""
+    k = j["key"].replace("|", " / ")
+    h, w = j["heldout"], j["whole"]
+    hl = ("too few" if h["lr"] is None else
+          f"{fmtj(h['lr'])} ({fmtj(h['lr_lo'])} to {fmtj(h['lr_hi'])})")
+    wl = f"{fmtj(w['lr'])} ({fmtj(w['lr_lo'])} to {fmtj(w['lr_hi'])})"
+    return (f"| `{k}` | {h['llm_n']} | {h['pool_n']} | {hl} | {w['llm_n']} "
+            f"| {w['pool_n']} | {wl} | {j['outcome']} | {j['flag'] or '-'} |")
 
 
 def render_orc(j):
@@ -1446,8 +1558,16 @@ def main():
     a.add_argument("--labels", action="store_true",
                    help="the TRICOLON LR per label from the stored tables, "
                         "on the console; writes nothing (TF-013)")
+    a.add_argument("--table-sha", metavar="SHA",
+                   help="with --report-only: the ticfinder sha256 prefix "
+                        "the stored tables were written with (TF-022)")
     a.add_argument("-n", type=int, default=20)
     args = ap.parse_args()
+    if args.cmd == "analyse" and args.table_sha:
+        if not args.report_only:
+            sys.exit("--table-sha needs --report-only")
+        global TABLE_SHA
+        TABLE_SHA = args.table_sha
     if args.cmd != "selftest" and \
             not (AR.ROOT / ".gitignore").read_text().count("private/"):
         sys.exit("private/ is not in .gitignore; refusing to write there")

@@ -6,7 +6,7 @@
  FILE:    PROJECT_STATUS.md
  SOURCE:  various
  STATUS:  DRAFT
- UPDATED: 2026-11-30
+ UPDATED: 2026-12-03
  CONTACT: Jeff Nye
 ```
 
@@ -44,7 +44,7 @@ step 12.
 | 5   | density H1 on a thin base | TF-019 H1 holds (prec* 1.00 dense, 0.61 not dense, difference 0.39, 0.25 to 0.53), but only 25 accepted findings could be measured in the draft: 107 of 132 changed sentence after it. The dense side has 0 accepted, and about 10 would remove the difference. Recheck with the cut unchanged on blog labels harvested after TF-019, with step 12's new labels. Evidence: roadmap s.26. |
 | 6   | density rule kept in two places | The paragraph split, the Poisson tail and the dense rule are in `eval/density.py` (with its selftest) and again in `tools/ticfinder.py` for `--density`, to keep ticfinder one script. They agree on the 7 final blogs (TF-019 phase 3). A change to either needs the same change in the other and a rerun of that check. `density.py analyse` and `harvest` are pinned to 572d579f6330 and need `--any-version` at a later ticfinder. |
 | 9   | new constructions untested on the blogs | TF-021 H4 could not be tested: every waiver predates `SEMICOLON_JOIN`, `ABSOLUTE_QUANTIFIER` and `PRONOUN_REFERENCE`, so none of their findings can be accepted, and the editor never saw them (13 rewritten, 0 accepted, 124 open). Retest prec* against existing constructions on blogs edited with these reported, with step 12's labels. Roadmap step 25 (LAMP, Beemo) can give first editor-side numbers before then. Evidence: roadmap s.28. |
-| 12  | `zero_object_relative` misses | Missed: "the constructions this paper measures" (`md` tags `measures`, `counts` as nouns) and "the constructions we measure" (cause unknown). Also missed: "the LLM-drafted specifications we measured use ...". Related, not a construction yet: a delayed comparison noun, "apposition occurs 19.57 times and the zero object relative 14.32 times as often per word as in human specifications", rejected by the editor. Both written by Claude while editing the article. Also missed on 2026-12-03, in article drafts: "the grammatical constructions a text contains", "several of the constructions ticfinder measures", "a register these studies do not cover". Add test rows first. Found 2026-12-02. |
+| 12  | `zero_object_relative` misses | Missed: "the constructions this paper measures" (`md` tags `measures`, `counts` as nouns). Also missed on 2026-12-03, in article drafts: "the grammatical constructions a text contains", "several of the constructions ticfinder measures", "a register these studies do not cover". Not misses: "the constructions we measure" and "the LLM-drafted specifications we measured" have a pronoun subject, which `OBJECT_RELATIVE` skips by design (README). Related, not a construction yet: a delayed comparison noun, "apposition occurs 19.57 times and the zero object relative 14.32 times as often per word as in human specifications", rejected by the editor and written by Claude. Add test rows first. Found 2026-12-02. |
 
 ---
 
@@ -57,7 +57,7 @@ Possible work, not planned. The roadmap is done except step 12
 |-----|------------------------|-------------------------------------------------------|
 | 8   | stacked clauses not yet a construction | The fourth TF-020 group (ranks 3, 32, 39, 41, 50): a clause the parser hangs as a complement of the next one with no linking word, and a colon in mid-sentence before the full stop. Held-out 4.02 to 6.15, arXiv 1.24 to 2.02 (roadmap s.27). Needs test rows first, a construction id and patterns, an H1 to H5 check as TF-021 did, and an LR against the pool before any level. |
 | 10  | `semicolon_join` shape reading short | After its guards, about 13 of 16 LLM-corpus findings and 16 of 18 pool findings have the defined shape, under the 18 of 20 bar; the guard kept 13 of 15 real LLM findings (87%) and 29 of 31 overall. Left failures: `though` inside a clause, numbered series written as clauses, lists in brackets. Fix with test rows first and a fresh draw. The level is `high` from its held-out LR. Evidence: roadmap s.28. |
-| 11  | eval pins behind ticfinder | `spec_baseline.py` and `llm_specs.py` pin the d35bdf75e9fe tables (TF-021 phase 2); setting levels moved ticfinder to 94304bee9367, so a report rebuild at the new sha256 needs the next rerun. Confidence does not change counts. `eval/mine.py count` stays pinned to b52f0200c5c9 (from row 7) and needs `--any-version` at a later ticfinder. |
+| 11  | eval pins behind ticfinder | `spec_baseline.py` and `llm_specs.py` pin the d35bdf75e9fe tables (TF-021 phase 2); setting levels moved ticfinder to 94304bee9367, so a report rebuild at the new sha256 needs the next rerun. Confidence does not change counts. `eval/mine.py count` stays pinned to b52f0200c5c9 (from row 7) and needs `--any-version` at a later ticfinder. TF-022 added `llm_specs.py analyse --report-only --table-sha SHA`, which reads every table at a pinned sha256; the 2026-12-03 LLM report was built with `--table-sha d35bdf75e9fe`, and its C6 whole-corpus rows equal the 2026-11-30 report. The row stays open until the next rerun. |
 
 ---
 

@@ -71,7 +71,7 @@ meaning outside this project.
 | waiver, stale waiver | a fingerprint the editor marked as acceptable; stale when no current finding matches it | a detector fix can make a waiver stale without invalidating it; `--prune-stale` removes it |
 | all sections, body sections | in TF-005, all four section types together, against the `body` section type alone | the TF-005 `HOLLOW_BOOSTER` ratio 3.31 is body sections; all sections give 2.98 |
 
-## Table 3. Terms from TF-003 to TF-021 with no outside standing
+## Table 3. Terms from TF-003 to TF-022 with no outside standing
 
 | term | meaning | where |
 |---|---|---|
@@ -197,3 +197,5 @@ meaning outside this project.
 | linking word (semicolon) | a word or phrase at the start of the second clause, such as `so`, `but`, `however` or `as a result`, that says how the two clauses relate; `semicolon_join` skips a join that has one | TF-021 |
 | held-out LR | the LR on the halves of the LLM corpus and the pool that the miner never ranked, with the TF-020 split; the guard against the ranking having picked lucky shapes | TF-021 H2 |
 | vacuous prec* | a prec* of 1.00 that says nothing, because no finding could have been accepted: the waivers were written before the construction existed | TF-021 H4 |
+| whole-corpus LR | the LR over every document of the LLM corpus and the pool, as the headline figures were first measured; the held-out LR uses half of each | TF-022 |
+| development overlap | development findings (the ones a detector's guards were designed on) that sit in held-out documents; a held-out LR is less independent of the guard design the more there are | TF-022 |

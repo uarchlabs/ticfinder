@@ -15,7 +15,8 @@ TF-008 full run), "spec-baseline" (TF-009), "llm-lr" (TF-012),
 "density" (TF-019) and "mine" (TF-020) kinds,
 and in any of them the TF-015 rows: the zero to `that` ratio, its ratio
 of ratios, and the LR rows for object relatives and light verbs, and
-the TF-021 held-out LR rows, which render the same way. The
+the TF-021 held-out LR rows, which render the same way, and the
+TF-022 held-out against whole-corpus rows. The
 harvest summary has a different row shape and is not covered.
 """
 import json
@@ -124,6 +125,16 @@ def render_orc_llm(r):
             f"{r['interval'] or '-'} | {ax} | {r['band_c'] or '-'} |")
 
 
+def render_c6(r):
+    """TF-022: a C6 pattern's held-out LR beside its whole-corpus LR."""
+    h, w = r["heldout"], r["whole"]
+    hl = "too few" if h["lr"] is None else ci(h["lr"], h["lr_lo"], h["lr_hi"])
+    return (f"| `{key(r)}` | {h['llm_n']} | {h['pool_n']} | {hl} | "
+            f"{w['llm_n']} | {w['pool_n']} | "
+            f"{ci(w['lr'], w['lr_lo'], w['lr_hi'])} | {r['outcome']} | "
+            f"{r['flag'] or '-'} |")
+
+
 READINGS = ("primary", "p05", "window3", "all")
 
 
@@ -204,8 +215,11 @@ def render(kind, r, j=None):
     if t.startswith("Zero to that ratio"):
         return render_zt(r)
     if t in ("Object relatives and light verbs: LRs",
-             "Held-out LRs for the mined constructions"):   # TF-021
+             "Held-out LRs for the mined constructions",   # TF-021
+             "Held-out LRs"):                              # TF-022
         return render_orc_llm(r)
+    if t == "Held-out against whole-corpus LRs":           # TF-022
+        return render_c6(r)
     if kind == "llm-lr":
         return render_llm(r, j["bands"])
     if kind == "spec-baseline":

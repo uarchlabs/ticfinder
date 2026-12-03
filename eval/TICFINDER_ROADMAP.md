@@ -391,8 +391,8 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11 and 13 to 23. Step 13 was done in two halves:
-density as step 21 and subtree mining as step 22. Planned: steps 12, 24, 25 and 26. The list stays in step
+Done: steps 1 to 11, 13 to 23 and 26. Step 13 was done in two halves:
+density as step 21 and subtree mining as step 22. Planned: steps 12, 24 and 25. The list stays in step
 order, so the numbers render as written.
 
 The roadmap is done except step 12 (2026-11-30). Step 12 waits on
@@ -758,7 +758,9 @@ not planned.
     cut. Report the others as too few, with the whole-corpus figures
     and the TF-016 guard change (zero form 8.70 to 14.28). Check how
     many TF-016 development findings fall in held-out documents and
-    report it. Debt row 11 (eval pins) applies.
+    report it. Debt row 11 (eval pins) applies. Done (TF-022): all
+    three cleared the cut and hold on the held-out halves; see
+    section 29.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -4520,3 +4522,74 @@ the blogs are edited with these constructions reported. The mined
 groups keep their signal as detectors: each overuse replicates on
 documents the miner never ranked and rose in published papers.
 Stacked clauses are left for a later task.
+
+## 29. TF-022 results (2026-12-03)
+
+Step 26: the C6 rows on the TF-021 held-out halves. No detector,
+pattern, level, waiver or table changed, and nothing was rerun. The
+report is `eval/llm-lr-2026-12-03`, `.md` and `.json`.
+
+### Tables
+
+`llm_specs.py analyse` reads the pool at the current ticfinder sha256
+(94304bee9367). Every pinned table holds d35bdf75e9fe rows, so it
+could not run. A pool rerun was out of scope. The user chose a
+`--table-sha SHA` option for `llm_specs.py analyse`, as in
+`spec_baseline.py`: with `--report-only` it reads the pool, the
+author's specs, the arXiv bodies and the LLM corpus at that sha256.
+The two versions differ only in levels, which move no count. The
+report's setup table says its counts come from the d35bdf75e9fe tables.
+
+The live TF-021 tables had no checksum files (the `*-tf021` files
+cover the TF-018 snapshots, and all verify). They were checked through
+the pin checks (52 of 52 pool rows, 57 of 57 arXiv rows) and the
+sha256 field of each row. `private/tables-tf022.sha256sums.txt` now
+covers them. `make regress` passed before any change.
+
+**Whole-corpus check.** The nine whole-corpus rows of the three
+patterns are byte-identical to `eval/llm-lr-2026-11-30.md`. The only
+other changes in the report are the date, the setup row, the new
+sections and the "current level" column of the band table, which now
+shows the levels set in TF-021 phase 3. `jsoncheck.py` gives MATCH on
+the new report (102 rows) and still on the 2026-11-30 report (93).
+
+### H1 and H2
+
+Held-out halves: 35 LLM files and 299 pool documents, bootstrap seed
+20020, 2,000 draws, 20 findings on both sides for an LR.
+
+| pattern | held-out n (LLM / pool) | held-out LR (95% CI) | whole-corpus n | whole-corpus LR (95% CI) |
+|---|---|---|---|---|
+| `cc_negated_apposition` | 107 / 71 | 16.58 (10.99 to 24.91) | 213 / 132 | 19.57 (14.68 to 26.18) |
+| `zero_object_relative` | 24 / 21 | 14.22 (5.88 to 34.37) | 37 / 32 | 14.32 (7.43 to 27.90) |
+| `cc_parallel_sibling` | 21 / 25 | 6.66 (3.39 to 13.94) | 41 / 37 | 9.84 (5.78 to 17.05) |
+
+H1 holds: `cc_negated_apposition` has a lower end above 1 and its
+held-out LR lies inside the whole-corpus interval. H2 holds for both
+other patterns. The roadmap expected them to fall under the cut; the
+split does not halve the findings evenly, and each cleared 20 by one
+to five findings, so their intervals are wide. The two corrective
+contrast rows carry the precision flag (pool findings read 49% real),
+so their LRs are biased low. Both held-out LRs sit below the
+whole-corpus ones. Context rows: `CORRECTIVE_CONTRAST` 5.80 (4.26 to
+7.89), `OBJECT_RELATIVE` 8.08 (3.66 to 15.13), `TRICOLON` 1.89 (1.65
+to 2.13). The new report section also lists the whole-corpus LR beside
+each held-out LR.
+
+### Development overlap
+
+| set | patterns | in held-out documents | outside the split |
+|---|---|---|---|
+| TF-016 development (guard design) | `zero_object_relative` | pool 10 of 20 findings (9 of 19 documents: PEPs 5, IETF 3, Rust 2); LLM none in the set | arXiv 40, blogs 20 |
+| TF-009 pool reading (precision) | `cc_negated_apposition`, `cc_parallel_sibling` | 3 of 8 and 1 of 2 | none |
+| TF-018 variant draw (no code written) | `zero_object_relative` | pool 2 of 3 candidates; the 1 LLM candidate is in the discovery half | arXiv, blogs |
+
+The TF-012 LLM sanity reading recorded counts only, with no document
+ids. Half of the zero form's guard-design pool findings sit in
+held-out documents, so its held-out pool side is not fully independent
+of that design. The TF-016 guards raised its whole-corpus LR from 8.70
+to 14.28 by removing more pool findings than LLM findings.
+
+**Verdict.** H1 and H2 hold. The three headline overuse figures keep
+their signal on the held-out halves, with the zero form's pool side
+partly overlapping its guard-design documents.
