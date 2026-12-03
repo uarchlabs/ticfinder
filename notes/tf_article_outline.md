@@ -20,7 +20,8 @@ can be written.
   layout in comparable arXiv papers.
 - **Headline claims:** C6 and C14 as reworded below. C1, C5, C8 and
   C9 support them. C10 is a secondary finding. C17 is an open question
-  in the discussion unless step 12 gives a positive result.
+  in Section 9 unless step 12 gives a positive result (placed there
+  2026-12-03; the outline has no separate discussion section).
 - **Quoting the author's writing:** every file in `$WRITING_SAMPLES`
   may be quoted except those under `$WRITING_SAMPLES/private`, which
   are never quoted or named (CLAUDE.md, Data handling).
@@ -139,8 +140,14 @@ AI-text detection.
 8. **Beyond single findings.** Density against a Poisson null, and
    subtree mining that finds overused grammar without a hand-written
    rule, including what it cannot find.
-9. **Limitations.** One LLM corpus, one editor, one register, parse
-   errors, and correlation in the arXiv comparison.
+9. **Discussion and future work** (restructured from Limitations,
+   2026-12-03). 9.1 what was measured: one register, one LLM corpus
+   under its project's rules, one editor, parse errors, correlation in
+   the arXiv comparison, stated once and without apology. 9.2 frequency
+   and judgment: C10, licensing (C17) as an open question, the null
+   results (C16) that Section 4.5 points to, density as a stand-in for
+   judgment. 9.3 future work: other models and writers (step 24),
+   other editors (steps 12 and 25), stacked clauses, a `trf` option.
 10. **Conclusion and availability.** What is released (code, scripts,
     reports) and what cannot be (private specs, licensed full texts).
 
@@ -159,15 +166,15 @@ more work is needed first (see the gaps list).
 | C5 | Register matters: a human baseline must come from the same kind of writing. | Against arXiv pre-window bodies, 21 of 26 rows differ from the spec pool. | roadmap s.16 | ready |
 | C6 | LLM-drafted specs overuse specific constructions by large, measurable factors. | LR over the equal-weight pool: `cc_negated_apposition` 19.57 (14.68 to 26.18), `zero_object_relative` 14.32 (7.43 to 27.90), `cc_parallel_sibling` 9.84 (5.78 to 17.05), `TRICOLON` 2.03 (1.84 to 2.25). | `eval/llm-lr-2026-11-29.md`, `eval/llm-lr-2026-12-03.md`, roadmap s.29 | qualify: one LLM corpus, 70 `pacino` files, shaped by its generation rules (see G1). Held-out rerun (TF-022, step 26) holds: `cc_negated_apposition` 16.58 (10.99 to 24.91), `zero_object_relative` 14.22 (5.88 to 34.37), `cc_parallel_sibling` 6.66 (3.39 to 13.94), on 35 LLM files and 299 pool documents. The zero form's held-out pool side partly overlaps its guard-design documents (10 of 20 TF-016 development findings) |
 | C7 | Some constructions run below the human rate in LLM specs. | `PARTICIPIAL_TAIL` 0.54, `ABSTRACT_ADVERB` 0.45, `LLM_DICTION` 0.37; `EM_DASH` absent. | `eval/llm-lr-2026-11-29.md`, roadmap s.19 | not yet: likely an effect of the corpus's generation rules, which forbid some forms (G1) |
-| C8 | Human-authored papers changed after LLMs arrived. | `cs.AR` abstracts: `PARTICIPIAL_TAIL` 3.1x, `rather than` 3.8x, `TRICOLON` 1.4x. Bodies: zero to `that` relative ratio rose 1.59x (1.12 to 2.27). | roadmap s.11, s.15, s.22 | qualify: correlation in time; other trends in the field could explain part of it |
-| C9 | The overuse reaches paper bodies and is not confined to abstracts. | For 5 of 7 constructions the body ratio lies inside the abstract interval; full run of 1,556 papers agrees with the pilot. | roadmap s.12, s.15 | ready |
+| C8 | Human-authored papers changed after LLMs arrived. | `cs.AR` abstracts of the 778 papers per window: `PARTICIPIAL_TAIL` 2.83x (2.47 to 3.28), `rather than` 2.90x (1.54 to 6.48), `TRICOLON` 1.44x (1.29 to 1.61). The TF-004 figures from all 955 and 2,627 abstracts (3.1x, 3.8x, 1.4x) were measured before TF-006 to TF-016 and are superseded. All sections: zero to `that` relative ratio rose 3.73x (2.19 to 6.16); bodies only 3.42x (1.90 to 6.05). Before the TF-016 guards it read 1.59x (1.12 to 2.27), mostly parser errors in both windows (Section 7.2). | roadmap s.11, s.15, s.22, s.23; `eval/arxiv-bodies-full-2026-11-30.md` | qualify: correlation in time; other trends in the field could explain part of it |
+| C9 | The overuse reaches paper bodies and is not confined to abstracts. | Full run of 1,556 papers at the current ticfinder: for 8 of 10 constructions the body ratio lies inside the abstract interval; the two exceptions, `PARTICIPIAL_TAIL` (3.55 against 2.83) and `ABSTRACT_ADVERB` (1.64 against 1.19), rose more in bodies. The TF-005 pilot gave 5 of 7. | roadmap s.12, s.15; `eval/arxiv-bodies-full-2026-11-30.md` (Abstract against body) | ready |
 | C10 | A construction can be frequent in LLM text and still be accepted by an editor. | `cc_negated_apposition` has the largest LR but 0 rewritten and 8 accepted in the baseline harvest; `TRICOLON` LR about 2 with prec* 0.17. | roadmap s.4, s.20, `eval/llm-lr-2026-11-29.md` | qualify: small label counts; worth a section of its own. Body only, not in the abstracts (2026-12-02). Roadmap step 25 adds labels from other editors (LAMP, Beemo). |
 | C11 | Pattern rules written from LLM text fire on ordinary human prose, and measured guards fix much of it. | `CORRECTIVE_CONTRAST` read 49% real in the pool against 19 of 20 in the LLM corpus; zero-form guards raised pool real findings from 9 of 20 to 15 of 20. | roadmap s.17, s.19, s.23 | ready |
 | C12 | A parser choice trades precision for speed in a measurable way, and the trade depends on the corpus. | Human text: `trf` keeps 20 of 21 real zero-form findings against 16 for `md`, and drops 55 of 56 not real. LLM corpus: `trf` keeps only 29 of 36 real findings (81%), against 22 for plain `md` and 35 for `md` with the six guards. `trf` costs about 20 times as much per sentence. | roadmap s.23 | ready; report both corpora |
 | C13 | Clusters of one construction are a stronger signal than single findings. | Under a Poisson null at the pool rate: 0.81% of pool paragraphs dense against 1.92% of LLM paragraphs; in blog drafts prec* 1.00 in dense paragraphs against 0.61 elsewhere. | roadmap s.26 | not yet: rests on 25 accepted findings (G2) |
 | C14 | Mining dependency subtrees finds overused constructions without hand-written rules, and the constructions it finds hold up as detectors. | Mining: 49 of the top 50 replicate on held-out documents, 37 of those rose in arXiv, 37 are not the author's domain register. Detectors (TF-021): six mined patterns have held-out LRs of 6.42 to 11.31 (lower ends 4.28 to 8.15) and rose 1.31 to 3.05 times in arXiv bodies. `closing_it` has too few findings to measure. | roadmap s.27, s.28, `eval/mine-2026-11-30.md`, `eval/llm-lr-2026-11-30.md` | qualify: no editor labels yet (step 12); one LLM corpus (G1); the limit in C15 goes with it |
 | C15 | Subtree mining cannot find a construction defined by a missing word. | The zero object relative's shape ranks 648; only 6% of its occurrences are zero forms. | roadmap s.27 | ready, as a stated limit |
-| C16 | Recording null results changed what the tool does. | Referent-score licensing for `TRICOLON`, concessive cues, a lemma list, and `as_parenthetical` were tested and kept out of the code. | roadmap s.10, s.14, s.18, s.24 | ready |
+| C16 | Recording null results changed what the tool does. | Six null results: the first licensing test (content-word recurrence), referent-score licensing for `TRICOLON`, the `PARTICIPIAL_TAIL` lemma list, concessive cues for `cc_coordinated`, `as_parenthetical` (built, then removed when it found nothing in the corpora), and the TF-002 code masker's effect on blog prec* (no change, since it blanked nothing in the 7 blogs; the masker stayed for the spec corpora). The first five were kept out of the code or removed. | roadmap s.4, s.9, s.10, s.14, s.18, s.23 | ready |
 | C17 | A construction is a tic only when nothing in its context licenses it, and that can be measured. | The roadmap's founding idea (s.1). The first licensing test was null; the rest are planned (step 12). | roadmap s.1, s.10 | not yet: no positive result (G4) |
 | C18 | The overused constructions add to the reader's cognitive load and impede comprehension. | Psycholinguistics of object relatives and surprisal (Hale 2001, Levy 2008); real examples from the `pacino` corpus. | `notes/ticfinder-orc-context.md` references | argued, not measured: stated as "we argue" in the abstract; supported by citation and examples |
 | C19 | A construction generalizes over surface wording, so one syntactic pattern covers many wordings that fixed strings miss. | 25 constructions; 28 syntactic patterns and 163 lexical patterns; the corrective contrast covers "X, not Y", "not X but Y" and "It isn't X. It's Y." | `tools/ticfinder.py`, `tools/ticfinder-phrases.json` | ready; recount before submission |
@@ -189,7 +196,10 @@ more work is needed first (see the gaps list).
 - Files under `$WRITING_SAMPLES/private` appear as aggregates only:
   no examples, no per-file figures, no file names. Every other file in
   `$WRITING_SAMPLES` may be quoted (decided 2026-12-01).
-- arXiv full texts appear as counts only. (FIXME is this necessary ? )
+- arXiv full texts stay out of the repository and are never
+  redistributed. The paper may quote a short sentence with a citation
+  as an example of a parser or detector error, never as an example of
+  an LLM habit (decided 2026-12-03; CLAUDE.md, Data handling).
 - Example sentences are real and quotable by default, mostly from the
   `pacino` corpus; synthetic ones, written like the test rows in
   `tools/tests.py`, only where no real sentence fits (decided

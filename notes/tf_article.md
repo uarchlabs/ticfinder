@@ -79,7 +79,7 @@ negated appositions ("..., not the stored ones") occur at 19.6 times the
 human rate, zero object relatives ("the entry the fetch port reads") at 14.3
 times, and parallel corrective contrasts ("The fault fields are per slot, not per
 block.") at 9.8 times. In arXiv papers, the ratio of zero to "that" object relative
-clauses rose by a factor of 1.59 after LLMs became publicly available. Six mined
+clauses rose by a factor of 3.7 after LLMs became publicly available. Six mined
 patterns, including semicolon clause joins ("They define the limits; they are not
 table specific."), occur at 6.4 to 11.3 times the human rate on previously unseen
 documents, and the frequency of all six increased in arXiv papers. 
@@ -174,7 +174,7 @@ This paper makes the following contributions:
 The remainder of the paper is organized as follows. Section 2 presents
 background and theory. Sections 3 and 4 describe the design and the
 measurement method. Sections 5 through 8 report results, Section 9 discusses
-limitations, and Section 10 concludes.
+the results and future work, and Section 10 concludes.
 
 ## 2. Background and theory
 
@@ -193,8 +193,8 @@ The first, "the entry the fetch port reads", is an object relative clause from
 which the relativizer "that" has been omitted. We call this construction a
 zero object relative. The second, "not the stored ones", is a negated noun
 phrase in apposition, which we call a negated apposition. It corrects the
-preceding noun phrase and is one of five forms of what we call the corrective
-contrast (Section 3). Both constructions are grammatical English, and both
+preceding noun phrase and is one of four corrective forms of what we call the
+corrective contrast (Section 3). Both constructions are grammatical English, and both
 occur in human writing. Relative to human specifications of the same register,
 the LLM-drafted specifications in our corpus use the negated apposition 19.6
 times as often per word, and the zero object relative 14.3 times as often
@@ -276,73 +276,913 @@ whereas Defactify [21] spans many generators. RAID and M4 include scientific
 abstracts, the closest of these sources to the register studied here, and
 are planned as a further test of ticfinder (Section 9).
 
-For each detector, the output is a judgment of authorship, for a document, a
-sentence or a token. ticfinder starts from the same observation, that LLM text
-differs measurably from human text, and asks a practical question for an
-editor: which constructions in a text occur far more often than in human writing of
-the same register, and where. GLTR is the nearest precedent: it also shows a
-reader where a model's habits appear, but token by token.
+In each case, the detector's output is a judgment of authorship, whether for a
+document, a sentence or a token. ticfinder starts from the same observation,
+that LLM text differs measurably from human text, but asks a practical question
+on behalf of an editor: which constructions in a text occur substantially more
+often than in human writing of the same register, and where they occur. GLTR is
+the nearest precedent; it also shows a reader where a model's habits appear,
+but token by token, whereas ticfinder does so construction by construction.
 Studies that compare the rates of grammatical constructions are discussed in
 Section 2.5.
 
 ### 2.4 Prose linters for LLM habits
 
-A second line of work targets LLM habits directly, as style rules for the Vale
-prose linter. The largest rule set we found, vale-ai-tells [22], consists
-mostly of word lists and regular expressions. Of its 170 rules, 146 are existence rules,
-and the sequence rules match part-of-speech tags. The documentation states that
-it "catches lexical and phrasal patterns" and that some patterns "need analysis
-beyond Vale's token-matching capabilities". The deslop rule set [23] takes the
-same approach.
+A second line of work addresses LLM habits directly, in the form of style rules
+for the Vale prose linter. The largest such rule set we identified,
+vale-ai-tells [22], consists primarily of word lists and regular expressions:
+of its 170 rules, 146 are existence rules, and its sequence rules match
+part-of-speech tags. Its documentation states that it "catches lexical and
+phrasal patterns" and that some patterns "need analysis beyond Vale's
+token-matching capabilities". The deslop rule set [23] adopts the same
+approach.
 
-These rule sets name several constructions that ticfinder also measures.
-deslop has rules for antithetical pairs ("It's not X. It's Y."), borrowed
-rigour, hedge cascades, hollow closers and em-dash overuse, and a second
-vale-ai-tells package [24] flags triads of abstract nouns. Several rule sets,
-written by different authors, flag the same habits. ticfinder's lexical
-constructions work the same way. String matching cannot detect a construction
-defined by dependency structure or by a missing word, such as the zero object
-relative, and these rule sets report the presence of a pattern without a rate
-or a human baseline.
+These rule sets name several constructions that ticfinder also measures. deslop
+includes rules for antithetical pairs ("It's not X. It's Y."), borrowed rigor,
+hedge cascades, hollow closers and em-dash overuse, and a second vale-ai-tells
+package [24] flags triads of abstract nouns. That several rule sets, written by
+different authors, flag the same habits suggests that these habits are widely
+recognized. ticfinder's lexical constructions operate in the same manner as
+these rules. String matching, however, cannot detect a construction defined by
+dependency structure or by the absence of a word, such as the zero object
+relative. Moreover, these rule sets report the presence of a pattern without a
+rate or a human baseline.
 
 ### 2.5 Linguistic studies of LLM style
 
-Reinhart et al. [25] compared human text with continuations generated by GPT-4o
-and Llama 3 models. They counted Biber's 66 grammatical features from a
-dependency parse. Instruction-tuned models departed much further from human
-rates than base models. GPT-4o used present participial clauses at 5.3 times
-the human rate and nominalizations at 2.1 times, and classifiers separated
-human from model text with 93 to 98 percent accuracy. Their registers include
-news, academic articles, fiction, blogs and spoken text, and exclude technical
-specifications. Their unit is a chunk of about 500 words, and the feature set
-lacks features for the zero object relative, the corrective contrast and the
-semicolon.
 
-Muñoz-Ortiz et al. [32] parsed New York Times articles and text from six open
-models with dependency and constituency parsers, and compared the two.
-Relative clauses were slightly more frequent in model text, at 1.26 to 1.38
-percent of words against 1.22 percent, and appositions less frequent, at 0.85
-to 1.07 percent against 1.19 percent. Their units are parser labels: they do not separate relatives
-with and without "that", or a negated apposition from other appositions.
+Reinhart et al. [25] compared human-written text with continuations generated
+by GPT-4o and Llama 3 models, counting Biber's 66 grammatical features from a
+dependency parse. Instruction-tuned models departed substantially further from
+human rates than base models did. GPT-4o used present participial clauses at
+5.3 times the human rate and nominalizations at 2.1 times the human rate, and
+classifiers distinguished human from model text with 93 to 98 percent accuracy.
+The registers studied include news, academic articles, fiction, blogs and
+spoken text, but not technical specifications. The unit of analysis is a chunk
+of approximately 500 words, and the feature set contains no features for the
+zero object relative, the corrective contrast or the semicolon clause join.
+
+Muñoz-Ortiz et al. [32] compared New York Times articles with news text
+generated by six open models, parsing both with dependency and constituency
+parsers.  Relative clauses were slightly more frequent in model text, at 1.26
+to 1.38 percent of words compared with 1.22 percent, whereas appositions were
+less frequent, at 0.85 to 1.07 percent compared with 1.19 percent. Their units
+of analysis are parser labels; consequently, they distinguish neither relative
+clauses with and without "that" nor negated appositions from other appositions.
 
 Two contrasts with the present work are instructive. Reinhart et al.'s
-instruction-tuned models under-use negation overall, at 36 to 80 percent of
-the human rate, and Muñoz-Ortiz et al.'s models use appositions less often
-than humans in news text [32]. In the specifications we measured, the negated
-apposition, which is both a negation and an apposition, appears at 19.6 times
-the human rate. The registers differ, but the pattern shows why constructions need to be counted individually: a broad
-feature can fall while a construction within it rises.
+instruction-tuned models underuse negation overall, at 36 to 80 percent of the
+human rate, and Muñoz-Ortiz et al.'s models use appositions less often than
+humans do in news text [32]. In the specifications measured here, however, the
+negated apposition, which is both a negation and an apposition, occurs at 19.6
+times the human rate. Although the registers differ, this pattern illustrates
+why constructions must be counted individually: a broad feature can decline
+while a construction within it increases.
 
-Studies of published writing after LLMs track vocabulary. Kobak et al. [26]
-found 454 words with excess frequency in 2024 PubMed abstracts and estimated
-that at least 13.5 percent of those abstracts were processed with an LLM.
-Liang et al. estimated that 17.5 percent of sentences in computer science
-abstracts were "substantially modified" by LLMs by February 2024 [27], and
-6.5 to 16.9 percent of peer review text at AI conferences [28]. Section 4
-applies the same before-and-after design to grammatical constructions in arXiv
-computer architecture papers. The specifications that are the paper's main
-subject are a register that none of these studies covers. ticfinder reports
-each instance at its location for an editor.
+Studies of published writing since the introduction of LLMs have tracked
+vocabulary. Kobak et al. [26] identified 454 words with excess frequency in
+2024 PubMed abstracts and estimated that at least 13.5 percent of those
+abstracts were processed with an LLM. Liang et al. estimated that 17.5 percent
+of sentences in computer science abstracts had been "substantially modified" by
+LLMs by February 2024 [27], and that 6.5 to 16.9 percent of peer review text at
+AI conferences had been similarly modified [28]. Section 4 applies the same
+before-and-after design to grammatical constructions in arXiv computer
+architecture papers. The specifications that form the main subject of this
+paper belong to a register that none of these studies covers. ticfinder, in
+contrast, reports each instance at its location for use by an editor.
+
+## 3. Design of ticfinder
+
+ticfinder reads markdown or plain text, parses each sentence with spaCy's
+`en_core_web_md` model, and reports named constructions with their location,
+their rate per 1,000 words and a confidence level. It is a single Python
+script. This section describes the four parts of the design: constructions
+and patterns, masking, reporting, and waivers.
+
+### 3.1 Constructions and patterns
+
+A construction is a stable identifier for one rhetorical or grammatical move,
+such as `CORRECTIVE_CONTRAST` or `OBJECT_RELATIVE`. A pattern is one
+executable query for one surface form of that move. A construction owns one or
+more patterns. The construction is what a user reads, mutes and counts. The
+pattern is what runs. When the wording of a habit drifts, a new pattern is
+added under the same construction, so counts and user settings keep their
+meaning.
+
+The corrective contrast shows why the split matters. The same move, rejecting
+one alternative and asserting another, parses in several shapes, and
+ticfinder has a pattern for each:
+
+| pattern | form | example |
+|---|---|---|
+| `cc_coordinated` | not X but Y | "optimised not for throughput but for predictability" |
+| `cc_cleft` | it is not X, it is Y | "It is not a cache. It is a buffer." |
+| `cc_parallel_sibling` | X, not Y | "derived from the row, not from the design under test" |
+| `cc_negated_apposition` | X, not Y, with Y in apposition | "the slots being written, not the stored ones" |
+| `cc_additive` | not only X but also Y | "not only faster but also smaller" |
+
+The first four are corrective. The additive form is a separate pattern because
+it adds to the first term, and its precision differs. Constructions are
+grouped the same way throughout: two forms that look alike rhetorically get
+separate identifiers or patterns when their measured precision differs, so a
+user can mute the noisy one alone.
+
+ticfinder has 25 constructions. Fourteen are parse-based, with 28 syntactic
+patterns that query the dependency parse. Eleven are lexical, with 163 lexical
+patterns: 26 built-in phrase patterns, 136 entries in a phrase list that users
+can edit, and a check for the em dash. A syntactic pattern generalizes over
+wording. `zero_object_relative` matches "the entry the fetch port reads" and
+any other noun followed by a relative clause with an object gap and no
+relativizer, whatever the words. A lexical pattern matches the words it lists.
+
+Each construction carries a note that says what to check, for example whether
+the rejected alternative in a corrective contrast was ever claimed. The note
+does not say the construction is wrong. Each construction in ticfinder is
+legitimate English in some contexts, and the editor decides.
+
+Some patterns exclude forms that are ordinary English. `OBJECT_RELATIVE`
+assigns each finding a load from 0 to 4, one point each for a noun after a
+preposition, a stacked noun, a clause subject of three or more words, and a
+verb at the end of the clause. A short relative clause with a pronoun subject,
+such as "the file you sent", is not reported. Guards of this kind were added
+only after a measured reading of findings in human text (Section 7).
+
+### 3.2 Masking
+
+Technical documents mix prose with code, tables and markup, which the parser
+would otherwise read as sentences. ticfinder blanks these regions before
+parsing: fenced and indented code, code-like lines, tables, blockquotes, image
+and link targets, HTML tags, and regions the author marks with a
+`ticfinder_off` comment. Inline code keeps its text and loses only its
+backticks, because an identifier in a sentence usually serves as a noun.
+Removing it would leave a gap, and the parser would read across it.
+
+Masking replaces each masked character with a space, so character offsets in
+the masked text equal offsets in the source. A finding
+can therefore be reported at its line in the original file, and the word count
+behind each rate covers only the text that was parsed.
+
+### 3.3 Reporting
+
+For each file, ticfinder reports the number of words, the number of findings,
+the rate per 1,000 words, a table of counts by construction, and the findings
+grouped by construction. Each finding shows its line, the matched text, the
+pattern that fired and an identifier. An HTML report highlights findings in
+place, and a JSON output serves scripts.
+
+Each pattern has a confidence level: `low`, `med` or `high`. Levels are set
+from measurement. A pattern is `med` when the lower end of the 95% interval of
+its likelihood ratio, the rate in LLM-drafted specifications over the rate in
+human ones, is above 1, and `high` when that lower end is 3 or more (Section
+4). Patterns without enough findings to measure stay at `low`.
+
+ticfinder does not judge authorship or set a threshold. A single
+tricolon is ordinary, and six in a short article may not be. The rate and the
+count table let an editor see which constructions repeat. An optional density
+mode marks paragraphs where one construction occurs more often than chance
+would explain at its rate in human specifications (Section 8).
+
+### 3.4 Waivers
+
+An editor who reviews a finding and keeps the sentence can waive it, and the
+finding is hidden on later runs. The reported count then shows the findings
+not yet reviewed.
+
+A waiver is keyed to a hash of the construction, the pattern, the matched
+text and the sentence, with whitespace normalized. The hash excludes line
+numbers and character offsets. Editing another paragraph or rewrapping lines
+leaves a waiver in place, and changing the flagged sentence retires it. A
+retired waiver is reported as stale, with its text, and is never removed
+without a command, because a changed sentence is either a rewrite worth
+recording or an accidental revert worth noticing.
+
+Code linters offer comparable suppression, through baseline files and inline
+comments. For prose, a waiver keyed to content serves a second purpose. The
+waiver files and the edit history together record which findings an editor
+rewrote and which they kept, and Section 4 uses that record as a label.
+
+## 4. Measurement method
+
+This section describes how findings are measured. Labels come from an
+editor's revisions. Rates come from an LLM corpus and a human baseline in
+the same register, compared by likelihood ratio. Published papers before
+and after LLMs give a second comparison, and a set of rules kept each
+hypothesis apart from the data that tested it.
+
+### 4.1 Labels from edit history
+
+Waivers make an editor's decisions recoverable. For each blog post with a
+waiver file, `harvest.py` runs the current ticfinder on the first
+committed draft and on the published version, and labels each finding in
+the draft:
+
+| label | meaning |
+|---|---|
+| accepted | present in the published text and waived |
+| rewritten | absent from the published text, and a similar sentence survives (difflib ratio 0.6 or more) |
+| deleted | absent, and no similar sentence survives |
+| open | present in the published text and not waived |
+
+A rewritten finding is one the editor judged worth changing. An accepted
+finding is one the editor read and kept. Deleted findings are excluded,
+because a sentence can disappear when a section is restructured, whatever
+it contained. The precision measure is
+
+prec* = rewritten / (rewritten + accepted).
+
+The asterisk marks a difference from ordinary precision. The labels record
+one editor's choices, which reflect taste as well as error, and a sentence
+can be rewritten for reasons unrelated to the construction it carries. The
+similarity scores of removed findings are bimodal: a finding at 0.8 or
+above sits in a lightly edited sentence, and one at 0.4 or below sits in a
+sentence that no longer exists. The 0.6 cut falls at the gap. Seven LLM-drafted posts
+from the `pacino` blog, edited by the author, give 132 accepted, 54
+rewritten, 300 deleted and 8 open findings. The labels came from the editing
+alone, without a separate annotation step.
+
+### 4.2 Corpora
+
+The main comparison is between two corpora of specifications. We use the
+word for documents that state how a system behaves or is to be built:
+design proposals, interface and protocol definitions, architecture manuals
+and hardware design notes.
+
+The LLM corpus is 70 design, interface, verification and performance
+documents from the `pacino` project, read from git at commit f88a61b.
+They were drafted with an LLM and revised by the author. Status logs,
+prompts, generated placeholder pages and copies of third-party text were
+excluded. After masking, the corpus holds 140,849 words, and files range
+from 63 to 10,280 words with a median of 1,323. The project's rules forbid
+em dashes and decorative phrasing, so the corpus measures steered model
+output (Section 9).
+
+The human baseline, which we call the spec pool, is 602 documents from five
+public sources. Each document is dated by version control or by
+publication to 2018 through 2021, before LLM drafting became common.
+
+| source | documents | words |
+|---|---|---|
+| Python Enhancement Proposals (PEPs) | 123 | 285,161 |
+| IETF RFCs | 177 | 1,017,707 |
+| Rust RFCs | 153 | 253,255 |
+| RISC-V ISA manual chapters | 44 | 97,174 |
+| OpenTitan hardware documents | 105 | 163,521 |
+
+The IETF documents are a seeded sample of the 837 RFCs published in the
+window. Before ticfinder's own masking, each source has exclusion rules
+for its own furniture: front matter, references, acknowledgements,
+headings, ASCII figures and register tables. The LLM corpus is masked by
+the same rules. A spot-check of 40 random masked sentences per source
+found at most one with residue.
+
+The sources differ from each other. PEPs and Rust RFCs argue for a design
+and use the corrective contrast more often than IETF RFCs and OpenTitan
+documents, which specify behaviour. IETF holds 56 percent of the pool's
+words, so a rate pooled by words would mostly measure the RFCs. The pool
+rate of a construction is instead the mean of the five source rates, with
+each source weighted equally.
+
+Thirty-six specifications that the author wrote before LLMs, about 81,000
+words, serve as a check on the pool in the author's own domain. They are
+private and reported only in aggregate.
+
+Register matters for the baseline. Against arXiv paper bodies from the
+same years, 21 of 26 construction and pattern rates in the spec pool
+differ, 12 higher and 9 lower. A baseline drawn from papers would make
+some constructions that are ordinary in specifications look like LLM
+habits, and would hide others.
+
+### 4.3 Likelihood ratios
+
+A construction's rate is its findings per 1,000 words over a corpus. The
+likelihood ratio (LR) of a construction or pattern is its rate in the LLM
+corpus divided by its equal-weight rate in the pool. An LR of 1 means the
+LLM writes the construction as often as human writers of specifications.
+
+Intervals come from a bootstrap over documents, with 2,000 draws. Each
+draw resamples the LLM files, and the documents within each pool source.
+An LR draw divides an LLM draw by the pool draw of the same index, and the
+95% interval runs from the 2.5th to the 97.5th percentile. The interval
+covers the sampling of documents. It does not cover the choice of sources,
+the choice of model or the precision of the detector. An LR is reported
+only when there are at least 20 findings in each corpus.
+
+The levels in Section 3.3 come from the lower end of this interval:
+`med` when it is above 1, and `high` when it is 3 or more. Because the
+rule reads the interval, a pattern with few findings cannot reach a level
+on a large point estimate alone. A shrinkage estimate toward the arXiv
+change of Section 4.4 was also computed. The raw LRs are reported.
+
+Detector precision affects the LR. A false positive in the pool raises the
+pool rate and lowers the LR. Readings of 20 random findings, with
+counts recorded only, checked the LLM side of each row and the pool side
+of the main constructions (Section 7). Where pool
+findings are less often real than LLM findings, as for the corrective
+contrast, the LR understates the overuse.
+
+### 4.4 Published papers before and after LLMs
+
+The LLM corpus comes from one project. A second comparison draws on many
+authors and many models: arXiv papers in computer architecture (primary
+category `cs.AR`) with a first version dated 2018 through 2021, or 1
+January 2025 through 17 November 2026. ChatGPT's release in November 2022
+falls between the two windows. Both windows come from one subfield of one
+archive, which holds the register constant. A change in a rate between the
+windows therefore measures a change in how the papers were written.
+
+The windows hold 955 earlier and 2,627 later papers. Of these, 778 per
+window were measured from LaTeX source: every earlier paper with usable
+source, and later papers in a seeded random order until the counts
+matched. Abstracts and bodies are counted separately. Math and citation commands are blanked in place before
+ticfinder's masking. Papers without usable LaTeX source were
+skipped, most of them available only as PDF: 16.5 percent of the earlier
+papers and 7.2 percent of the later papers examined.
+
+The measure is the later rate over the earlier rate, with a bootstrap over
+papers (2,000 draws). A construction rose when the lower end of the
+interval is above 1, fell when the upper end is below 1, and is flat
+otherwise, given 20 findings in each window. This ratio is not an LR. Both
+windows hold human-authored papers, and an unknown share of the later ones
+were written with LLM help. For the object relative, the rate of the zero
+form over the rate of the "that" form is computed in each window. The
+ratio of the two windows' values measures a shift in the choice between
+the forms, apart from how often object relatives are used at all.
+
+### 4.5 Discipline
+
+Each measurement started from hypotheses written into a task file before
+the data was read, each with a threshold for holding or failing. Cut points
+were fixed in advance, among them the 20-finding minimum and the density
+threshold of Section 8.
+
+For subtree mining (Section 8), each corpus was split by document into a
+discovery half and a held-out half (seed 20020), which leaves 35 LLM files
+and 299 pool documents held out. Candidates were mined and ranked on the
+discovery half. The list was frozen before the held-out half was
+counted. Detectors built from the candidates were then measured on the
+held-out half. The overuse figures of Section 5 were later rerun on the
+same held-out half.
+
+Hand readings drew 20 findings at random under a recorded seed and kept
+counts only. The guards for the zero object relative were
+designed on one labelled set and scored on another, labelled before any
+guard was written (Section 7). Hypotheses that failed were recorded as
+null results, and the code behind them was left out of the tool or
+removed (Section 9).
+
+## 5. Results: constructions LLM drafts overuse
+
+This section reports the likelihood ratios of the hand-written
+constructions and patterns, their replication on held-out documents,
+and the change in published papers. It ends with the object relative,
+followed from a claim in the literature to a detector and a measured
+rate. The constructions found by subtree mining are reported in
+Section 8.
+
+### 5.1 Likelihood ratios
+
+Table 1 lists every hand-written construction and pattern with at least
+20 findings in both the LLM corpus and the spec pool. Patterns that are
+their construction's only pattern are omitted.
+
+**Table 1.** LRs of the LLM corpus over the equal-weight spec pool, with
+the change in arXiv papers (later rate over earlier rate, all sections).
+
+| row | findings, LLM / pool | LR (95% CI) | arXiv change (95% CI) |
+|---|---|---|---|
+| `cc_negated_apposition` | 213 / 132 | 19.57 (14.68 to 26.18) | 5.01 (3.48 to 7.09) |
+| `zero_object_relative` | 37 / 32 | 14.32 (7.43 to 27.90) | 2.52 (1.51 to 4.10) |
+| `cc_parallel_sibling` | 41 / 37 | 9.84 (5.78 to 17.05) | 2.27 (1.46 to 3.55) |
+| `OBJECT_RELATIVE` | 48 / 93 | 7.00 (4.26 to 10.85) | 1.15 (0.81 to 1.58) |
+| `CORRECTIVE_CONTRAST` | 270 / 473 | 6.60 (5.26 to 8.24) | 1.81 (1.54 to 2.10) |
+| `BORROWED_RIGOUR` | 56 / 244 | 2.33 (1.16 to 4.03) | 1.16 (0.99 to 1.35) |
+| `af_rather_than` | 103 / 476 | 2.26 (1.52 to 3.05) | 5.22 (4.37 to 6.23) |
+| `TRICOLON` | 806 / 4,569 | 2.03 (1.84 to 2.25) | 1.42 (1.34 to 1.50) |
+| `ALTERNATIVE_FRAMING` | 109 / 933 | 1.20 (0.83 to 1.56) | 2.35 (2.10 to 2.64) |
+| `EMPHATIC_REFLEXIVE` | 39 / 576 | 0.88 (0.60 to 1.18) | 1.19 (0.99 to 1.42) |
+| `PARTICIPIAL_TAIL` | 54 / 1,182 | 0.54 (0.36 to 0.74) | 3.51 (3.25 to 3.82) |
+| `ABSTRACT_ADVERB` | 40 / 947 | 0.45 (0.25 to 0.71) | 1.53 (1.39 to 1.68) |
+| `LLM_DICTION` | 32 / 1,058 | 0.37 (0.07 to 0.94) | 1.37 (1.25 to 1.50) |
+
+The largest ratios belong to two constructions. The negated apposition
+occurs at 19.6 times the pool rate and the zero object relative at 14.3
+times. Both intervals lie well above 3. Both are underestimates in one
+respect: their pool findings are less often real than their LLM
+findings (Section 7), so the pool rate is inflated.
+
+The LLM chooses a form of the corrective contrast. Of its 270 corrective
+contrast findings, 213 are negated appositions ("..., not the stored
+ones") and 6 are coordinated ("not X but Y"). The pool, with 473
+findings, has 132 appositions and 220 coordinated forms. A rule set that
+matches "not X but Y" would miss almost all of the LLM's corrective
+contrasts.
+
+Three rows, `BORROWED_RIGOUR`, `ABSTRACT_ADVERB` and `LLM_DICTION`,
+measure vocabulary in this corpus.
+A reading of their LLM findings found mostly literal domain terms, such
+as "idempotent", "harness" and "mutually exclusive", so their LRs say
+little about style. `PARTICIPIAL_TAIL` runs at half the pool rate,
+although it rose 3.5 times in arXiv papers. Several constructions are
+absent from the LLM corpus altogether: it has no em dash against 139 in
+the pool, and one finding of consultant phrasing against 258. The
+`pacino` rules forbid em dashes and decorative phrasing, and the low and
+absent rows are consistent with that steering. They do not show that
+LLMs avoid these constructions.
+
+**Held-out documents.** The three largest pattern ratios were computed
+on the full corpora, which also served to develop the detectors. They
+were recomputed on the held-out halves of Section 4.5: 35 LLM files and
+299 pool documents.
+
+**Table 2.** The three largest pattern LRs on held-out documents.
+
+| pattern | findings, LLM / pool | held-out LR (95% CI) | whole-corpus LR (95% CI) |
+|---|---|---|---|
+| `cc_negated_apposition` | 107 / 71 | 16.58 (10.99 to 24.91) | 19.57 (14.68 to 26.18) |
+| `zero_object_relative` | 24 / 21 | 14.22 (5.88 to 34.37) | 14.32 (7.43 to 27.90) |
+| `cc_parallel_sibling` | 21 / 25 | 6.66 (3.39 to 13.94) | 9.84 (5.78 to 17.05) |
+
+All three held-out intervals lie above 1, and each held-out LR lies
+inside its whole-corpus interval. The two smaller patterns barely clear
+the 20-finding minimum, so their intervals are wide. For the zero
+object relative, half of the pool findings used to design its guards
+fall in held-out documents (Section 7.2), so the held-out pool side for
+this pattern is not fully independent of that design.
+
+**The author's specifications.** Five constructions in Table 1 reach
+20 findings in the author's pre-LLM specifications. For all five, the
+LR against them falls on the same side of 1 as the LR against the
+pool. For example,
+`TRICOLON` gives 1.69 (1.41 to 2.09) against the author and 2.03 against
+the pool.
+
+### 5.2 Published papers before and after LLMs
+
+The arXiv column of Table 1 is measured on a different population:
+papers by many authors, an unknown share of them written with LLM
+help. Ten rows rose
+between the two windows. Six of these have an LR interval above 1 in
+the specifications, and one, `ALTERNATIVE_FRAMING`, spans 1. The other
+three are `PARTICIPIAL_TAIL` and the two vocabulary rows, where steering
+and domain terms explain the disagreement. Two patterns rose about five
+times: the negated apposition (5.01) and "rather than" (5.22).
+
+Abstracts of the same papers show the same direction:
+`PARTICIPIAL_TAIL` rose 2.83 times, "rather than" 2.90 times and
+`TRICOLON` 1.44 times. Of the ten constructions with enough findings in
+both abstracts and bodies, eight have a body ratio inside the abstract
+interval. The other two, `PARTICIPIAL_TAIL` and `ABSTRACT_ADVERB`, rose
+more in bodies. The rise is not confined to the abstract.
+
+These ratios are correlations in time. The later window also differs in
+topic, with new work on accelerators for LLMs and on LLMs for chip
+design, and some of the change may come from that (Section 9).
+
+### 5.3 The object relative
+
+Clark, Martin and Mahowald [9] report that frontier models over-use
+object relatives without a relativizer and under-use those with one, in
+conversation. `OBJECT_RELATIVE` was written to test that claim in
+specifications. The zero form matches a relative clause with an object
+gap and no relativizer. The "that" form matches the same clause
+introduced by "that".
+
+The LLM corpus has 37 zero findings and 1 "that" finding. The pool has
+32 and 42: human writers of specifications use the two forms about
+equally, with a zero to "that" ratio of 1.03 (0.56 to 1.77). The LLM
+corpus has too few "that" findings for a ratio, but the imbalance is
+plain. The LLM nearly always omits the relativizer.
+
+The arXiv papers show the same shift in human-authored text. Before
+LLMs, the zero form occurred at 0.37 (0.25 to 0.50) times the rate of
+the "that" form. After, it occurred at 1.36 (0.89 to 1.95) times, a rise
+by a factor of 3.73 (2.19 to 6.16). The zero form rose 2.52 times, and
+the "that" form fell to 0.68 (0.47 to 0.94) of its earlier rate.
+
+The zero form's findings are scored by load (Section 3.1). Findings with
+a load of 0 or 1 give an LR of 16.55 (8.67 to 34.59). Those with a load
+of 2 or more are too few in the pool for an LR. The overuse is
+measurable in the short clauses, and the heavier clauses, which carry
+the processing cost described in Section 2.2, remain an open case.
+
+The claim was made for conversation. The detector finds the same
+preference in specifications, at 14.3 times the human rate, and in
+arXiv papers after LLMs became available.
+
+## 6. Results: what editors rewrite
+
+[Placeholder. To be drafted after further blog edits (roadmap step 12)
+and the external editor labels (roadmap step 25).]
+
+## 7. Precision in human text
+
+A likelihood ratio divides the LLM rate by the human rate, so a detector
+that fires on ordinary human prose raises the denominator and hides
+overuse. Most of ticfinder's patterns were written from LLM text, and
+the first readings of the spec pool showed several of them firing on the
+normative language of specifications. This section reports how those
+false positives were measured and reduced, for the corrective contrast
+and for the zero object relative, and how the choice of parser affects
+the result.
+
+### 7.1 The corrective contrast in specifications
+
+A reading of 20 random pool findings per source found 2 to 8 real
+corrective contrasts in each source. A reading of 40 findings per
+pattern then sorted the false ones by kind. Specifications use negated
+pairs to limit a requirement with a negated second predicate, to add a
+second property ("not only X but also Y") and to concede a point ("does
+not attempt X, but does intend Y"). These forms share their surface with
+the corrective contrast and do not reject one claim in favour of
+another.
+
+Each fix began with test rows for the failure kinds, written before the
+code changed. `cc_coordinated` now needs the negation in the first
+conjunct, and the additive form became a pattern of its own,
+`cc_additive`. `cc_cleft` needs both copulas to head main clauses. Two
+other patterns that fired on comparisons of counts and on paired
+normative negatives were narrowed in the same way. On findings read
+before the change, the new code kept 14 of the 15 real ones (93
+percent). The pool's coordinated and cleft findings fell from 1,131 to
+243.
+
+A fresh reading found 49 percent of the remaining pool findings real,
+under the target of 60 percent. Most of the remaining false
+positives are concessive pairs whose second conjunct has its own
+predicate. Five cues for them were tested on a development set and
+scored on a held-out set of 60 findings, labelled before any cue was
+written. None met the bar of dropping 70 percent of the false findings
+while keeping 90 percent of the real ones. One variant passed on the
+held-out set. It had been designed after the first held-out result was
+read, and on arXiv bodies it dropped 8 real findings in 20, against a
+limit of 2. It was reverted. A concessive pair and a corrective one
+can have the same parse. The difference lies in whether the second
+predicate fills the slot opened by the negation, which a dependency parse
+does not show.
+
+The remaining imprecision is one-sided. The same construction reads 19
+of 20 real in the LLM corpus against 49 percent in the pool. The pool
+rate is inflated, and the LR for the corrective contrast is biased
+low. On real findings alone, it would be about twice as high.
+
+### 7.2 Guards for the zero object relative
+
+The zero object relative is defined by a missing word, so a parser
+error can produce one. Of 20 pool findings, 9 were real, and of 80
+arXiv findings from before LLMs, 5 were real. The most common error
+reads a main verb as the head of a relative clause when a participle
+follows it, as in the constructed "we use the cache model based on the
+trace".
+
+The test began from 218 labelled findings in two sets. Guards were
+designed on a development set. A held-out set from the pool, the arXiv
+bodies and the LLM corpus was labelled before any guard was written and
+was used only to score them. Six guards resulted, each for a failure
+kind seen at least twice in the development set: a verb read as the
+head after a pronoun or after a noun, a form of "be" read as the head,
+an embedded question, a fronted phrase with no comma, and a subordinate
+clause with no comma. Each guard had to keep 90 percent of the real
+held-out findings in each corpus.
+
+| held-out set | false findings dropped | real findings kept |
+|---|---|---|
+| human (pool and arXiv) | 40 of 56 (71%) | 20 of 21 (95%) |
+| LLM corpus | 2 of 5 | 35 of 36 (97%) |
+
+The guards removed many more findings from human text than from LLM
+text. Pool findings fell from 57 to 32, arXiv body findings from 777 to
+159, and LLM findings from 41 to 37. A fresh reading found 15 of 20
+pool findings real, against 9 of 20 before. The LR rose from 8.70 to
+14.28, with the lower end of its interval at 7.41.
+
+The guards also changed the arXiv result. Before them, the ratio of
+zero to "that" object relatives rose by a factor of 1.59 (1.12 to 2.27)
+between the two windows. After them it rose by 3.73 (2.19 to 6.16). The
+guards removed 359 of the 411 zero findings before LLMs and 239 of the
+340 after, and a reading of the earlier findings had found almost all
+of them false. The
+earlier figure measured parser errors in both windows. In human
+specifications, the zero form now occurs about as often as the "that"
+form, where before the guards it appeared almost twice as common.
+
+### 7.3 The choice of parser
+
+ticfinder parses with spaCy's `en_core_web_md`, a convolutional model.
+The transformer model `en_core_web_trf` parses more accurately and
+costs more. The same held-out findings were parsed with `trf`, which
+keeps a finding when it gives a relative-clause arc from the head noun
+to the matched verb.
+
+| held-out set | `md` with guards: false dropped, real kept | `trf`: false dropped, real kept |
+|---|---|---|
+| human | 40 of 56, 20 of 21 | 55 of 56, 20 of 21 |
+| LLM corpus | 2 of 5, 35 of 36 | 5 of 5, 29 of 36 |
+
+In human text `trf` drops 15 more false findings than the guards do and
+keeps as many real ones. In the LLM corpus it loses 7 of 36 real
+findings, where the guards lose 1. On a single thread, `trf` took 0.63
+seconds per sentence against 0.031 for `md`, about 20 times as long.
+The better parser for a corpus measurement is therefore not the better
+parser for an editor: the human baseline gains from `trf`, and the LLM
+drafts an editor reads lose real findings to it. ticfinder keeps `md`
+with the guards. An optional check with `trf` is left for later work.
+
+### 7.4 What the readings show
+
+Patterns written from LLM text fire on ordinary human prose, and in
+specifications they fire on normative phrasing above all. Measured
+guards and narrowed patterns remove much of this. The guards for the
+zero form were scored on findings set aside before they were designed.
+What remains raises the human rate, so for these constructions the LRs
+in Section 5 are, if anything, low. The readings recorded counts only, and the sentences
+stay outside the repository.
+
+## 8. Beyond single findings
+
+Sections 5 to 7 treat findings one at a time, and they measure only the
+constructions somebody had already noticed. This section reports two
+extensions. Density asks whether a construction clusters in a paragraph
+more than its human rate predicts. Subtree mining asks which pieces of
+grammar the LLM corpus overuses, with no list written in advance.
+
+### 8.1 Density
+
+ticfinder's density mode marks a paragraph as dense for a construction
+when the construction occurs there more often than chance allows at its
+human rate. The cut was fixed before any label was read. A paragraph of
+w words with k findings of construction c is dense for c when k is 2 or
+more and P(X ≥ k) ≤ 0.01, for X drawn from a Poisson distribution with
+mean r·w/1000, where r is the rate of c in the spec pool (Section 4.2).
+
+On human text the rule is conservative, as intended. In the spec pool,
+0.81 percent of paragraphs (0.69 to 0.95) hold a dense construction,
+and in the author's pre-LLM specifications 0.66 percent. In the LLM
+corpus the share is 1.92 percent (1.31 to 2.61), more than twice the
+pool's. `TRICOLON` separates the corpora best, dense in 0.20 percent of
+pool paragraphs and 0.95 percent of LLM paragraphs, followed by the
+corrective contrast at 0.02 and 0.46 percent.
+
+The blog labels of Section 4.1 test whether density predicts an
+editor's choice. Each blog was analysed as first committed, and each
+label was placed in its draft paragraph.
+
+| paragraphs | rewritten / deleted / accepted | prec* |
+|---|---|---|
+| dense | 15 / 38 / 0 | 1.00 |
+| not dense | 39 / 261 / 25 | 0.61 |
+
+The difference is 0.39 (0.25 to 0.53), and the editor kept none of the
+findings in dense paragraphs. Over the same edits, the share of
+paragraphs with a dense construction fell from 4.22 percent of draft
+paragraphs (24 of 569) to 0.74 percent of final ones (4 of 544), and
+it fell in 6 of the 7 blogs.
+
+The base is thin. Of the 132 accepted findings, 107 sit in sentences
+that changed after the first draft, so they could not be placed in a
+draft paragraph, and only 25 could be measured. About 10 accepted
+findings on the dense side would remove the difference. Two secondary
+readings, a looser threshold of 0.05 and a window of three paragraphs,
+point the same way with intervals that include zero. The blogs are also
+a different register from the specifications that supply the rate.
+Most constructions occur more often in blogs, so a blog paragraph is
+dense more often than the 1 percent level suggests. The result is
+promising and needs fresh labels (Section 6).
+
+With `--density`, ticfinder marks dense findings, lists the paragraphs
+with the most findings over their expected count, and draws a heat
+strip in the HTML report.
+
+### 8.2 Subtree mining
+
+The detectors of Sections 3 to 7 were written by a person who had
+noticed a habit. Mining reverses the order. It counts small pieces of
+dependency structure in both corpora and ranks them by how much more
+often the LLM corpus uses them. A person then reads the top of the
+list.
+
+The miner's design was fixed before any rank was seen. A node is a
+dependency label and a part of speech, and a closed-class word, such as
+a determiner, preposition, pronoun or conjunction, also keeps its lemma.
+A subtree is two to four words of one sentence with one root, and it is
+written as a string with its parts in a fixed order, so one shape gives
+one key. Each corpus
+was split by document into a discovery half and a held-out half
+(Section 4.5). A candidate needed 20 or more occurrences in at least 8
+LLM discovery documents and an LLM rate above the pool's. Candidates
+were ranked by the log-likelihood statistic G². A candidate whose
+occurrences shared their root word with a higher-ranked one in 80
+percent of cases was folded into it. The top 200 were written to a file
+before any held-out or arXiv number was computed.
+
+Mining many thousands of shapes guarantees some large ratios by chance,
+so the ranking was tested three ways.
+
+| test | threshold | result |
+|---|---|---|
+| top 50 replicate on held-out documents (lower end above 1) | 25 | 49 of 50 |
+| replicated candidates rose in arXiv | half | 37 of 49 |
+| replicated candidates are not domain vocabulary | half | 37 of 49 |
+
+A candidate counted as domain when the author's pre-LLM specifications
+used it at least half as often as the LLM corpus. Such a shape is more
+likely the register of hardware specifications than an LLM habit.
+
+The top of the ranking is mostly register and layout: noun phrases
+standing as sentences, a semicolon before the main verb, possessive
+"'s", and the quantifiers "every" and "no". None of it overlaps an
+existing ticfinder pattern by more than 10 percent of its occurrences. From the 49 replicated candidates the
+author chose four groups to name: semicolon clause joins, "every" and
+"no" on a subject or object, a sentence ending in "verb it." together
+with "its" on a subject, and stacked clauses with no linking word.
+
+### 8.3 Detectors from mined shapes
+
+The first three groups became constructions, with seven patterns:
+
+| construction | pattern | matches |
+|---|---|---|
+| `SEMICOLON_JOIN` | `semicolon_join` | two clauses joined by a semicolon, with a subject on each side and no linking word |
+| `ABSOLUTE_QUANTIFIER` | `every_subject`, `every_object` | "every" on a subject, or on the object of a preposition |
+| | `no_subject`, `no_object` | "no" on a subject, or on a direct object |
+| `PRONOUN_REFERENCE` | `closing_it` | a sentence ending "verb it.", with "it" the object |
+| | `its_subject` | "its" on a subject noun |
+
+Each pattern matches the mined shape and little else. Fixed phrases
+such as "every time", "no longer" and "no matter" are skipped. Test rows
+came first: 46 positive and 50 negative rows, written before the code. A
+reading of 20 findings per pattern on each side found four patterns
+accurate as built. Three got guards, scored on a fresh draw, and each
+guard kept at least 90 percent of the real findings.
+
+The LRs were measured on the held-out halves, which the miner had not
+ranked.
+
+| pattern | findings, LLM / pool | held-out LR (95% CI) | arXiv change (95% CI) |
+|---|---|---|---|
+| `every_subject` | 39 / 47 | 11.31 (6.79 to 19.44) | 1.92 (1.47 to 2.48) |
+| `semicolon_join` | 314 / 485 | 10.07 (8.15 to 12.68) | 3.05 (2.49 to 3.74) |
+| `no_subject` | 74 / 117 | 9.31 (6.20 to 14.86) | 1.66 (1.33 to 2.04) |
+| `its_subject` | 72 / 135 | 8.00 (4.68 to 13.10) | 2.18 (1.91 to 2.48) |
+| `no_object` | 166 / 344 | 7.41 (5.41 to 10.65) | 1.46 (1.23 to 1.73) |
+| `every_object` | 81 / 133 | 6.42 (4.28 to 8.85) | 1.31 (1.07 to 1.59) |
+
+All six held-out intervals have a lower end above 4, and all six
+patterns rose in arXiv papers. `closing_it` has too few pool findings
+on the held-out half for an LR. The levels of Section 3.3 put all six
+at `high`. The semicolon clause join rose most in published papers,
+3.05 times. Detecting it needs a parse, because a semicolon alone also
+separates list items and clauses joined by "however".
+
+Editor labels for these constructions cannot be measured yet. The blog
+waivers all predate them, so none of their findings can count as
+accepted. The editor also never saw them while editing.
+That test waits on blogs edited with the new constructions reported
+(Section 6).
+
+### 8.4 What mining cannot find
+
+The miner did not recover the zero object relative. That construction
+is defined by a missing word. A subtree lists only the words that are
+present. The construction's core shape, a relative-clause verb with a noun
+subject, ranks 648. Only 6 percent of that shape's occurrences are
+zero forms, because it also matches every object relative introduced
+by "that" or "which". Of the ten hand-written patterns with 20 or more
+LLM findings, the miner recovered two. The others likely span more than
+four words, or depend on word order and meaning that a dependency shape
+does not record.
+
+Mining and hand-written detectors therefore find different things.
+Mining finds short, frequent shapes, many of which no one had named.
+A person finds constructions defined by an absence or by meaning, such
+as the negated apposition. Both end the same way: a named construction
+with test rows, a held-out LR and a check against published papers.
+
+## 9. Discussion and future work
+
+### 9.1 What was measured
+
+The likelihood ratios in this paper describe one register and one LLM
+corpus. The register is specifications, and the human side is a pool of
+five public sources dated 2018 to 2021. The LLM side is the
+specifications of one project, drafted with an LLM under that project's
+rules, which forbid em dashes and decorative phrasing. The rules
+explain the constructions that run low or are absent in the corpus
+(Section 5.1). They do not mention the negated apposition, the zero
+object relative or the semicolon clause join, which have the largest
+ratios. The editor labels come from one editor and seven blog posts.
+
+The arXiv comparison extends the result past one project. The two
+windows share a subfield and an archive. The later papers come from
+many authors using unknown tools. The comparison is correlational: it
+shows that constructions rose, and topic and other changes in the field
+may account for part of the rise.
+
+Each measurement is also bounded by the parser. ticfinder uses `md` for
+speed, and Section 7 shows how parse errors in human text can inflate a
+human rate and hide overuse. Where precision differs between the
+corpora, the reported ratios are lower than the ratios for real
+instances.
+
+### 9.2 Frequency and judgment
+
+A large ratio says that a construction is typical of LLM drafts in a
+register. It does not say that a given instance should be rewritten.
+Each construction that ticfinder reports is legitimate English in some
+context, and the editor decides. In the blog edits, the negated apposition, the
+pattern with the largest ratio, had 0 rewritten and 8 accepted findings
+in the first harvest. A corrective contrast is justified when the
+rejected alternative is one the reader might plausibly hold, and in a
+debugging narrative it often was (Section 2.2).
+
+That observation motivated licensing: a construction is a habit when
+nothing in its context licenses it. The first test was null. Whether
+the words of a finding recur elsewhere in the document did not separate
+accepted findings from rewritten ones, because technical prose reuses
+its vocabulary throughout. Licensing checks will have to be specific to
+the role of each part: the rejected alternative, the members of a list,
+the information in a trailing clause. Five other hypotheses were also
+recorded as null results:
+
+- a referent score for `TRICOLON`
+- a lemma list for `PARTICIPIAL_TAIL`
+- five cues for concessive pairs in `cc_coordinated` (Section 7.1)
+- a pattern for parenthetical "as" clauses, built and then removed
+- a code-like line masker, which left the blog labels unchanged
+
+The code for the first four was kept out of the tool or removed. The
+masker stayed, because the specification corpora need it.
+
+Density (Section 8.1) is a measurable stand-in for part of the judgment
+an editor makes. On a thin base, a construction repeated within a
+paragraph was rewritten in all measured cases, and the same
+construction spread through a document was kept in 25 of 64.
+
+### 9.3 Future work
+
+**Other models and writers.** Three corpora would test whether the
+overuse holds beyond one project. Specifications generated by three
+models from different vendors, from fixed prompts with no style rules,
+can be compared with the spec pool. The scientific abstracts in RAID
+[19] and M4 [20] can be compared with arXiv abstracts from before LLMs.
+Comments in the `pacino` code can be compared with comments in open
+source projects committed before 2022. The test is whether the
+negated apposition, the zero object relative and the six mined patterns
+keep an LR lower end above 1.
+
+**Other editors.** Two public datasets release LLM drafts with human
+edits. LAMP [33] has 1,057 paragraphs from three models, edited by 18
+professional writers, mostly in literary fiction. Beemo [34] has 2,187
+short outputs from ten open models, edited by 27 editors who were asked
+to make the texts more human-like. Each pair of versions can be
+labelled as `harvest.py` labels the blogs. Both datasets bias what
+editors rewrite, so the measure is each construction's rewrite rate
+relative to the dataset's base rate, and the test is whether the
+ordering of constructions agrees with the blog labels. New blog edits
+made with the current ticfinder will also give the first labels for
+the mined constructions.
+
+**Stacked clauses.** The fourth mined group, a clause attached by the parser
+as a complement of the next one with no linking word, replicated on
+held-out documents (4.02 to 6.15) and rose in arXiv papers (1.24 to
+2.02). It needs test rows, a construction and an LR before it can be
+reported.
+
+**Parsing.** The transformer parser removes most false zero object
+relatives in human text and loses real ones in LLM text (Section 7.3).
+An optional check with the transformer parser, for the human baseline
+or for a single construction, is left to a later version.
+
+## 10. Conclusion and availability
+
+Generated code can be checked by compiling and testing it. Generated
+prose could be checked only for grammar. This paper adds a measurable
+check between grammar and comprehension: the rate of each named
+construction in a text, compared with its rate in human writing of the
+same register.
+
+ticfinder parses each sentence and reports 25 constructions, each
+covering many surface wordings. Measured against 602 human
+specifications from before LLMs, LLM-drafted specifications use the
+negated apposition 19.6 times as often and the zero object relative 14.3
+times as often, and both ratios hold on held-out documents. Many of the
+same constructions rose in arXiv computer architecture papers after
+LLMs became available. Guards measured on held-out findings keep
+detectors written from LLM text from firing on ordinary human prose.
+Subtree mining finds further overused grammar without a hand-written
+rule, and six of the resulting patterns occur 6.4 to 11.3 times as often
+in LLM text on held-out documents. An editor receives named, located
+findings, each with its construction's measured rate, and decides what
+to cut.
+
+ticfinder, the evaluation scripts, the reports behind each table in this
+paper and the blog labels are released under the Apache 2.0 license at
+https://github.com/uarchlabs/ticfinder. The README names the release
+that corresponds to this paper and explains how to rebuild each result.
+The LLM corpus and the edit history of the blog posts are in the
+`pacino` repository, https://github.com/uarchlabs/pacino. The spec pool
+and the arXiv papers are not redistributed, and the scripts rebuild
+both from their public sources. The author's earlier specifications are
+private and enter the paper only as aggregates.
 
 ## References
 
@@ -475,3 +1315,12 @@ Papers)*, pp. 5449–5474, 2024.
 linguistic patterns in human and LLM-generated news text," *Artificial
 Intelligence Review*, vol. 57, art. 265, 2024, doi:
 10.1007/s10462-024-10903-2.
+
+[33] T. Chakrabarty, P. Laban, and C.-S. Wu, "Can AI writing be salvaged?
+Mitigating idiosyncrasies and improving human-AI alignment in the writing
+process through edits," in *Proc. CHI Conference on Human Factors in
+Computing Systems*, 2025. arXiv:2409.14509.
+
+[34] E. Artemova, J. Lucas, S. Venkatraman, J. Lee, S. Tilga, A. Uchendu, and
+V. Mikhailov, "Beemo: Benchmark of expert-edited machine-generated outputs,"
+in *Proc. NAACL*, 2025. arXiv:2411.04032.

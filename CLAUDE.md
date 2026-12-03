@@ -144,9 +144,12 @@ python3 eval/harvest.py $PACINO --waiver-dir waivers --docs <blogs>   # see road
   into this repo, commit them, quote them, or name them in any
   document, note or commit message. Report aggregates only. Every
   other file in `$WRITING_SAMPLES` may be quoted.
-- arXiv full texts carry mixed licenses: use them for counts, don't
-  commit them. Cache corpora outside the repo or under a git-ignored
-  directory.
+- arXiv full texts carry mixed licenses: don't commit or redistribute
+  them. Cache corpora outside the repo or under a git-ignored
+  directory. A paper or note may quote a short sentence from one, with
+  a citation, as an example of a parser or detector error. Never quote
+  one as an example of an LLM habit: nothing shows that a given paper
+  was written with an LLM.
 
 ## Writing
 

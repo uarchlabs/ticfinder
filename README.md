@@ -7,7 +7,35 @@ ticfinder does not detect bad grammar. ticfinder looks for structural patterns
 in legitimate English.  The premise is that these constructions *cluster* in LLM
 generated prose, and the clustering is what breaks reader flow.
 
-## Install
+## Contents
+
+- [1. Install](#1-install)
+- [2. Use](#2-use)
+- [3. What it looks for](#3-what-it-looks-for)
+- [4. Output encoding](#4-output-encoding)
+- [5. HTML report](#5-html-report)
+- [6. Reading the output](#6-reading-the-output)
+- [7. Interpreting the numbers](#7-interpreting-the-numbers)
+- [8. Density](#8-density)
+- [9. Working through a document](#9-working-through-a-document)
+- [10. Waivers](#10-waivers)
+  - [10.1 The waiver file](#101-the-waiver-file)
+  - [10.2 Enabling and disabling](#102-enabling-and-disabling)
+  - [10.3 Why ids are content hashes](#103-why-ids-are-content-hashes)
+  - [10.4 Migrating waivers](#104-migrating-waivers)
+- [11. When a rule is too noisy](#11-when-a-rule-is-too-noisy)
+- [12. Skipping regions](#12-skipping-regions)
+- [13. Phrase lists](#13-phrase-lists)
+- [14. Adding a construction](#14-adding-a-construction)
+  - [14.1 Constructions vs patterns](#141-constructions-vs-patterns)
+- [15. Tests](#15-tests)
+- [16. Known limits](#16-known-limits)
+- [17. Reproducing the paper](#17-reproducing-the-paper)
+  - [17.1 What is in the repository](#171-what-is-in-the-repository)
+  - [17.2 What is elsewhere or not released](#172-what-is-elsewhere-or-not-released)
+  - [17.3 Rebuilding](#173-rebuilding)
+
+## 1. Install
 
 ```bash
 pip install spacy
@@ -33,7 +61,7 @@ attaches `trenchcoat` as `advmod` of `excuse`, but `md` gets the compound right.
 Parse quality is upstream of every structural detector. `en_core_web_trf` is
 better still if you can afford the install.
 
-## Use
+## 2. Use
 
 ```bash
 python3 ticfinder.py article.md
@@ -54,7 +82,7 @@ terminal, so `> out.log` and `| less` come out clean. `NO_COLOR` and
 Note that `--ascii` does *not* remove colour since escape codes are ASCII. The two flags do different jobs -- `--ascii` handles the text, `--plain`
 handles the formatting.
 
-## What it looks for
+## 3. What it looks for
 
 Structural (dependency parse):
 
@@ -88,9 +116,9 @@ Phrasal (token patterns, built in):
 Word and phrase lists are not built in. They live in
 `ticfinder-phrases.json`, which ships with five groups: `BORROWED_RIGOUR`,
 `CONSULTANT_REGISTER`, `LLM_DICTION`, `EMPTY_FRAME` and `VAGUE_QUANTIFIER`.
-See [Phrase lists](#phrase-lists).
+See [13. Phrase lists](#13-phrase-lists).
 
-## Output encoding
+## 4. Output encoding
 
 By default output is UTF-8, and flagged em dashes appear as em dashes. Passing
 argument `--ascii` for 7-bit output ticfinder's separators will also become ASCII and quoted source text is transliterated (em dash to `--`, curly quotes to straight, and so on). Any patterns that are not mapped are passed through.
@@ -102,7 +130,7 @@ case printing an em dash would crash the run.
 `--json` always writes UTF-8 to disk; `--ascii` additionally sets
 `ensure_ascii` so the file itself stays 7-bit.
 
-## HTML report
+## 5. HTML report
 
 ```bash
 python3 ticfinder.py posts/*.md --html report/
@@ -125,7 +153,7 @@ should not be.
 
 Single file, no JS dependencies, no network. Opens from `file://`.
 
-## Reading the output
+## 6. Reading the output
 
 Each file gets a header, an aligned count table sorted by frequency, then the
 findings themselves. Output wraps to your terminal width (clamped 60-120), so
@@ -153,7 +181,7 @@ If more than one file is passed to the tool a combined`ALL FILES` table is
 printed at the end with percentage shares.  This view is useful to quickly
 determine which constructions dominate your writing.
 
-## Interpreting the numbers
+## 7. Interpreting the numbers
 
 Most of what the tool flags is fine in isolation and only becomes a problem
 when it repeats. One tricolon in an article is ordinary, but six is a pattern. The
@@ -243,7 +271,7 @@ measure, so they stay at low. An earlier pattern for an `as` clause
 with a missing object (`named as the planning documents use`) was
 removed after no real case turned up in any corpus.
 
-## Density
+## 8. Density
 
 ```bash
 python3 ticfinder.py article.md --density
@@ -280,7 +308,7 @@ paragraphs were rewritten, against 39 of 64 elsewhere (roadmap section
 26). Under 1% of paragraphs in human specs are dense, against about 2%
 in LLM-written specs.
 
-## Working through a document
+## 9. Working through a document
 
 Rewriting to clear a finding can create another one. Splitting a
 `PARTICIPIAL_TAIL` into two sentences promotes whatever the tail contained
@@ -294,7 +322,7 @@ therefore leaves stale entries behind. Work through the document first, one
 construction at a time, and take the waive list from a single clean run at
 the end.
 
-## Waivers
+## 10. Waivers
 
 Each finding is assigned a short id. After reviewing a document and correcting
 what needs correcting, the remaining findings can be waived:
@@ -338,7 +366,7 @@ half-completes. It honours `--only`, `--off`, `--waiver-dir` and
 `--waiver-file`, and cannot be combined with `--waive`, `--unwaive` or
 `--no-waivers`. To add to an existing file, use `--waive all` instead.
 
-### The waiver file
+### 10.1 The waiver file
 
 ```json
 {
@@ -361,7 +389,7 @@ half-completes. It honours `--only`, `--off`, `--waiver-dir` and
 }
 ```
 
-### Enabling and disabling
+### 10.2 Enabling and disabling
 
 Each entry carries an `enabled` flag. A waiver suppresses its finding only
 while the flag is true; set it to `false` and the finding reports again, but
@@ -405,7 +433,7 @@ the document was reviewed. A missing file means it never was.
 Waiver files are only created or modified by `--waive` and `--unwaive`. A
 normal run reads them and writes nothing.
 
-### Why ids are content hashes
+### 10.3 Why ids are content hashes
 
 The id hashes the construction, pattern, matched text and surrounding
 sentence; with whitespace-normalised. The has excludes line and character
@@ -434,7 +462,7 @@ Stale entries are never removed automatically. A waiver goes stale because the
 sentence changed, and that is either a rewrite worth recording or an accidental
 revert worth noticing; the tool cannot tell which.
 
-### Migrating waivers
+### 10.4 Migrating waivers
 
 Two changes alter the id of a finding whose text did not change, so its
 waiver shows as stale:
@@ -461,7 +489,7 @@ since an edit past that point was not detected before.
 The waiver file records the source path it was written for and warns on
 mismatch. This covers the case where two directories hold the same filename.
 
-## When a rule is too noisy
+## 11. When a rule is too noisy
 
 Three levers, in order of bluntness.
 
@@ -486,7 +514,7 @@ family, completely different base rate. **Group ids by precision, not by
 rhetorical neatness** -- an id is the unit you mute, so anything you would want
 to mute separately needs its own id.
 
-## Skipping regions
+## 12. Skipping regions
 
 There are pragmas which enable and disables ticfinder matching:
 
@@ -512,7 +540,7 @@ case. The header reports how many regions were skipped.
 Suppression is all-or-nothing for a region. There is no way to disable a single
 construction inside a fence; use `--off` for that.
 
-## Phrase lists
+## 13. Phrase lists
 
 Word and phrase lists live in an external JSON file. Place a 
 `ticfinder-phrases.json` in the working directory or beside the script and it
@@ -563,7 +591,7 @@ its own mute, so the grouping determines what can be acted on. The shipped file
 defines five: `BORROWED_RIGOUR`, `CONSULTANT_REGISTER`, `LLM_DICTION`,
 `EMPTY_FRAME`, and `VAGUE_QUANTIFIER`.
 
-## Adding a construction
+## 14. Adding a construction
 
 Structural ones are a function returning `(span, subtype)` pairs:
 
@@ -590,7 +618,7 @@ gives `None`, which keeps the construction's level:
 Phrasal ones are entries in `PHRASE_PATTERNS` using spaCy `Matcher` syntax,
 though a phrase list in JSON is usually the better home for a word list.
 
-### Constructions vs patterns
+### 14.1 Constructions vs patterns
 
 A **construction** is a rhetorical move with a stable id. A **pattern** is one
 executable query that finds one of its surface forms. One construction owns
@@ -623,7 +651,7 @@ Two rules worth keeping:
 - One construction, many patterns. When surface forms drift, add patterns and
   keep the id. The id is what you report on and what you mute.
 
-## Tests
+## 15. Tests
 
 ```bash
 ./tests.py              # everything
@@ -656,7 +684,7 @@ silently. The tool ran fine and simply stopped reporting them.
 ![Ticfinder Screenshot](images/ticfinder.png)
 <!-- ticfinder_on -->
 
-## Known limits
+## 16. Known limits
 
 <!-- ticfinder_off -->
 - Markdown masking blanks code blocks, link targets, tables, blockquotes
@@ -696,3 +724,90 @@ silently. The tool ran fine and simply stopped reporting them.
   precision.
 <!-- ticfinder_on -->
 
+## 17. Reproducing the paper
+
+The paper "Measuring LLM writing habits in technical prose" reports
+measurements made with ticfinder. The release that matches the paper is
+**[release tag to be added]**. Check out that tag to get the code that
+produced its numbers. Later commits may change detectors, levels or
+counts.
+
+### 17.1 What is in the repository
+
+| paper section | report or data |
+|---|---|
+| 4.1, 6: editor labels | `eval/labels.jsonl`, `eval/harvest-summary.json` |
+| 4.2: spec pool rates | `eval/spec-baseline-2026-11-30.md` and `.json` |
+| 5, Tables 1 and 2: likelihood ratios, held-out | `eval/llm-lr-2026-12-03.md` and `.json` |
+| 5.2, 5.3: arXiv before and after | `eval/arxiv-bodies-full-2026-11-30.md` and `.json` |
+| 7: precision readings and guards | `eval/TICFINDER_ROADMAP.md`, sections 17, 18 and 23 (counts only) |
+| 8.1: density | `eval/density-2026-11-29.md` and `.json` |
+| 8.2, 8.3: subtree mining and mined detectors | `eval/mine-2026-11-30.md` and `.json`, `eval/llm-lr-2026-12-03.md` |
+
+Each report names the ticfinder version (`tools/ticfinder.py` sha256)
+its tables were written with. `eval/TICFINDER_ROADMAP.md` records each
+step: the hypotheses fixed before the run, the results, and the null
+results.
+
+### 17.2 What is elsewhere or not released
+
+| data | where | how to get it |
+|---|---|---|
+| LLM corpus: 70 specification files | `pacino` at commit f88a61b, https://github.com/uarchlabs/pacino | `eval/llm_specs.py survey` reads the kept files from git at the pin |
+| blog drafts and edits | `pacino` history | `eval/harvest.py` (see below) |
+| spec pool: 602 documents from PEPs, IETF RFCs, Rust RFCs, the RISC-V manuals and OpenTitan | public sources, not redistributed | `eval/spec_baseline.py fetch` |
+| arXiv `cs.AR` abstracts and LaTeX sources | arXiv, not redistributed (mixed licenses) | `eval/arxiv_rates.py fetch`, then `eval/arxiv_bodies.py fetch --want all --sample-name full` |
+| the author's pre-LLM specifications | private | not available; the paper reports aggregates only |
+| sentences read in precision checks | `private/`, git-ignored | not available; they quote third-party and private text |
+
+Fetched corpora and per-document tables go under `private/`, which git
+ignores.
+
+### 17.3 Rebuilding
+
+Each `eval/` script prints its subcommands with `-h`. In outline:
+
+```bash
+. tools/setup.sh                      # sets PACINO and other variables
+make regress                          # tests, including the eval selftests
+
+python3 eval/spec_baseline.py fetch    # spec pool
+python3 eval/spec_baseline.py analyse
+python3 eval/arxiv_rates.py fetch      # arXiv abstracts and ids
+python3 eval/arxiv_bodies.py fetch --want all --sample-name full
+python3 eval/arxiv_bodies.py analyse --sample-name full --seed 8008 --json
+python3 eval/llm_specs.py survey       # LLM corpus from pacino
+python3 eval/llm_specs.py analyse
+python3 eval/harvest.py $PACINO --waiver-dir waivers --docs <blogs> \
+    --out private/tf019/harvest-labels.jsonl
+
+python3 eval/mine.py count pool --any-version     # subtree mining
+python3 eval/mine.py count author --any-version
+python3 eval/mine.py count llm --any-version
+python3 eval/mine.py rank                         # writes the frozen list
+python3 eval/mine.py count arxiv --any-version    # frozen candidates only
+python3 eval/mine.py report
+
+python3 eval/density.py analyse pool --any-version   # density
+python3 eval/density.py analyse author --any-version
+python3 eval/density.py analyse llm --any-version
+python3 eval/density.py harvest --any-version
+python3 eval/density.py report --out OUT.md --json OUT.json
+```
+
+`mine.py` and `density.py` check that ticfinder is at the version
+their reports were made with, and `--any-version` runs them at a later
+one. `mine.py rank` refuses to overwrite an existing candidate list
+unless given `--force`. The arXiv count reads the bodies fetched above and counts only the
+subtrees in the frozen list, so it runs after `rank`.
+
+The blog list for `harvest.py` is in `eval/TICFINDER_ROADMAP.md`,
+section 4. The full arXiv run downloads about 1,800 source archives and
+takes several hours on one core.
+
+A report can be rebuilt from stored tables without a rerun:
+`analyse --report-only --table-sha SHA` reads tables written by an
+earlier ticfinder version, and `eval/jsoncheck.py` checks that a
+report's JSON matches its markdown. Some scripts pin the version of
+the tables they read and need `--any-version` at a later ticfinder.
+`planning/PROJECT_STATUS.md` lists the current pins.
