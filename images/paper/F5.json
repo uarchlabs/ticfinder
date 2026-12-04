@@ -4321,5 +4321,14 @@
     }
    }
   ]
+ },
+ "text": {
+  "titles": [
+   "paragraph, in document order",
+   "findings over\nexpected"
+  ],
+  "legend": [],
+  "groups": [],
+  "rows": []
  }
 }

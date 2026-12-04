@@ -33,7 +33,8 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "PARTICIPIAL_TAIL"
   },
   {
    "label": "ALTERNATIVE_FRAMING",
@@ -67,7 +68,8 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "ALTERNATIVE_FRAMING"
   },
   {
    "label": "ABSTRACT_ADVERB",
@@ -101,7 +103,8 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "ABSTRACT_ADVERB"
   },
   {
    "label": "ABSOLUTE_QUANTIFIER",
@@ -135,7 +138,8 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "ABSOLUTE_QUANTIFIER"
   },
   {
    "label": "CONSULTANT_REGISTER",
@@ -169,7 +173,8 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "CONSULTANT_REGISTER"
   },
   {
    "label": "BORROWED_RIGOUR",
@@ -203,7 +208,8 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "BORROWED_RIGOUR"
   },
   {
    "label": "tricolon",
@@ -237,7 +243,8 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "TRICOLON|tricolon"
   },
   {
    "label": "TRICOLON",
@@ -271,7 +278,8 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "TRICOLON"
   },
   {
    "label": "LLM_DICTION",
@@ -305,7 +313,8 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "LLM_DICTION"
   },
   {
    "label": "VAGUE_QUANTIFIER",
@@ -339,7 +348,102 @@
       "n_abstract_post": "n_a.post"
      }
     }
-   ]
+   ],
+   "key": "VAGUE_QUANTIFIER"
   }
- ]
+ ],
+ "text": {
+  "titles": [
+   "arXiv change (95% CI)"
+  ],
+  "legend": [
+   "abstracts",
+   "bodies",
+   "construction",
+   "pattern"
+  ],
+  "groups": [],
+  "rows": [
+   {
+    "text": "PARTICIPIAL_TAIL *",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "filled"
+    ]
+   },
+   {
+    "text": "ALTERNATIVE_FRAMING",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "filled"
+    ]
+   },
+   {
+    "text": "ABSTRACT_ADVERB *",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "filled"
+    ]
+   },
+   {
+    "text": "ABSOLUTE_QUANTIFIER",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "filled"
+    ]
+   },
+   {
+    "text": "CONSULTANT_REGISTER",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "filled"
+    ]
+   },
+   {
+    "text": "BORROWED_RIGOUR",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "filled"
+    ]
+   },
+   {
+    "text": "tricolon\nin TRICOLON",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "open",
+     "open"
+    ]
+   },
+   {
+    "text": "TRICOLON",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "filled"
+    ]
+   },
+   {
+    "text": "LLM_DICTION",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "filled"
+    ]
+   },
+   {
+    "text": "VAGUE_QUANTIFIER",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "filled"
+    ]
+   }
+  ]
+ }
 }

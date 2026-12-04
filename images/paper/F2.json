@@ -37,7 +37,8 @@
      }
     }
    ],
-   "group": "hand-written"
+   "group": "hand-written",
+   "key": "CORRECTIVE_CONTRAST|cc_negated_apposition"
   },
   {
    "label": "zero_object_relative",
@@ -75,7 +76,8 @@
      }
     }
    ],
-   "group": "hand-written"
+   "group": "hand-written",
+   "key": "OBJECT_RELATIVE|zero_object_relative"
   },
   {
    "label": "cc_parallel_sibling",
@@ -113,7 +115,8 @@
      }
     }
    ],
-   "group": "hand-written"
+   "group": "hand-written",
+   "key": "CORRECTIVE_CONTRAST|cc_parallel_sibling"
   },
   {
    "label": "every_subject",
@@ -151,7 +154,8 @@
      }
     }
    ],
-   "group": "mined"
+   "group": "mined",
+   "key": "ABSOLUTE_QUANTIFIER|every_subject"
   },
   {
    "label": "semicolon_join",
@@ -189,7 +193,8 @@
      }
     }
    ],
-   "group": "mined"
+   "group": "mined",
+   "key": "SEMICOLON_JOIN|semicolon_join"
   },
   {
    "label": "no_subject",
@@ -227,7 +232,8 @@
      }
     }
    ],
-   "group": "mined"
+   "group": "mined",
+   "key": "ABSOLUTE_QUANTIFIER|no_subject"
   },
   {
    "label": "every_object",
@@ -265,7 +271,8 @@
      }
     }
    ],
-   "group": "mined"
+   "group": "mined",
+   "key": "ABSOLUTE_QUANTIFIER|every_object"
   },
   {
    "label": "its_subject",
@@ -303,7 +310,8 @@
      }
     }
    ],
-   "group": "mined"
+   "group": "mined",
+   "key": "PRONOUN_REFERENCE|its_subject"
   },
   {
    "label": "no_object",
@@ -341,7 +349,95 @@
      }
     }
    ],
-   "group": "mined"
+   "group": "mined",
+   "key": "ABSOLUTE_QUANTIFIER|no_object"
   }
- ]
+ ],
+ "text": {
+  "titles": [
+   "LR (95% CI)"
+  ],
+  "legend": [
+   "whole corpus",
+   "held-out half"
+  ],
+  "groups": [
+   "hand-written",
+   "mined"
+  ],
+  "rows": [
+   {
+    "text": "cc_negated_apposition\nin CORRECTIVE_CONTRAST",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "open"
+    ]
+   },
+   {
+    "text": "zero_object_relative\nin OBJECT_RELATIVE",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "open"
+    ]
+   },
+   {
+    "text": "cc_parallel_sibling\nin CORRECTIVE_CONTRAST",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "open"
+    ]
+   },
+   {
+    "text": "every_subject\nin ABSOLUTE_QUANTIFIER",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "open"
+    ]
+   },
+   {
+    "text": "semicolon_join\nin SEMICOLON_JOIN",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "open"
+    ]
+   },
+   {
+    "text": "no_subject\nin ABSOLUTE_QUANTIFIER",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "open"
+    ]
+   },
+   {
+    "text": "every_object\nin ABSOLUTE_QUANTIFIER",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "open"
+    ]
+   },
+   {
+    "text": "its_subject\nin PRONOUN_REFERENCE",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "open"
+    ]
+   },
+   {
+    "text": "no_object\nin ABSOLUTE_QUANTIFIER",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled",
+     "open"
+    ]
+   }
+  ]
+ }
 }

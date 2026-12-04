@@ -202,3 +202,6 @@ meaning outside this project.
 | development overlap | development findings (the ones a detector's guards were designed on) that sit in held-out documents; a held-out LR is less independent of the guard design the more there are | TF-022 |
 | plotted data file | the `.json` written beside each figure in `images/paper/`: every value the figure draws, with the report, table, row and field it came from | TF-023 |
 | printed match | how `figures.py check` compares a plotted value with its source: the two must print the same at the report's precision (2 decimals; counts, flags and yes or no exactly), and the source row must be a row of the markdown report | TF-023 |
+| labelling rule | the list at the top of `images/paper/README.md` that every figure's text must follow: id case and font, construction and pattern markers, parent lines, axis titles from the article's table headers, legend words and group names | TF-024 |
+| parent line | the second line of a pattern's label in a figure, naming the construction it belongs to: `in CORRECTIVE_CONTRAST` | TF-024 |
+| short subtree form | how F6 writes a mined subtree that has no pattern: the subtree string without `ROOT:`, with `be` for `AUX:be` and no `PUNCT:` before a punctuation mark | TF-024 |

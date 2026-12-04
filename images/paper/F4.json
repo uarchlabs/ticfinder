@@ -41,7 +41,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "CORRECTIVE_CONTRAST|cc_negated_apposition"
   },
   {
    "label": "zero_object_relative",
@@ -83,7 +84,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "OBJECT_RELATIVE|zero_object_relative"
   },
   {
    "label": "cc_parallel_sibling",
@@ -125,7 +127,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "CORRECTIVE_CONTRAST|cc_parallel_sibling"
   },
   {
    "label": "OBJECT_RELATIVE",
@@ -167,7 +170,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "OBJECT_RELATIVE"
   },
   {
    "label": "CORRECTIVE_CONTRAST",
@@ -209,7 +213,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "CORRECTIVE_CONTRAST"
   },
   {
    "label": "BORROWED_RIGOUR",
@@ -251,7 +256,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "BORROWED_RIGOUR"
   },
   {
    "label": "af_rather_than",
@@ -293,7 +299,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "ALTERNATIVE_FRAMING|af_rather_than"
   },
   {
    "label": "TRICOLON",
@@ -335,7 +342,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "TRICOLON"
   },
   {
    "label": "ALTERNATIVE_FRAMING",
@@ -377,7 +385,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "ALTERNATIVE_FRAMING"
   },
   {
    "label": "EMPHATIC_REFLEXIVE",
@@ -419,7 +428,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "EMPHATIC_REFLEXIVE"
   },
   {
    "label": "PARTICIPIAL_TAIL",
@@ -461,7 +471,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "PARTICIPIAL_TAIL"
   },
   {
    "label": "ABSTRACT_ADVERB",
@@ -503,7 +514,8 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "ABSTRACT_ADVERB"
   },
   {
    "label": "LLM_DICTION",
@@ -545,7 +557,115 @@
       "arxiv_hi": "ratio_hi"
      }
     }
-   ]
+   ],
+   "key": "LLM_DICTION"
   }
- ]
+ ],
+ "text": {
+  "titles": [
+   "arXiv change (95% CI)",
+   "LR (95% CI)"
+  ],
+  "legend": [
+   "construction",
+   "pattern",
+   "no flag",
+   "precision flag",
+   "vocabulary flag"
+  ],
+  "groups": [],
+  "rows": [
+   {
+    "text": "cc_negated_apposition\nin CORRECTIVE_CONTRAST",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "open"
+    ]
+   },
+   {
+    "text": "zero_object_relative\nin OBJECT_RELATIVE",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "open"
+    ]
+   },
+   {
+    "text": "cc_parallel_sibling\nin CORRECTIVE_CONTRAST",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "open"
+    ]
+   },
+   {
+    "text": "OBJECT_RELATIVE",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled"
+    ]
+   },
+   {
+    "text": "CORRECTIVE_CONTRAST",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled"
+    ]
+   },
+   {
+    "text": "BORROWED_RIGOUR",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled"
+    ]
+   },
+   {
+    "text": "af_rather_than\nin ALTERNATIVE_FRAMING",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "open"
+    ]
+   },
+   {
+    "text": "TRICOLON",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled"
+    ]
+   },
+   {
+    "text": "ALTERNATIVE_FRAMING",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled"
+    ]
+   },
+   {
+    "text": "EMPHATIC_REFLEXIVE",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled"
+    ]
+   },
+   {
+    "text": "PARTICIPIAL_TAIL",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled"
+    ]
+   },
+   {
+    "text": "ABSTRACT_ADVERB",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled"
+    ]
+   },
+   {
+    "text": "LLM_DICTION",
+    "family": "DejaVu Sans Mono",
+    "fills": [
+     "filled"
+    ]
+   }
+  ]
+ }
 }

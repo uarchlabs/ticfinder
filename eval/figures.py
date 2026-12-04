@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures for the article (TF-023).
+"""Figures for the article (TF-023, labels TF-024).
 
   draw [FIGURE ...]
              draw the figures (all by default) to images/paper/ as .svg,
@@ -14,6 +14,11 @@
              exactly), and the source row, rendered as eval/jsoncheck.py
              renders it, is a row of the markdown report and holds that
              printed value. Prints MATCH or the differing rows per figure.
+             Then compares each figure's recorded text (axis titles,
+             legend entries, group names, row labels with their font and
+             marker fills) with the labelling rule of
+             images/paper/README.md (H3), and prints MATCH or the labels
+             that differ.
   selftest   synthetic rows for the readers and for check, including
              mismatches that check must catch. Does not import matplotlib.
 
@@ -30,7 +35,8 @@ holds a sentence of any corpus.
                                               eval/arxiv-bodies-full-2026-11-30)
   F5  density heat strip, one blog            private/tf023/{draft,final}.json,
                                               counts against eval/density-2026-11-29
-  F6  top 50 mined subtrees                   eval/mine-2026-11-30
+  F6  the 13 mined subtrees of the four      eval/mine-2026-11-30
+      chosen groups
 """
 
 import argparse
@@ -94,14 +100,28 @@ F5_READING = "primary"
 F5_CAP = 6.0            # shading saturates at this load
 
 # F6: the four groups the user chose from the replicated top 50 (roadmap
-# section 27, "Review and the user's choice"), by primary rank.
+# section 27, "Review and the user's choice"), by primary rank, with the
+# plain names of the article (section 8.2). F6 draws these 13 rows only.
 F6_GROUPS = (
     ("S", "semicolon clause join", (2, 23)),
     ("Q", "\"every\" and \"no\" quantifiers", (11, 26, 27, 28)),
-    ("P", "closing \"verb it.\" and \"its\" subject", (25, 42)),
+    ("P", "pronoun at a clause edge", (25, 42)),
     ("C", "stacked clauses", (3, 32, 39, 41, 50)),
 )
-F6_TOP = 50
+# The ticfinder pattern each mined rank became (TF-021). Source: the
+# docstrings of the detectors in tools/ticfinder.py, which cite the TF-020
+# rank and subtree, and the article's section 8.3 table. The stacked
+# clauses (group C) have no pattern.
+F6_PATTERN = {
+    2: "SEMICOLON_JOIN|semicolon_join",
+    23: "SEMICOLON_JOIN|semicolon_join",
+    11: "ABSOLUTE_QUANTIFIER|every_object",
+    26: "ABSOLUTE_QUANTIFIER|no_object",
+    27: "ABSOLUTE_QUANTIFIER|every_subject",
+    28: "ABSOLUTE_QUANTIFIER|no_subject",
+    25: "PRONOUN_REFERENCE|closing_it",
+    42: "PRONOUN_REFERENCE|its_subject",
+}
 
 FIGURES = ("F1", "F2", "F3", "F4", "F5", "F6")
 
@@ -210,7 +230,7 @@ def data_f1(reports):
     for key in TABLE1:
         t = llm_table(r, key)
         s = [src("llm", t, {"key": key}, {**lr_fields(), "flag": "flag"})]
-        items.append(item(short(key), from_sources(reports, s), s))
+        items.append(item(short(key), from_sources(reports, s), s, key=key))
     items.sort(key=lambda x: -x["plot"]["lr"])
     return {"figure": "F1", "items": items}
 
@@ -222,7 +242,7 @@ def data_f2(reports):
         s = [src("llm", table, {"key": key}, lr_fields("whole_")),
              src("llm", "Held-out LRs", {"key": hkey}, lr_fields("held_"))]
         items.append(item(short(hkey), from_sources(reports, s), s,
-                          group=group))
+                          group=group, key=hkey))
     order = {"hand-written": 0, "mined": 1}
     items.sort(key=lambda x: (order[x["group"]], -x["plot"]["whole_lr"]))
     return {"figure": "F2", "items": items}
@@ -239,7 +259,8 @@ def data_f3(reports):
             "body_lo": "ratio_b.lo", "body_hi": "ratio_b.hi",
             "inside": "inside", "n_abstract_pre": "n_a.pre",
             "n_abstract_post": "n_a.post"})]
-        items.append(item(short(row["key"]), from_sources(reports, s), s))
+        items.append(item(short(row["key"]), from_sources(reports, s), s,
+                          key=row["key"]))
     items.sort(key=lambda x: -x["plot"]["body"])
     return {"figure": "F3", "items": items}
 
@@ -260,7 +281,7 @@ def data_f4(reports):
                  {"arxiv": "ratio", "arxiv_lo": "ratio_lo",
                   "arxiv_hi": "ratio_hi"})]
         v = from_sources(reports, s[:1])
-        items.append(item(short(key), v, s))
+        items.append(item(short(key), v, s, key=key))
     return {"figure": "F4", "items": items}
 
 
@@ -301,10 +322,20 @@ def group_of(rank):
     return ""
 
 
+def short_subtree(sub):
+    """A mined subtree string, shortened for a label: no "ROOT:" (every
+    stacked-clause shape is rooted at the main verb), "be" for "AUX:be",
+    and no "PUNCT:" before a punctuation mark."""
+    if sub.startswith("ROOT:"):
+        sub = sub[len("ROOT:"):]
+    return sub.replace("AUX:be", "be").replace("PUNCT:", "")
+
+
 def data_f6(reports):
     items = []
     m = reports["mine"]
-    for rank in range(1, F6_TOP + 1):
+    ranks = [r for _, _, rs in F6_GROUPS for r in sorted(rs)]
+    for rank in ranks:
         s = [src("mine", "Candidates: primary", {"rank": rank},
                  {"held": "heldout.value", "held_lo": "heldout.lo",
                   "held_hi": "heldout.hi", "replicates": "replicates"})]
@@ -315,8 +346,11 @@ def data_f6(reports):
             s.append(src("mine", "H3: arXiv, primary", {"rank": rank},
                          {"arxiv": "arxiv.value", "arxiv_lo": "arxiv.lo",
                           "arxiv_hi": "arxiv.hi"}))
-        items.append(item(row["subtree"], from_sources(reports, s), s,
-                          rank=rank, group=group_of(rank)))
+        key = F6_PATTERN.get(rank)
+        label = short(key) if key else short_subtree(row["subtree"])
+        items.append(item(label, from_sources(reports, s), s, rank=rank,
+                          group=group_of(rank), key=key,
+                          subtree=row["subtree"]))
     return {"figure": "F6", "items": items}
 
 
@@ -422,7 +456,153 @@ def cmd_check(args):
         for b in bad[:10]:
             print("  " + b)
         fails += bool(bad)
+        lab = check_labels(d)
+        nt = sum(len(v) for v in d.get("text", {}).values())
+        print(f"{fig}: labels, {nt} texts: "
+              + ("MATCH" if not lab else f"{len(lab)} DIFFER"))
+        for b in lab[:10]:
+            print("  " + b)
+        fails += bool(lab)
     return 1 if fails else 0
+
+
+# ---------------------------------------------------------- labels (H3)
+
+AXIS_HEADS = ("LR (95% CI)", "Held-out LR (95% CI)", "arXiv change (95% CI)")
+# The quantity axes of each figure, in drawing order (x then y, left
+# panel first). Titles of other axes (F5's paragraph axis and colour bar)
+# name no quantity of the rule.
+AXES_RULE = {
+    "F1": ["LR (95% CI)"],
+    "F2": ["LR (95% CI)"],
+    "F3": ["arXiv change (95% CI)"],
+    "F4": ["arXiv change (95% CI)", "LR (95% CI)"],
+    "F5": [],
+    "F6": ["Held-out LR (95% CI)", "arXiv change (95% CI)"],
+}
+QUANTITY_WORDS = ("LR", "ratio", "arxiv", "held-out", "change")
+LEGEND_WORDS = {"whole corpus", "held-out half", "abstracts", "bodies",
+                "construction", "pattern", "no flag", "precision flag",
+                "vocabulary flag"}
+GROUP_RULE = {"F2": ["hand-written", "mined"],
+              "F6": [name for _, name, _ in F6_GROUPS]}
+ID_RE = r"[A-Z][A-Z_]*[A-Z]"
+PAT_RE = r"[a-z][a-z_]*[a-z]"
+
+
+def norm(t):
+    return " ".join(t.split())
+
+
+def is_quantity(t):
+    low = t.lower()
+    return any((w in t) if w == "LR" else (w in low) for w in QUANTITY_WORDS)
+
+
+def expected_row(fig, it, parent):
+    """The label lines an item must carry under the rule."""
+    if fig == "F6":
+        return [f6_label(it)]
+    lines = [it["label"]]
+    if parent and kind(it) == "pattern":
+        lines.append(PARENT + it["key"].split("|")[0])
+    return lines
+
+
+def check_labels(d):
+    """Differences between a figure's recorded text and the labelling
+    rule. d["text"] is what draw found in the drawn figure."""
+    import re
+    fig, t, bad = d["figure"], d.get("text"), []
+    if t is None:
+        return ["no recorded text (run draw)"]
+    its = d["items"]
+    mix = mixed(its)
+    # rows: spelling, case, font, parent line, marker fill
+    if fig != "F5":
+        if len(t["rows"]) != len(its):
+            bad.append(f"{len(t['rows'])} row labels for {len(its)} rows")
+        for it, r in zip(its, t["rows"]):
+            lines = [x.rstrip(" *") for x in r["text"].split("\n")]
+            if fig == "F6":
+                lines = [norm(lines[0])]
+            key = it.get("key")
+            name = it["label"]
+            if key:
+                want = short(key)
+                rx = PAT_RE if kind(it) == "pattern" else ID_RE
+                if name != want or not re.fullmatch(rx, name):
+                    bad.append(f"{r['text']!r}: name is not the "
+                               f"{kind(it)} {want!r} in its case")
+                if r["family"] != MONO:
+                    bad.append(f"{r['text']!r}: set in {r['family']}, "
+                               f"not {MONO}")
+            exp = expected_row(fig, it, parent=mix or fig == "F2")
+            if fig == "F6":
+                exp = [norm(exp[0])]
+            if lines != exp:
+                bad.append(f"{r['text']!r}: want {chr(10).join(exp)!r}")
+            if mix and key:
+                want_fill = "open" if kind(it) == "pattern" else "filled"
+                if any(f != want_fill for f in r["fills"]) or not r["fills"]:
+                    bad.append(f"{r['text']!r}: {kind(it)} marker "
+                               f"{r['fills']}, want {want_fill}")
+    if mix:
+        for w in ("construction", "pattern"):
+            if w not in t["legend"]:
+                bad.append(f"legend has no {w!r} entry")
+    # axis titles
+    q = [norm(x) for x in t["titles"] if is_quantity(norm(x))]
+    want = AXES_RULE.get(fig, [])
+    if len(q) != len(want) or any(not a.startswith(w)
+                                  for a, w in zip(q, want)):
+        bad.append(f"axis titles {q}, want {want}")
+    # legend entries
+    for e in t["legend"]:
+        if norm(e) not in LEGEND_WORDS:
+            bad.append(f"legend entry {e!r} is not in the article's words")
+    # group names
+    g = [norm(x) for x in t["groups"]]
+    if g != GROUP_RULE.get(fig, []):
+        bad.append(f"group names {g}, want {GROUP_RULE.get(fig, [])}")
+    return bad
+
+
+def record_text(fig, d):
+    """The text of a drawn figure that the rule covers: axis titles,
+    legend entries, group names, and one label per plotted row with its
+    font and marker fills."""
+    from matplotlib.text import Text
+    from matplotlib.colors import to_rgba
+    out = {"titles": [], "legend": [], "groups": [], "rows": []}
+    axes = [a for a in fig.axes if a.get_label() != "<colorbar>"]
+    for a in fig.axes:
+        for lab in (a.get_xlabel(), a.get_ylabel()):
+            if lab:
+                out["titles"].append(lab)
+    legs = list(fig.legends) + [a.get_legend() for a in axes
+                                if a.get_legend()]
+    for lg in legs:
+        out["legend"] += [x.get_text() for x in lg.get_texts()]
+    texts = [x for x in fig.findobj(Text) if x.get_visible()]
+    out["groups"] = [x.get_text() for x in texts if x.get_gid() == "group"]
+    rows = {x.get_gid(): x for x in texts
+            if (x.get_gid() or "").startswith("row")}
+    if not rows and d["figure"] != "F5":
+        ticks = [x for x in axes[0].get_yticklabels() if x.get_text()]
+        rows = {f"row{i}": x for i, x in enumerate(ticks)}
+    fills = {}
+    for ln in fig.findobj(lambda o: (getattr(o, "get_gid", lambda: None)()
+                                     or "").startswith("mark")):
+        open_ = to_rgba(ln.get_markerfacecolor()) == (1, 1, 1, 1)
+        fills.setdefault(ln.get_gid(), []).append(
+            "open" if open_ else "filled")
+    for i in range(len(rows)):
+        x = rows[f"row{i}"]
+        out["rows"].append({"text": x.get_text(),
+                            "family": x.get_fontfamily()[0],
+                            "fills": fills.get(f"mark{i}", [])})
+    return out
 
 
 # ---------------------------------------------------------------- draw
@@ -454,11 +634,67 @@ def mpl():
     return matplotlib, plt
 
 
+# Marker shape carries the flag (F1, F4) or the text type (F3); the fill
+# carries construction (filled) or pattern (open). Labelling rule, item 2.
+SHAPE = {"": "o", "precision": "s", "vocabulary": "^"}
+FILL = {"construction": "black", "pattern": "white"}
 MARK = {"": dict(marker="o", mfc="black", mec="black"),
         "precision": dict(marker="s", mfc="white", mec="black"),
         "vocabulary": dict(marker="^", mfc="white", mec="black")}
 FLAG_TEXT = {"": "no flag", "precision": "precision flag",
              "vocabulary": "vocabulary flag"}
+PARENT = "in "          # second line of a pattern label: "in TRICOLON"
+
+
+def kind(it):
+    return "pattern" if "|" in (it.get("key") or "") else "construction"
+
+
+def mixed(items):
+    """True when the items hold both constructions and patterns."""
+    return len({kind(it) for it in items if it.get("key")}) == 2
+
+
+def row_label(it, parent=True):
+    """A row's label: the id or pattern name, and for a pattern a second
+    line naming its parent construction."""
+    if parent and kind(it) == "pattern":
+        return f"{it['label']}\n{PARENT}{it['key'].split('|')[0]}"
+    return it["label"]
+
+
+def mark(shape, k):
+    return dict(marker=shape, mfc=FILL[k], mec="black")
+
+
+def pair(shapes, fills, **kw):
+    """A legend handle of several markers side by side."""
+    from matplotlib.lines import Line2D
+    return tuple(Line2D([], [], linestyle="none", ms=3.6, mew=0.8,
+                        marker=sh, mfc=fc, mec="black")
+                 for sh, fc in zip(shapes, fills))
+
+
+def tuple_legend(ax, handles, texts, **kw):
+    from matplotlib.legend_handler import HandlerTuple
+    lg = ax.legend(handles, texts, handletextpad=0.4, borderaxespad=0.2,
+                   handlelength=2.0, labelspacing=0.35, frameon=True,
+                   framealpha=1, facecolor="white", edgecolor="none",
+                   handler_map={tuple: HandlerTuple(ndivide=None, pad=0.4)},
+                   **kw)
+    lg.set_zorder(5)
+    return lg
+
+
+def kind_flag_legend(ax, **kw):
+    """Fill for construction and pattern, shape for the flag."""
+    b, w = FILL["construction"], FILL["pattern"]
+    h = [pair("o", (b,)), pair("o", (w,))]
+    t = ["construction", "pattern"]
+    for f in ("", "precision", "vocabulary"):
+        h.append(pair(SHAPE[f] * 2, (b, w)))
+        t.append(FLAG_TEXT[f])
+    return tuple_legend(ax, h, t, **kw)
 
 
 def log_ticks(ax, axis, ticks):
@@ -485,7 +721,7 @@ def errbar(ax, x, y, lo, hi, axis="x", **kw):
                     ecolor=kw.get("ecolor", "black"), elinewidth=0.8,
                     capsize=0, zorder=2)
     ax.plot([x], [y], linestyle="none", ms=kw.get("ms", 3.6), zorder=3,
-            mew=0.8, **m)
+            mew=0.8, gid=kw.get("gid"), **m)
 
 
 def ylabels(ax, labels, family=MONO, fontsize=MIN_PT):
@@ -493,14 +729,6 @@ def ylabels(ax, labels, family=MONO, fontsize=MIN_PT):
     ax.set_yticklabels(labels, family=family, fontsize=fontsize)
     ax.set_ylim(len(labels) - 0.5, -0.5)
     ax.tick_params(axis="y", length=0, pad=2)
-
-
-def flag_legend(ax, flags, **kw):
-    from matplotlib.lines import Line2D
-    h = [Line2D([], [], linestyle="none", ms=3.6, mew=0.8, **MARK[f])
-         for f in flags]
-    return ax.legend(h, [FLAG_TEXT[f] for f in flags], handletextpad=0.2,
-                     borderaxespad=0.2, **kw)
 
 
 def cut_lines(ax, top_text=True):
@@ -515,79 +743,86 @@ def cut_lines(ax, top_text=True):
 
 def draw_f1(plt, d):
     its = d["items"]
-    fig, ax = plt.subplots(figsize=(WIDTH, 2.55), layout="constrained")
+    fig, ax = plt.subplots(figsize=(WIDTH, 3.6), layout="constrained")
     for i, it in enumerate(its):
         p = it["plot"]
-        errbar(ax, p["lr"], i, p["lr_lo"], p["lr_hi"], **MARK[p["flag"]])
+        errbar(ax, p["lr"], i, p["lr_lo"], p["lr_hi"], gid=f"mark{i}",
+               **mark(SHAPE[p["flag"]], kind(it)))
     ax.set_xscale("log")
     ax.set_xlim(0.05, 40)
     log_ticks(ax, "x", [0.1, 0.3, 1, 3, 10, 30])
     cut_lines(ax)
-    ylabels(ax, [it["label"] for it in its])
-    ax.set_xlabel("LR, LLM corpus over spec pool (95% CI)")
-    flag_legend(ax, ["", "precision", "vocabulary"], loc="lower right")
+    ylabels(ax, [row_label(it) for it in its])
+    ax.set_xlabel("LR (95% CI)")
+    kind_flag_legend(ax, loc="lower right")
     return fig
 
 
 def draw_f2(plt, d):
     from matplotlib.lines import Line2D
     its = d["items"]
-    fig, ax = plt.subplots(figsize=(WIDTH, 2.2), layout="constrained")
+    fig, ax = plt.subplots(figsize=(WIDTH, 3.2), layout="constrained")
     off = 0.17
     for i, it in enumerate(its):
         p = it["plot"]
         errbar(ax, p["whole_lr"], i - off, p["whole_lr_lo"],
-               p["whole_lr_hi"])
+               p["whole_lr_hi"], gid=f"mark{i}")
         errbar(ax, p["held_lr"], i + off, p["held_lr_lo"], p["held_lr_hi"],
-               marker="s", mfc="white", mec="black", ecolor=GRAY)
+               marker="s", mfc="white", mec="black", ecolor=GRAY,
+               gid=f"mark{i}")
     ax.set_xscale("log")
     ax.set_xlim(0.45, 40)
     log_ticks(ax, "x", [1, 3, 10, 30])
     cut_lines(ax)
-    ylabels(ax, [it["label"] for it in its])
+    ylabels(ax, [row_label(it) for it in its])
     split = sum(1 for it in its if it["group"] == "hand-written")
     ax.axhline(split - 0.5, color=LIGHT, lw=0.6)
     for y, t in ((-0.4, "hand-written"), (split - 0.4, "mined")):
         ax.text(0.5, y, t, ha="left", va="top", fontsize=MIN_PT,
-                style="italic")
-    ax.set_xlabel("LR, LLM corpus over spec pool (95% CI)")
+                style="italic", gid="group")
+    ax.set_xlabel("LR (95% CI)")
     h = [Line2D([], [], linestyle="none", ms=3.6, mew=0.8, **MARK[""]),
          Line2D([], [], linestyle="none", ms=3.6, mew=0.8,
                 **MARK["precision"])]
-    ax.legend(h, ["whole corpus", "held-out half"], loc="lower left",
-              bbox_to_anchor=(0.0, 0), handletextpad=0.2,
-              borderaxespad=0.2)
+    lg = ax.legend(h, ["whole corpus", "held-out half"], loc="lower left",
+                   bbox_to_anchor=(0.0, 0), handletextpad=0.2,
+                   borderaxespad=0.2, frameon=True, framealpha=1,
+                   facecolor="white", edgecolor="none")
+    lg.set_zorder(5)
     return fig
 
 
 def draw_f3(plt, d):
-    from matplotlib.lines import Line2D
     its = d["items"]
-    fig, ax = plt.subplots(figsize=(WIDTH, 2.3), layout="constrained")
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.9), layout="constrained")
     off = 0.17
     for i, it in enumerate(its):
-        p = it["plot"]
+        p, k = it["plot"], kind(it)
         errbar(ax, p["abstract"], i - off, p["abstract_lo"],
-               p["abstract_hi"], marker="s", mfc="white", mec="black",
-               ecolor=GRAY)
-        errbar(ax, p["body"], i + off, p["body_lo"], p["body_hi"])
+               p["abstract_hi"], ecolor=GRAY, gid=f"mark{i}",
+               **mark("s", k))
+        errbar(ax, p["body"], i + off, p["body_lo"], p["body_hi"],
+               gid=f"mark{i}", **mark("o", k))
     ax.set_xscale("log")
     ax.set_xlim(0.6, 4.5)
     log_ticks(ax, "x", [0.7, 1, 1.5, 2, 3, 4])
     ax.axvline(1, color=GRAY, lw=0.7, zorder=1)
-    labels = [it["label"] + (" *" if not it["plot"]["inside"] else "")
-              for it in its]
+    labels = [row_label(it).replace(
+        "\n", " *\n" if not it["plot"]["inside"] else "\n", 1)
+        if "\n" in row_label(it) else
+        row_label(it) + (" *" if not it["plot"]["inside"] else "")
+        for it in its]
     ylabels(ax, labels)
     for t, it in zip(ax.get_yticklabels(), its):
         if not it["plot"]["inside"]:
             t.set_fontweight("bold")
-    ax.set_xlabel("arXiv change, later over earlier rate (95% CI)")
-    h = [Line2D([], [], linestyle="none", ms=3.6, mew=0.8,
-                **MARK["precision"]),
-         Line2D([], [], linestyle="none", ms=3.6, mew=0.8, **MARK[""])]
-    ax.legend(h, ["abstracts", "bodies"], loc="lower right",
-              handletextpad=0.2, borderaxespad=0.2)
-    ax.text(0.99, 0.02 + 0.2, "* body outside\nabstract interval",
+    ax.set_xlabel("arXiv change (95% CI)")
+    b, w = FILL["construction"], FILL["pattern"]
+    tuple_legend(ax, [pair("ss", (b, w)), pair("oo", (b, w)),
+                      pair("so", (b, b)), pair("so", (w, w))],
+                 ["abstracts", "bodies", "construction", "pattern"],
+                 loc="lower right")
+    ax.text(0.99, 0.02 + 0.27, "* body outside\nabstract interval",
             transform=ax.transAxes, ha="right", va="bottom",
             fontsize=MIN_PT)
     return fig
@@ -596,10 +831,10 @@ def draw_f3(plt, d):
 # F4 label placement: offset in points (dx, dy) and alignment per label.
 F4_LABEL = {
     "cc_negated_apposition": (-4, 3, "right", "bottom"),
-    "zero_object_relative": (-4, 3, "right", "bottom"),
-    "cc_parallel_sibling": (4, -2, "left", "top"),
+    "zero_object_relative": (-5, 0, "right", "center"),
+    "cc_parallel_sibling": (4, -3, "left", "top"),
     "OBJECT_RELATIVE": (-4, 1, "right", "bottom"),
-    "CORRECTIVE_CONTRAST": (4, -3, "left", "top"),
+    "CORRECTIVE_CONTRAST": (0, -6, "center", "top"),
     "BORROWED_RIGOUR": (-4, 3, "right", "bottom"),
     "af_rather_than": (-4, 3, "right", "bottom"),
     "TRICOLON": (4, -3, "left", "top"),
@@ -612,8 +847,8 @@ F4_LABEL = {
 
 
 def draw_f4(plt, d):
-    fig, ax = plt.subplots(figsize=(WIDTH, 3.3), layout="constrained")
-    for it in d["items"]:
+    fig, ax = plt.subplots(figsize=(WIDTH, 3.6), layout="constrained")
+    for i, it in enumerate(d["items"]):
         p = it["plot"]
         x, y = p["arxiv"], p["lr"]
         ax.errorbar([x], [y], xerr=[[x - p["arxiv_lo"]],
@@ -621,24 +856,25 @@ def draw_f4(plt, d):
                     yerr=[[y - p["lr_lo"]], [p["lr_hi"] - y]], fmt="none",
                     ecolor=LIGHT, elinewidth=0.7, capsize=0, zorder=2)
         ax.plot([x], [y], linestyle="none", ms=3.6, mew=0.8, zorder=3,
-                **MARK[p["flag"]])
+                gid=f"mark{i}", **mark(SHAPE[p["flag"]], kind(it)))
         dx, dy, ha, va = F4_LABEL.get(it["label"], (4, 0, "left", "center"))
-        ax.annotate(it["label"], (x, y), xytext=(dx, dy),
+        ax.annotate(row_label(it), (x, y), xytext=(dx, dy),
                     textcoords="offset points", ha=ha, va=va,
-                    family=MONO, fontsize=MIN_PT, zorder=4,
+                    family=MONO, fontsize=MIN_PT, zorder=4, gid=f"row{i}",
+                    linespacing=1.0,
                     bbox=dict(boxstyle="square,pad=0.05", fc="white",
                               ec="none", alpha=0.85))
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(0.38, 8)
-    ax.set_ylim(0.05, 40)
+    ax.set_ylim(0.05, 60)
     log_ticks(ax, "x", [0.5, 1, 2, 3, 5])
     log_ticks(ax, "y", [0.1, 0.3, 1, 3, 10, 30])
     ax.axhline(1, color=GRAY, lw=0.7, zorder=1)
     ax.axvline(1, color=GRAY, lw=0.7, zorder=1)
-    ax.set_xlabel("arXiv change, later over earlier rate (95% CI)")
-    ax.set_ylabel("LR, LLM corpus over spec pool (95% CI)")
-    flag_legend(ax, ["", "precision", "vocabulary"], loc="lower right")
+    ax.set_xlabel("arXiv change (95% CI)")
+    ax.set_ylabel("LR (95% CI)")
+    kind_flag_legend(ax, loc="lower right")
     return fig
 
 
@@ -681,41 +917,58 @@ def draw_f5(plt, d):
     return fig
 
 
+def f6_rows(its):
+    """Y positions: a header row before each group, then its rows."""
+    ys, heads, y = [], [], 0
+    for tag, name, _ in F6_GROUPS:
+        heads.append((y, name))
+        y += 1
+        for it in its:
+            if it["group"] == tag:
+                ys.append(y)
+                y += 1
+    return ys, heads, y
+
+
+def f6_label(it):
+    return f"{it['rank']:>2} {it['label']}"
+
+
 def draw_f6(plt, d):
+    from matplotlib.transforms import blended_transform_factory
     its = d["items"]
+    ys, heads, n = f6_rows(its)
     fig, (a1, a2) = plt.subplots(
-        1, 2, figsize=(WIDTH, 6.9), sharey=True, layout="constrained",
-        gridspec_kw={"width_ratios": [1.15, 1]})
-    for i, it in enumerate(its):
+        1, 2, figsize=(WIDTH, 3.1), sharey=True, layout="constrained",
+        gridspec_kw={"width_ratios": [1.1, 1]})
+    for i, (y, it) in enumerate(zip(ys, its)):
         p = it["plot"]
-        errbar(a1, p["held"], i, p["held_lo"], p["held_hi"], ms=2.8)
-        if "arxiv" in p:
-            errbar(a2, p["arxiv"], i, p["arxiv_lo"], p["arxiv_hi"], ms=2.8)
+        errbar(a1, p["held"], y, p["held_lo"], p["held_hi"], gid=f"mark{i}")
+        errbar(a2, p["arxiv"], y, p["arxiv_lo"], p["arxiv_hi"],
+               gid=f"mark{i}")
     a1.set_xscale("log")
-    a1.set_xlim(0.6, 300)
-    log_ticks(a1, "x", [1, 10, 100])
+    a1.set_xlim(0.8, 40)
+    log_ticks(a1, "x", [1, 3, 10, 30])
     a2.set_xscale("log")
-    a2.set_xlim(0.18, 3.6)
-    log_ticks(a2, "x", [0.3, 1, 3])
+    a2.set_xlim(0.7, 3.6)
+    log_ticks(a2, "x", [1, 2, 3])
     for a in (a1, a2):
         a.axvline(1, color=GRAY, lw=0.7, zorder=1)
-        for i, it in enumerate(its):
-            if it["group"]:
-                a.axhspan(i - 0.5, i + 0.5, color="0.9", lw=0, zorder=0)
-    labels = [f"{it['group'] or ' '} {it['rank']:>2} {it['label']}"
-              for it in its]
-    ylabels(a1, labels, family=COND)
+        for y, _ in heads[1:]:
+            a.axhline(y - 0.5, color=LIGHT, lw=0.6, zorder=0)
+    a1.set_yticks(ys)
+    a1.set_yticklabels([f6_label(it) for it in its], family=MONO,
+                       fontsize=MIN_PT)
+    a1.tick_params(axis="y", length=0, pad=2)
     a2.tick_params(axis="y", length=0)
-    a1.set_xlabel("held-out ratio\n(95% CI)")
+    a1.set_ylim(n - 0.5, -0.5)
+    tr = blended_transform_factory(fig.transFigure, a1.transData)
+    for y, name in heads:
+        a1.text(0.012, y, name, transform=tr, ha="left", va="center",
+                fontsize=MIN_PT, style="italic", gid="group",
+                in_layout=False, clip_on=False)
+    a1.set_xlabel("Held-out LR\n(95% CI)")
     a2.set_xlabel("arXiv change\n(95% CI)")
-    a1.set_ylim(len(its) - 0.5, -0.5)
-    from matplotlib.lines import Line2D
-    fig.legend([Line2D([], [], ls="none")] * len(F6_GROUPS),
-               [f"{t}  {name}" for t, name, _ in F6_GROUPS],
-               loc="outside lower left", ncol=1, handlelength=0,
-               handletextpad=0, labelspacing=0.2,
-               title="shaded rows: groups chosen for detectors",
-               title_fontsize=MIN_PT, alignment="left")
     return fig
 
 
@@ -761,8 +1014,6 @@ def cmd_draw(args):
         prev.mkdir(parents=True, exist_ok=True)
     for name in figs:
         d = DATA[name](reports)
-        (OUT / f"{name}.json").write_text(
-            json.dumps(d, indent=1) + "\n", encoding="utf-8")
         fig = DRAW[name](plt, d)
         fig.savefig(OUT / f"{name}.svg", metadata={"Date": None})
         fig.savefig(OUT / f"{name}.png", dpi=300)
@@ -772,6 +1023,9 @@ def cmd_draw(args):
         fig.canvas.draw()
         sizes = text_sizes(fig)
         small = [s for s in sizes if s[0] < MIN_PT]
+        d["text"] = record_text(fig, d)
+        (OUT / f"{name}.json").write_text(
+            json.dumps(d, indent=1) + "\n", encoding="utf-8")
         from PIL import Image
         im = Image.open(OUT / f"{name}.png")
         w_in = im.size[0] / 300
@@ -942,6 +1196,72 @@ def cmd_selftest(args):
     check("F5 counts", f5_counts(cells),
           {"draft.paragraphs": 2, "draft.dense": 1,
            "final.paragraphs": 1, "final.dense": 0})
+
+    # labels (H3): a mixed figure that follows the rule, then breaks
+    def lab_fig():
+        its = [item("A_CON", {}, [], key="A_CON"),
+               item("a_pat", {}, [], key="A_CON|a_pat")]
+        return {"figure": "F1", "items": its, "text": {
+            "titles": ["LR (95% CI)"],
+            "legend": ["construction", "pattern", "no flag"],
+            "groups": [],
+            "rows": [{"text": "A_CON", "family": MONO, "fills": ["filled"]},
+                     {"text": "a_pat\nin A_CON", "family": MONO,
+                      "fills": ["open"]}]}}
+    check("labels: rule followed", check_labels(lab_fig()), [])
+
+    def broken(fn):
+        f = lab_fig()
+        fn(f)
+        return check_labels(f)
+    got = broken(lambda f: f["text"]["rows"][1].update(text="a_pat"))
+    check("labels: catches a pattern without its parent",
+          len(got) == 1 and "in A_CON" in got[0], True)
+    got = broken(lambda f: f["text"]["rows"][1].update(
+        text="a_pat\nin B_CON"))
+    check("labels: catches a wrong parent", len(got), 1)
+    got = broken(lambda f: f["text"]["rows"][0].update(fills=["open"]))
+    check("labels: catches an open construction marker",
+          len(got) == 1 and "want filled" in got[0], True)
+    got = broken(lambda f: f["text"]["rows"][0].update(family=SANS))
+    check("labels: catches an id not in monospace", len(got), 1)
+    got = broken(lambda f: f["items"][0].update(label="a_con"))
+    check("labels: catches an id in lower case",
+          any("in its case" in b for b in got), True)
+    got = broken(lambda f: f["text"].update(
+        titles=["LR, LLM corpus over spec pool (95% CI)"]))
+    check("labels: catches an axis title off the table header",
+          len(got) == 1 and "axis titles" in got[0], True)
+    f6 = {"figure": "F6", "items": [], "text": {
+        "titles": ["held-out ratio\n(95% CI)", "arXiv change\n(95% CI)"],
+        "legend": [], "rows": [],
+        "groups": [name for _, name, _ in F6_GROUPS]}}
+    check("labels: catches 'held-out ratio'",
+          any("axis titles" in b for b in check_labels(f6)), True)
+    f6["text"]["titles"][0] = "Held-out LR\n(95% CI)"
+    check("labels: Held-out LR title over two lines", check_labels(f6), [])
+    f6["text"]["groups"][2] = "closing \"verb it.\" and \"its\" subject"
+    check("labels: catches a group name off the binding list",
+          len(check_labels(f6)), 1)
+    got = broken(lambda f: f["text"].update(
+        legend=["construction", "pattern", "held-out"]))
+    check("labels: catches a legend entry off the article's words",
+          len(got) == 1 and "'held-out'" in got[0], True)
+    got = broken(lambda f: f["text"].update(legend=["no flag"]))
+    check("labels: catches a mixed figure without kind entries",
+          len(got), 2)
+    got = broken(lambda f: f.pop("text"))
+    check("labels: catches a figure without recorded text", got,
+          ["no recorded text (run draw)"])
+    check("short subtree", short_subtree(
+        "ROOT:VERB(>punct:PUNCT:., >punct:PUNCT::)"), "VERB(>punct:., >punct::)")
+    check("short subtree, be", short_subtree("ROOT:AUX:be(<ccomp:AUX:be)"),
+          "be(<ccomp:be)")
+    check("F6 rank 27 maps to every_subject", short(F6_PATTERN[27]),
+          "every_subject")
+    check("F6 rows: 13 ranks, a header per group",
+          f6_rows([{"group": group_of(r)} for _, _, rs in F6_GROUPS
+                   for r in rs])[2], 13 + 4)
 
     print(f"selftest: {rows - len(fails)}/{rows} rows pass")
     return 1 if fails else 0

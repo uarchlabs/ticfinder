@@ -391,7 +391,7 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11, 13 to 23, 26 and 27. Step 13 was done in two halves:
+Done: steps 1 to 11, 13 to 23, and 26 to 28. Step 13 was done in two halves:
 density as step 21 and subtree mining as step 22. Planned: steps 12, 24 and 25. The list stays in step
 order, so the numbers render as written.
 
@@ -768,6 +768,14 @@ not planned.
     with its report row. No detector, count or report changes. Done:
     six figures in `images/paper/` as SVG, PNG and PDF, each matching
     its sources; see section 30.
+28. **Figure fixups** (TF-024, added 2026-12-03). After the user's
+    review of the step 27 figures: a labelling rule for every figure,
+    with construction and pattern rows told apart and each pattern
+    naming its construction, axis titles and legend entries in the
+    article's words, F6 cut to the 13 rows of the four chosen groups,
+    and an F5 caption that says what the shade and the outline measure.
+    `figures.py check` tests the rule. No detector, count or report
+    changes. Done: see section 31.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -4690,3 +4698,125 @@ against the data.
 
 **Verdict.** H1 and H2 hold. The figures are ready to place. None is
 in the article yet.
+
+## 31. TF-024 results (2026-12-03)
+
+Step 28: figure fixups. ticfinder stayed at sha256 94304bee9367; no
+detector, pattern, level, fingerprint, waiver or report changed.
+`eval/figures.py` went from sha256 360c94e717b7 to 5c9964b226d2.
+`make regress` passed before and after, and `figures.py selftest` now
+has 39 rows (22 before).
+
+### The labelling rule
+
+The rule is a short list at the top of `images/paper/README.md`,
+written before any figure changed:
+
+- Construction ids in upper case and pattern names in lower case, both
+  in monospace and spelled as the report key.
+- In a figure with both kinds of row, filled markers for constructions
+  and open markers for patterns, with a legend entry for each. A
+  pattern's label has a second line that names its construction by id:
+  `in CORRECTIVE_CONTRAST`.
+- Axis titles from the article's table headers: "LR (95% CI)",
+  "Held-out LR (95% CI)" and "arXiv change (95% CI)".
+- Legend entries in the article's words.
+- The four group names exactly as the user fixed them.
+
+The parent is named by id. A one-line label such as
+`cc_negated_apposition (CORRECTIVE_CONTRAST)` needs about 2.5 inches at
+7 pt in DejaVu Sans Mono and leaves too little room for the plot. The id
+on its own line is about 1.3 inches, the same width as the longest
+pattern name. The id also tells `TRICOLON` from `tricolon`, which a
+plain name could not.
+
+### The figures
+
+| figure | change |
+|---|---|
+| F1 | fill for construction or pattern, shape for the flag; parent line on the 4 pattern rows; axis "LR (95% CI)"; taller (3.6 in) |
+| F2 | parent line on all 9 rows; axis "LR (95% CI)"; legend on a white ground so the cut lines do not cross it |
+| F3 | squares for abstracts and circles for bodies, fill for construction or pattern; `tricolon` labelled `in TRICOLON`; axis "arXiv change (95% CI)" |
+| F4 | markers and legend as in F1; two-line pattern labels, with five labels moved and the LR axis raised to 60 so no labels collide |
+| F5 | drawing unchanged (byte-identical files); new caption |
+| F6 | 13 rows in four groups with a header each; held-out panel titled "Held-out LR (95% CI)"; axes narrowed to the data |
+
+In F1 and F4 the marker shape still carries the flag, so fill was free
+for the construction and pattern difference. In F3 shape had carried
+abstracts and bodies by fill and shape together. Shape alone now carries
+that, and fill carries the kind of row.
+
+F6 rows are in group order (semicolon clause join, "every" and "no"
+quantifiers, pronoun at a clause edge, stacked clauses), then by rank.
+Each pattern row reads rank and pattern, such as `27 every_subject`.
+The mapping comes from the detector docstrings in `tools/ticfinder.py`,
+which cite each TF-020 rank and subtree, and agrees with the article's
+Section 8.3 table:
+
+| ranks | pattern |
+|---|---|
+| 2, 23 | `semicolon_join` |
+| 11 | `every_object` |
+| 26 | `no_object` |
+| 27 | `every_subject` |
+| 28 | `no_subject` |
+| 25 | `closing_it` |
+| 42 | `its_subject` |
+
+The five stacked-clause rows (ranks 3, 32, 39, 41, 50) were left for
+later work in TF-021. They show the rank and a short form of the subtree: `ROOT:`
+dropped, `AUX:be` written `be`, and `PUNCT:` dropped before a
+punctuation mark. Rank 39 reads `VERB(>punct:., >punct::)`. All 13
+rows replicate, so each has an arXiv point. F6 labels are now in DejaVu
+Sans Mono, since the short forms fit where the full strings of TF-023
+did not.
+
+F5's colour bar keeps "findings over expected". Article Section 8.1
+does not name that ratio. The closest phrase there is findings "in
+excess of their expected count", which names a difference. The glossary calls the ratio
+"tic load" (TF-019), and the article does not use that term. The new
+caption says the shade is findings over the count expected at the spec
+pool rate, the outline is the dense test of Section 8.1, a dark cell
+need not be dense, white cells are paragraphs without findings, and
+the two rows (83
+and 95 paragraphs) are not aligned.
+
+### H1: plotted values match their reports
+
+Holds. `figures.py check` prints MATCH for all six figures, 955
+values. F6 has 91 values now (347 with the top 50). The H1 code did not
+change.
+
+### H2: grayscale and single-column width
+
+Holds. All six figures are 3.50 inches wide with no text under 7 pt. The
+grayscale copies of the changed figures were read at full size and at
+3.5 inches, 150 dpi. Shape, fill, solid or dashed lines, bold with an
+asterisk and gray bands carry every distinction. Two draws give
+byte-identical files, and all six PDFs embed only TrueType fonts. Fixed
+before review: the F4 two-line labels overlapped, the F1 and F2 legends
+were crossed by the cut lines, F1's stacked pattern labels were
+crowded, and F6's axes still had TF-023's top-50 ranges.
+
+### H3: labels follow the rule
+
+Holds. `draw` now records each figure's text in its `.json`: axis
+titles, legend entries, group names and one label per plotted row with
+its font and marker fills. `check` compares that text with the rule
+and prints MATCH or the labels that differ. All six give MATCH, 89
+texts. The selftest has 17 new rows: a figure that follows the rule,
+and broken copies that must be caught. The broken copies have a missing
+parent line, a wrong parent, an open marker on a construction, an id
+in sans or in lower case, the TF-023 axis titles ("LR, LLM corpus over
+spec pool" and "held-out ratio"), an old group name, a legend entry off
+the list, and missing text.
+
+### Notes
+
+ticfinder on `images/paper/README.md` with `--no-waivers` leaves 13
+findings, as TF-023 did. They are literal lists, the list of F6's
+two panels in a caption, and universal claims checked against the data.
+Seven new findings from the first draft of the captions were rewritten.
+
+**Verdict.** H1, H2 and H3 hold. The figures are ready to place. None
+is in the article yet.
