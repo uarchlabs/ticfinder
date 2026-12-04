@@ -391,7 +391,7 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11, 13 to 23, and 26 to 28. Step 13 was done in two halves:
+Done: steps 1 to 11, 13 to 23, and 26 to 29. Step 13 was done in two halves:
 density as step 21 and subtree mining as step 22. Planned: steps 12, 24 and 25. The list stays in step
 order, so the numbers render as written.
 
@@ -776,6 +776,14 @@ not planned.
     and an F5 caption that says what the shade and the outline measure.
     `figures.py check` tests the rule. No detector, count or report
     changes. Done: see section 31.
+29. **Second figure fixups** (TF-025, added 2026-12-03). After the
+    user's review of the step 28 figures: F1 and F4 stop coding the
+    report's flag as marker shape, F3 drops the `tricolon` row that
+    repeats `TRICOLON`, and F6 labels the stacked-clause rows by rank
+    alone. The labelling rule, the label check and the captions change
+    to match. After a second review, F4's point labels were placed
+    again and checked for clashes. No detector, count or report
+    changes. Done: see section 32.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -4817,6 +4825,133 @@ ticfinder on `images/paper/README.md` with `--no-waivers` leaves 13
 findings, as TF-023 did. They are literal lists, the list of F6's
 two panels in a caption, and universal claims checked against the data.
 Seven new findings from the first draft of the captions were rewritten.
+
+**Verdict.** H1, H2 and H3 hold. The figures are ready to place. None
+is in the article yet.
+
+
+## 32. TF-025 results (2026-12-03)
+
+Step 29: second figure fixups. ticfinder stayed at sha256 94304bee9367;
+no detector, pattern, level, fingerprint, waiver or report changed.
+`eval/figures.py` went from sha256 5c9964b226d2 to 33a7f499683b.
+`make regress` passed before and after, and `figures.py selftest` has
+56 rows (39 before).
+
+### The revised labelling rule
+
+The rule at the top of `images/paper/README.md` was revised before any
+figure changed. Three changes:
+
+- The figures do not code the report's `flag` field. Table 1 of the
+  article has no flag column, and the text after it says which rows read low
+  and which measure vocabulary. The flag names left the legend words.
+- A figure that plots a construction leaves out a pattern that is the
+  construction's only pattern or holds all but a handful of its
+  findings, as Table 1 does. The test: the pattern's LLM count and
+  pool count, from "LRs: pattern" and "LRs: construction" of
+  `eval/llm-lr-2026-12-03.json`, are each within 1 percent of the
+  construction's. A pattern with no row in "LRs: pattern" is the only
+  pattern. Of the 11 pattern rows, only `tricolon` passes (805 of 806
+  LLM findings, 4,563 of 4,569 pool findings). The next closest,
+  `af_rather_than`, holds 94.5 percent and 51 percent. A pattern
+  plotted without its construction stays, as `semicolon_join` does in
+  F2 and F6.
+- A mined subtree with no ticfinder pattern is labelled by its rank
+  alone, under its group's header. The task first asked for the rank
+  and "stacked clause". The user's second review changed it to the
+  rank alone, which matches the caption and does not repeat the
+  header.
+
+### The figures
+
+| figure | change |
+|---|---|
+| F1 | circles only, filled for a construction and open for a pattern; legend "construction" and "pattern" only |
+| F2 | drawing unchanged (byte-identical); its `.json` records marker shapes |
+| F3 | `tricolon` row left out, 9 construction rows; legend "abstracts" and "bodies" only |
+| F4 | markers as in F1; every point label placed again, with leader lines for labels away from their point; legend in one row above the plot; 3.8 inches tall; axes 0.3 to 8 and 0.05 to 100 |
+| F5 | unchanged |
+| F6 | stacked-clause rows read the rank alone, in the same column as the other ranks; panels moved right so the group headers clear the left axis |
+
+F1 and F4 no longer read the `flag` field at all, so `check` does not
+compare it (requirement 6, first choice). F1 loses 13 values, F3 9 and
+F4 13.
+
+**F4 placement.** The user's second review found five bad placements:
+the `cc_negated_apposition` label sat above the `zero_object_relative`
+point, the `OBJECT_RELATIVE` bar ran through the `CORRECTIVE_CONTRAST`
+label, bars cut the second lines `in CORRECTIVE_CONTRAST` and
+`in ALTERNATIVE_FRAMING`, `EMPHATIC_REFLEXIVE` crossed the y axis, and
+`PARTICIPIAL_TAIL` sat far from its point. The H2 check could not see
+any of these. `draw` now runs `f4_clashes`, which measures each label
+box against each interval bar, marker, other label, leader line, the
+legend and the axes, and each leader line against bars and markers.
+It prints the clashes it finds, and finds none.
+
+An automatic search over label positions was tried first and gave a
+layout that read worse: it sent `af_rather_than` to the far corner on
+a long leader that crossed two labels, and its model of leader lines
+differed from matplotlib's. The labels were placed by hand instead,
+with the clash check run after each change. With the legend in the
+lower right, no placement without clashes was found, because the
+legend took space that the low rows need. Moving it above the plot made room. The
+`af_rather_than` label still has a long leader to the lower right,
+because the space around its point cannot hold a two-line label.
+
+**F6 layout.** Shorter labels let the left panel move left until the
+group headers crossed its axis. `draw` now measures the widest header
+and moves both panels right until it ends before that axis. The margin
+is rounded to 0.001 of the figure width: unrounded, float noise in the
+measured text gave a different `.svg` clip id on each draw.
+
+### H1: plotted values match their reports
+
+Holds. `figures.py check` prints MATCH for all six figures, 920 values
+(955 before).
+
+### H2: grayscale and single-column width
+
+Holds. All six figures are 3.50 inches wide with no text under 7 pt.
+The grayscale copies of F1, F3, F4 and F6 were read at 3.5 inches, 150
+dpi. Filled and open circles stay distinct: the open circle is a white
+disc with a black ring, and the interval lines stop at its edge. Two
+draws give byte-identical files. Each PDF embeds only TrueType fonts
+and carries no creation date. Fixed before review: the F6 headers
+crossing the axis, and the F6 `.svg` that changed between draws.
+
+### H3: labels follow the rule
+
+Holds. All six figures give MATCH, 80 texts (89 before). `draw` also
+records each row's marker shapes. `check` now catches a flag legend
+entry, a marker other than a circle in F1 or F4, a pattern shown beside
+its construction when it holds nearly all its findings, kind entries in
+the legend of a one-kind figure, and an F6 label other than the rank
+and pattern name, or the rank alone, in monospace. The F6 check builds
+the expected label from the key, rank and group, so a wrong stored
+label cannot pass by matching itself.
+
+Selftest: 19 new rows. These include the three the task asked for: a
+flag legend entry in F1, a construction's only pattern beside it in
+F3, and a subtree string as an F6 label. Two TF-024 rows were removed
+with the `short_subtree` function they tested. Two were changed: the
+rows for a rule-following figure and a figure with no kind entries no
+longer use the "no flag" legend entry.
+
+### Notes
+
+The TF-024 F4 caption said the vocabulary rows have LRs below 1.
+`BORROWED_RIGOUR` is a vocabulary row with an LR of 2.33. The caption
+also left out `EMPHATIC_REFLEXIVE`, at 0.88. The new caption names the four
+rows with an LR below 1 and an arXiv ratio above 1.
+
+The F6 rank table in the README now gives the full subtree string of
+all 13 ranks, so each can be found in `eval/mine-2026-11-30.json`.
+Nothing uses the short subtree form any more.
+
+ticfinder on `images/paper/README.md` with `--no-waivers` leaves 13
+findings, as after TF-024. They are literal lists and universal claims
+that `check` tests. Six findings in the first drafts were rewritten.
 
 **Verdict.** H1, H2 and H3 hold. The figures are ready to place. None
 is in the article yet.

@@ -1,6 +1,6 @@
 # Figures for the article
 
-`eval/figures.py` (TF-023, labels TF-024) draws these figures. Each figure has an `.svg`, a
+`eval/figures.py` (TF-023, labels TF-024 and TF-025) draws these figures. Each figure has an `.svg`, a
 `.png` at 300 dpi, a `.pdf`, and a `.json` that holds every plotted value
 with the source row of each value in its report. The PDFs embed their fonts as
 TrueType (`pdf.fonttype` 42) and carry no creation date, so drawing again
@@ -16,28 +16,46 @@ python3 eval/figures.py selftest       # part of make regress
 
 ## Labelling rule
 
-All six figures follow these rules (TF-024). `check` tests each one.
+All six figures follow these rules (TF-024, revised in TF-025). `check`
+tests each one.
 
 - Construction ids are upper case and pattern names lower case. Both are
   set in monospace and spelled as the report key, as in the article's
   tables.
 - In a figure that holds both constructions and patterns, a construction
-  has a filled marker and a pattern an open one, and the legend has an
+  has a filled circle and a pattern an open circle, and the legend has an
   entry for each. A pattern's label has a second line naming its parent
   construction by id: `in CORRECTIVE_CONTRAST`. The id fits 7 pt at 3.5
-  inches on its own line, and it tells `TRICOLON` from `tricolon`.
+  inches on its own line.
+- The figures do not code the report's `flag` field. Table 1 of the
+  article has no flag column, and the text after it says which rows read
+  low and which measure vocabulary.
+- A figure that plots a construction leaves out a pattern that is the
+  construction's only pattern or holds all but a handful of its
+  findings, as Table 1 does. The test: the pattern's LLM count and its
+  pool count in "LRs: construction" and "LRs: pattern" of
+  `eval/llm-lr-2026-12-03.json` are each within 1 percent of the
+  construction's. A pattern with no row in "LRs: pattern" is its
+  construction's only pattern. Of the 11 pattern rows, only `tricolon`
+  passes the test (805 of 806 LLM findings, 4,563 of 4,569 pool
+  findings). The next closest, `af_rather_than`, holds 94.5 percent of
+  its construction's LLM findings and 51 percent of its pool findings.
+  A pattern plotted without its construction stays, as
+  `semicolon_join` does in F2 and F6.
+- A mined subtree with no ticfinder pattern is labelled by its rank
+  alone, under its group's header, as the stacked-clause rows of F6 are.
+  The rank sits in the same column as the other rows' ranks.
 - Axis titles use the article's table headers for the same quantity:
   "LR (95% CI)", "Held-out LR (95% CI)" and "arXiv change (95% CI)". A
   longer title starts with the same words.
 - Legend entries use the article's words: "whole corpus", "held-out
-  half", "abstracts", "bodies", "construction", "pattern", and the flag
-  names "no flag", "precision flag" and "vocabulary flag".
+  half", "abstracts", "bodies", "construction" and "pattern".
 - The four mined groups have these plain names: "semicolon clause join",
   "\"every\" and \"no\" quantifiers", "pronoun at a clause edge" and
   "stacked clauses".
 
-`check` prints MATCH for a figure when every plotted point, interval end,
-count and flag prints the same as its source row, and that row is a row of
+`check` prints MATCH for a figure when every plotted point, interval end
+and count prints the same as its source row, and that row is a row of
 the markdown report (H1). It then prints MATCH for the figure's labels when
 they follow the rule above, or the labels that differ (H3).
 
@@ -50,14 +68,13 @@ corpus.
 - Supports: Section 5.1, Table 1.
 - Source: `eval/llm-lr-2026-12-03.json`, tables "LRs: construction" and
   "LRs: pattern": the 13 rows of Table 1 of the draft, fields `lr`,
-  `lr_lo`, `lr_hi` and `flag`.
+  `lr_lo` and `lr_hi`. The report's `flag` field is not plotted and not
+  read (TF-025).
 - Proposed caption: The LR of each construction and pattern in Table 1,
-  with its 95% interval, on a log scale. Filled markers are constructions
-  and open markers are patterns; a pattern's label names its construction
-  on a second line. The marker shape gives the flag: circles have none,
-  squares the precision flag and triangles the vocabulary flag. The solid
-  line at 1 and the dashed line at 3 are the cuts for `med` and `high`,
-  applied to the lower end of the interval.
+  with its 95% interval, on a log scale. Filled circles are constructions
+  and open circles are patterns. A pattern's label names its construction
+  on a second line. The solid line at 1 and the dashed line at 3 are the
+  cuts for `med` and `high`, applied to the lower end of the interval.
 
 ## F2. Whole corpus and held-out halves
 
@@ -79,31 +96,42 @@ corpus.
 - Files: `F3.svg`, `F3.png`, `F3.pdf`, `F3.json`
 - Supports: Section 5.2.
 - Source: `eval/arxiv-bodies-full-2026-11-30.json`, table "Abstract
-  against body", all 10 rows: `ratio_a` (abstracts), `ratio_b` (bodies)
-  and `inside`.
+  against body": `ratio_a` (abstracts), `ratio_b` (bodies) and `inside`.
+  The table has 10 rows. F3 draws the 9 construction rows. The tenth,
+  the pattern `tricolon`, holds 805 of the 806 LLM findings of
+  `TRICOLON` and 4,563 of its 4,569 pool findings, so it is left out
+  under the labelling rule (TF-025). The arXiv ratios of `tricolon` equal
+  those of `TRICOLON` at the report's precision.
 - Proposed caption: The change from earlier to later arXiv papers, as a
   ratio of rates, in abstracts (squares) and in bodies (circles), with 95%
-  intervals. Filled markers are constructions. The one open pair is the
-  pattern `tricolon`, one of the forms of `TRICOLON`. Starred rows have a
-  body ratio outside the abstract interval. Both rose more in bodies than
-  in abstracts.
+  intervals. Starred rows have a body ratio outside the abstract
+  interval. For both, the body ratio is above the abstract ratio.
 
 ## F4. LR against arXiv change
 
 - Files: `F4.svg`, `F4.png`, `F4.pdf`, `F4.json`
 - Supports: Section 5.2.
 - Source: `eval/llm-lr-2026-12-03.json`, the Table 1 rows of "LRs:
-  construction" and "LRs: pattern": `lr`, `lr_lo`, `lr_hi`, `flag`, and
-  the `arxiv` ratio with its interval. `check` also compares the arXiv
+  construction" and "LRs: pattern": `lr`, `lr_lo`, `lr_hi`, and the
+  `arxiv` ratio with its interval. The report's `flag` field is not
+  plotted and not read (TF-025). `check` also compares the arXiv
   values with "Rates per text type: all, construction" and "Rates per
   text type: all, pattern" in `eval/arxiv-bodies-full-2026-11-30.json`.
+- Layout (TF-025): the legend sits in one row above the plot, and the
+  figure is 3.8 inches tall. Each point label is placed by hand in
+  `F4_LABEL` of `eval/figures.py`. A label set away from its point has a
+  thin gray leader line. `draw` measures every label against the
+  interval bars, the markers, the other labels and leader lines, the
+  legend and the axes, and prints the clashes it finds. It finds none.
 - Proposed caption: Each row of Table 1 placed by its arXiv change (x) and
   its LR in the specifications (y), both on log scales, with 95% intervals.
-  Filled markers are constructions and open markers are patterns, labelled
-  with their construction. Marker shape gives the flag, as in F1. Rows in
-  the upper right rose in published papers and are overused in the LLM
-  corpus. The vocabulary rows and `PARTICIPIAL_TAIL` rose in papers and
-  have LRs below 1 in the specifications.
+  Filled circles are constructions and open circles are patterns,
+  labelled with their construction. Rows in the upper right rose in
+  published papers and are overused in the LLM corpus. Four rows have an
+  LR below 1 in the specifications and an arXiv ratio above 1:
+  `EMPHATIC_REFLEXIVE`, `PARTICIPIAL_TAIL`, `ABSTRACT_ADVERB` and
+  `LLM_DICTION`. The last two measure vocabulary in this corpus (Section
+  5.1). The third vocabulary row, `BORROWED_RIGOUR`, has an LR of 2.33.
 
 ## F5. Density heat strip
 
@@ -149,8 +177,10 @@ corpus.
   has an arXiv point.
 - Order: by group, in the order of Section 8.2, then by rank within a
   group. Each group has a header row with its plain name.
-- Row labels: the rank and the ticfinder pattern built from the subtree,
-  where there is one. The mapping comes from the docstrings of the
+- Row labels: the rank and the ticfinder pattern built from the subtree.
+  The five stacked-clause subtrees were not made into patterns, so each
+  is labelled by its rank alone, under the "stacked clauses" header
+  (TF-025). The mapping comes from the docstrings of the
   detectors in `tools/ticfinder.py`, which cite each TF-020 rank and
   subtree, and agrees with the article's Section 8.3 table:
 
@@ -164,19 +194,22 @@ corpus.
   | 28 | `nsubj:NOUN(<det:DET:no)` | `no_subject` | `ABSOLUTE_QUANTIFIER` |
   | 25 | `ROOT:VERB(>dobj:PRON:it, >punct:PUNCT:.)` | `closing_it` | `PRONOUN_REFERENCE` |
   | 42 | `nsubj:NOUN(<poss:PRON:its)` | `its_subject` | `PRONOUN_REFERENCE` |
+  | 3 | `ROOT:VERB(<ccomp:VERB)` | none | none |
+  | 32 | `ROOT:AUX:be(<ccomp:VERB)` | none | none |
+  | 39 | `ROOT:VERB(>punct:PUNCT:., >punct:PUNCT::)` | none | none |
+  | 41 | `ROOT:VERB(<ccomp:AUX:be)` | none | none |
+  | 50 | `ROOT:AUX:be(<ccomp:AUX:be)` | none | none |
 
-  The five stacked-clause rows (ranks 3, 32, 39, 41 and 50) were left
-  for later work (Section 8.3), so they are labelled by rank and a short form of the subtree:
-  `ROOT:` is dropped, since every one of them is rooted at the main verb,
-  `AUX:be` is written `be`, and `PUNCT:` is dropped before a punctuation
-  mark. Rank 39, `ROOT:VERB(>punct:PUNCT:., >punct:PUNCT::)`, becomes
-  `VERB(>punct:., >punct::)`.
-- Labels are set in DejaVu Sans Mono at 7 pt. The longest, rank 39, fits
-  beside both panels at 3.5 inches.
+  Each subtree string is the `subtree` field of its rank in "Candidates:
+  primary" of `eval/mine-2026-11-30.json`.
+- Labels are set in DejaVu Sans Mono at 7 pt. The group headers are
+  wider than the row labels, so `draw` moves both panels right until the
+  widest header ends before the left panel's axis.
 - Proposed caption: The 13 mined subtrees of the four groups chosen for
   detectors, by group and rank, with the held-out LR (left) and the
-  change in arXiv papers (right), each with its 95% interval. Each row
-  gives the subtree's rank and the ticfinder pattern built from it. The
-  stacked-clause rows were left for later work and show a short form of
-  the subtree. All 13 held-out intervals lie above 1, and all 13 arXiv
-  ratios are above 1.
+  change in arXiv papers (right), each with its 95% interval. A row with
+  a pattern name gives the subtree's rank and the ticfinder pattern
+  built from it. The five stacked-clause rows are five subtrees of one
+  group left for later work (Section 8.3), so they carry the rank alone.
+  All 13 held-out intervals lie above 1, and all 13 arXiv ratios are
+  above 1.

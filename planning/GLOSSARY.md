@@ -204,4 +204,6 @@ meaning outside this project.
 | printed match | how `figures.py check` compares a plotted value with its source: the two must print the same at the report's precision (2 decimals; counts, flags and yes or no exactly), and the source row must be a row of the markdown report | TF-023 |
 | labelling rule | the list at the top of `images/paper/README.md` that every figure's text must follow: id case and font, construction and pattern markers, parent lines, axis titles from the article's table headers, legend words and group names | TF-024 |
 | parent line | the second line of a pattern's label in a figure, naming the construction it belongs to: `in CORRECTIVE_CONTRAST` | TF-024 |
-| short subtree form | how F6 writes a mined subtree that has no pattern: the subtree string without `ROOT:`, with `be` for `AUX:be` and no `PUNCT:` before a punctuation mark | TF-024 |
+| near-only pattern | a pattern that holds all but a handful of its construction's findings: its LLM count and its pool count are each within 1 percent of the construction's. A figure that plots the construction leaves it out, as Table 1 does. Only `tricolon` is one | TF-025 |
+| leader line | a thin gray line in F4 from a point label to its point, drawn when the label cannot sit next to the point | TF-025 |
+| label clash | a point label in F4 that touches an interval bar, a marker, another label, a leader line or the legend, or reaches past the axes; `figures.py draw` measures and prints them | TF-025 |

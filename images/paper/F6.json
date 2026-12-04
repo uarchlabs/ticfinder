@@ -346,7 +346,7 @@
    "subtree": "nsubj:NOUN(<poss:PRON:its)"
   },
   {
-   "label": "VERB(<ccomp:VERB)",
+   "label": "",
    "plot": {
     "held": 4.1634,
     "held_lo": 3.5185,
@@ -389,7 +389,7 @@
    "subtree": "ROOT:VERB(<ccomp:VERB)"
   },
   {
-   "label": "be(<ccomp:VERB)",
+   "label": "",
    "plot": {
     "held": 6.1458,
     "held_lo": 4.7561,
@@ -432,7 +432,7 @@
    "subtree": "ROOT:AUX:be(<ccomp:VERB)"
   },
   {
-   "label": "VERB(>punct:., >punct::)",
+   "label": "",
    "plot": {
     "held": 4.0192,
     "held_lo": 2.5583,
@@ -475,7 +475,7 @@
    "subtree": "ROOT:VERB(>punct:PUNCT:., >punct:PUNCT::)"
   },
   {
-   "label": "VERB(<ccomp:be)",
+   "label": "",
    "plot": {
     "held": 4.4529,
     "held_lo": 3.3782,
@@ -518,7 +518,7 @@
    "subtree": "ROOT:VERB(<ccomp:AUX:be)"
   },
   {
-   "label": "be(<ccomp:be)",
+   "label": "",
    "plot": {
     "held": 5.4833,
     "held_lo": 3.6087,
@@ -580,6 +580,10 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
@@ -588,94 +592,142 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "11 every_object",
+    "text": "11 every_object  ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "26 no_object",
+    "text": "26 no_object     ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "27 every_subject",
+    "text": "27 every_subject ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "28 no_subject",
+    "text": "28 no_subject    ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "25 closing_it",
+    "text": "25 closing_it    ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "42 its_subject",
+    "text": "42 its_subject   ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": " 3 VERB(<ccomp:VERB)",
+    "text": " 3               ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "32 be(<ccomp:VERB)",
+    "text": "32               ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "39 VERB(>punct:., >punct::)",
+    "text": "39               ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "41 VERB(<ccomp:be)",
+    "text": "41               ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    },
    {
-    "text": "50 be(<ccomp:be)",
+    "text": "50               ",
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "o",
+     "o"
     ]
    }
   ]

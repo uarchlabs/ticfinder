@@ -6,8 +6,7 @@
    "plot": {
     "lr": 19.57,
     "lr_lo": 14.68,
-    "lr_hi": 26.18,
-    "flag": "precision"
+    "lr_hi": 26.18
    },
    "sources": [
     {
@@ -19,8 +18,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -31,8 +29,7 @@
    "plot": {
     "lr": 14.32,
     "lr_lo": 7.427,
-    "lr_hi": 27.9,
-    "flag": ""
+    "lr_hi": 27.9
    },
    "sources": [
     {
@@ -44,8 +41,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -56,8 +52,7 @@
    "plot": {
     "lr": 9.844,
     "lr_lo": 5.778,
-    "lr_hi": 17.047,
-    "flag": "precision"
+    "lr_hi": 17.047
    },
    "sources": [
     {
@@ -69,8 +64,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -81,8 +75,7 @@
    "plot": {
     "lr": 7.004,
     "lr_lo": 4.259,
-    "lr_hi": 10.851,
-    "flag": ""
+    "lr_hi": 10.851
    },
    "sources": [
     {
@@ -94,8 +87,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -106,8 +98,7 @@
    "plot": {
     "lr": 6.602,
     "lr_lo": 5.257,
-    "lr_hi": 8.239,
-    "flag": "precision"
+    "lr_hi": 8.239
    },
    "sources": [
     {
@@ -119,8 +110,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -131,8 +121,7 @@
    "plot": {
     "lr": 2.328,
     "lr_lo": 1.164,
-    "lr_hi": 4.034,
-    "flag": "vocabulary"
+    "lr_hi": 4.034
    },
    "sources": [
     {
@@ -144,8 +133,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -156,8 +144,7 @@
    "plot": {
     "lr": 2.262,
     "lr_lo": 1.518,
-    "lr_hi": 3.049,
-    "flag": ""
+    "lr_hi": 3.049
    },
    "sources": [
     {
@@ -169,8 +156,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -181,8 +167,7 @@
    "plot": {
     "lr": 2.028,
     "lr_lo": 1.836,
-    "lr_hi": 2.254,
-    "flag": ""
+    "lr_hi": 2.254
    },
    "sources": [
     {
@@ -194,8 +179,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -206,8 +190,7 @@
    "plot": {
     "lr": 1.199,
     "lr_lo": 0.83,
-    "lr_hi": 1.559,
-    "flag": ""
+    "lr_hi": 1.559
    },
    "sources": [
     {
@@ -219,8 +202,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -231,8 +213,7 @@
    "plot": {
     "lr": 0.8762,
     "lr_lo": 0.6016,
-    "lr_hi": 1.179,
-    "flag": ""
+    "lr_hi": 1.179
    },
    "sources": [
     {
@@ -244,8 +225,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -256,8 +236,7 @@
    "plot": {
     "lr": 0.5398,
     "lr_lo": 0.364,
-    "lr_hi": 0.7448,
-    "flag": ""
+    "lr_hi": 0.7448
    },
    "sources": [
     {
@@ -269,8 +248,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -281,8 +259,7 @@
    "plot": {
     "lr": 0.451,
     "lr_lo": 0.252,
-    "lr_hi": 0.7083,
-    "flag": "vocabulary"
+    "lr_hi": 0.7083
    },
    "sources": [
     {
@@ -294,8 +271,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -306,8 +282,7 @@
    "plot": {
     "lr": 0.3667,
     "lr_lo": 0.07123,
-    "lr_hi": 0.9376,
-    "flag": "vocabulary"
+    "lr_hi": 0.9376
    },
    "sources": [
     {
@@ -319,8 +294,7 @@
      "fields": {
       "lr": "lr",
       "lr_lo": "lr_lo",
-      "lr_hi": "lr_hi",
-      "flag": "flag"
+      "lr_hi": "lr_hi"
      }
     }
    ],
@@ -333,10 +307,7 @@
   ],
   "legend": [
    "construction",
-   "pattern",
-   "no flag",
-   "precision flag",
-   "vocabulary flag"
+   "pattern"
   ],
   "groups": [],
   "rows": [
@@ -345,6 +316,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "open"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -352,6 +326,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "open"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -359,6 +336,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "open"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -366,6 +346,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -373,6 +356,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -380,6 +366,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -387,6 +376,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "open"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -394,6 +386,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -401,6 +396,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -408,6 +406,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -415,6 +416,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -422,6 +426,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled"
+    ],
+    "shapes": [
+     "o"
     ]
    },
    {
@@ -429,6 +436,9 @@
     "family": "DejaVu Sans Mono",
     "fills": [
      "filled"
+    ],
+    "shapes": [
+     "o"
     ]
    }
   ]

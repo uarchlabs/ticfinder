@@ -212,41 +212,6 @@
    "key": "BORROWED_RIGOUR"
   },
   {
-   "label": "tricolon",
-   "plot": {
-    "abstract": 1.442,
-    "abstract_lo": 1.294,
-    "abstract_hi": 1.612,
-    "body": 1.3847,
-    "body_lo": 1.294,
-    "body_hi": 1.479,
-    "inside": true,
-    "n_abstract_pre": 626,
-    "n_abstract_post": 909
-   },
-   "sources": [
-    {
-     "report": "arxiv",
-     "table": "Abstract against body",
-     "match": {
-      "key": "TRICOLON|tricolon"
-     },
-     "fields": {
-      "abstract": "ratio_a.value",
-      "abstract_lo": "ratio_a.lo",
-      "abstract_hi": "ratio_a.hi",
-      "body": "ratio_b.value",
-      "body_lo": "ratio_b.lo",
-      "body_hi": "ratio_b.hi",
-      "inside": "inside",
-      "n_abstract_pre": "n_a.pre",
-      "n_abstract_post": "n_a.post"
-     }
-    }
-   ],
-   "key": "TRICOLON|tricolon"
-  },
-  {
    "label": "TRICOLON",
    "plot": {
     "abstract": 1.442,
@@ -358,9 +323,7 @@
   ],
   "legend": [
    "abstracts",
-   "bodies",
-   "construction",
-   "pattern"
+   "bodies"
   ],
   "groups": [],
   "rows": [
@@ -370,6 +333,10 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "s",
+     "o"
     ]
    },
    {
@@ -378,6 +345,10 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "s",
+     "o"
     ]
    },
    {
@@ -386,6 +357,10 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "s",
+     "o"
     ]
    },
    {
@@ -394,6 +369,10 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "s",
+     "o"
     ]
    },
    {
@@ -402,6 +381,10 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "s",
+     "o"
     ]
    },
    {
@@ -410,14 +393,10 @@
     "fills": [
      "filled",
      "filled"
-    ]
-   },
-   {
-    "text": "tricolon\nin TRICOLON",
-    "family": "DejaVu Sans Mono",
-    "fills": [
-     "open",
-     "open"
+    ],
+    "shapes": [
+     "s",
+     "o"
     ]
    },
    {
@@ -426,6 +405,10 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "s",
+     "o"
     ]
    },
    {
@@ -434,6 +417,10 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "s",
+     "o"
     ]
    },
    {
@@ -442,6 +429,10 @@
     "fills": [
      "filled",
      "filled"
+    ],
+    "shapes": [
+     "s",
+     "o"
     ]
    }
   ]
