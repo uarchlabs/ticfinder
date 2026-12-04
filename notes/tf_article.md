@@ -182,7 +182,7 @@ the results and future work, and Section 10 concludes.
 
 Many of the constructions examined in this paper are grammatical: they
 concern how a sentence is structured. The following sentence, taken from a
-specification drafted with an LLM for the `pacino` processor [29], contains
+specification drafted with an LLM for the `pacino` processor [3], contains
 two target constructions:
 
 > When p3 writes the slots of the entry the fetch port reads in the
@@ -215,15 +215,15 @@ the embedded verb arrives, and reading slows at that verb [2]. Omitting the
 relativizer can add to the cost. In a self-paced reading study, object
 relatives with a full noun phrase as embedded subject were read faster with
 "that" than without it. With a pronoun as embedded subject, omitting "that"
-did not slow reading [3]. The example in Section 2.1 has a full noun phrase as
+did not slow reading [4]. The example in Section 2.1 has a full noun phrase as
 embedded subject, "the fetch port", the case in which the omitted "that"
 slowed readers in that study.
 
 Surprisal theory holds that the difficulty of a word grows with its surprisal,
-the negative log probability of the word given the words before it [4, 5].
+the negative log probability of the word given the words before it [5, 6].
 Surprisal predicts that garden-path effects occur. Estimates from language
-models, however, underpredict their size [6]. For object relatives, surprisal
-places the cost at a different word from the one where readers slow down [5].
+models, however, underpredict their size [7]. For object relatives, surprisal
+places the cost at a different word from the one where readers slow down [6].
 LLM text is highly predictable to a language model, which several detectors
 exploit (Section 2.3). Because surprisal misses or misplaces the cost of some
 constructions, text with low average surprisal can still be hard to read at
@@ -231,15 +231,15 @@ particular constructions.
 
 Negation has a measurable cost of its own. Negated sentences take longer to
 verify than affirmative ones, and the negation is integrated into sentence
-meaning only after a delay [7]. The cost depends on context. When a negation
+meaning only after a delay [8]. The cost depends on context. When a negation
 is pragmatically licensed, readers integrate it as readily as an affirmative,
-and the cost appears mainly where the negation is not licensed [8]. We take a
+and the cost appears mainly where the negation is not licensed [9]. We take a
 corrective contrast ("X, not Y") to be licensed when the rejected alternative
 is one the reader might plausibly hold. When it is not, we expect the reader
 to construct the alternative in order to reject it. ticfinder reports each
 instance and leaves that judgment to the editor.
 
-Clark, Martin and Mahowald [9] ask directly why AI-generated language is hard
+Clark, Martin and Mahowald [10] ask directly why AI-generated language is hard
 to understand. They report that frontier models overuse features linked to
 processing difficulty, among them inanimate subjects with animate verbs,
 stacked nouns and long dependencies. In conversation, most models also
@@ -251,28 +251,28 @@ the reader's attention to form at the expense of content.
 ### 2.3 Detecting machine-generated text
 
 Most research on LLM-generated text addresses whether a given text was produced
-by a model [10]. Zero-shot methods score a passage according to its probability
+by a model [11]. Zero-shot methods score a passage according to its probability
 under a language model. DetectGPT tests whether a passage lies at a local
-maximum of model log-probability [11], and Binoculars computes the ratio of a
-passage's perplexity to its cross-perplexity between two related models [12].
+maximum of model log-probability [12], and Binoculars computes the ratio of a
+passage's perplexity to its cross-perplexity between two related models [13].
 Trained classifiers learn the distinction from labeled examples, from
-fine-tuned RoBERTa models [13] to Ghostbuster, which constructs features from
-the token probabilities of weaker models [14]. Some classifiers rely on
-interpretable features, such as punctuation counts and sentence length [30] or
-the frequencies of discourse-relation patterns [31]. Watermarking embeds a
+fine-tuned RoBERTa models [14] to Ghostbuster, which constructs features from
+the token probabilities of weaker models [15]. Some classifiers rely on
+interpretable features, such as punctuation counts and sentence length [16] or
+the frequencies of discourse-relation patterns [17]. Watermarking embeds a
 statistical signal at generation time and tests for its presence over spans of
-a few dozen tokens [15].
+a few dozen tokens [18].
 
 Several methods operate below the level of the document. SeqXGPT labels each
-sentence in text of mixed human and machine authorship [16], and a SemEval-2024
+sentence in text of mixed human and machine authorship [19], and a SemEval-2024
 subtask requires identifying the point at which a text changes from human to
-machine authorship [17]. GLTR, an earlier tool, colors each token according to
+machine authorship [20]. GLTR, an earlier tool, colors each token according to
 its rank under a language model, so that a reader can see predictable
-stretches of text [18].
+stretches of text [21].
 
 Detectors are evaluated on benchmarks that pair human-written and
-machine-generated text. RAID [19] and M4 [20] span many domains and generators,
-whereas Defactify [21] spans many generators. RAID and M4 include scientific
+machine-generated text. RAID [22] and M4 [23] span many domains and generators,
+whereas Defactify [24] spans many generators. RAID and M4 include scientific
 abstracts, the closest of these sources to the register studied here, and
 are planned as a further test of ticfinder (Section 9.3).
 
@@ -290,17 +290,17 @@ Section 2.5.
 
 A second line of work addresses LLM habits directly, in the form of style rules
 for the Vale prose linter. The largest such rule set we identified,
-vale-ai-tells [22], consists primarily of word lists and regular expressions:
+vale-ai-tells [25], consists primarily of word lists and regular expressions:
 of its 170 rules, 146 are existence rules, and the sequence rules match
 part-of-speech tags. The documentation states that it "catches lexical and
 phrasal patterns" and that some patterns "need analysis beyond Vale's
-token-matching capabilities". The deslop rule set [23] adopts the same
+token-matching capabilities". The deslop rule set [26] adopts the same
 approach.
 
 These rule sets name several constructions that ticfinder also measures. deslop
 includes rules for antithetical pairs ("It's not X. It's Y."), borrowed rigor,
 hedge cascades, hollow closers and em-dash overuse, and a second vale-ai-tells
-package [24] flags triads of abstract nouns. That several rule sets, written by
+package [27] flags triads of abstract nouns. That several rule sets, written by
 different authors, flag the same habits suggests that these habits are widely
 recognized. ticfinder's lexical constructions operate in the same manner as
 these rules. String matching, however, cannot detect a construction defined by
@@ -310,8 +310,20 @@ rate or a human baseline.
 
 ### 2.5 Linguistic studies of LLM style
 
+Terčon and Dobrovoljc [28] surveyed 44 studies that compare AI-generated text
+with human writing. Where these studies examine grammar, most measure
+properties of a whole text, such as the share of each part of speech or the
+average distance between a word and the word it depends on. About two thirds
+of the 44 studies use models from a single family, most often GPT-3.5, and 91
+percent analyze English. Most of them generate their AI text from a single
+prompt wording. Specifications do not appear among the genres the survey
+reports. ticfinder measures individual constructions instead, and it reports
+each instance at its location in the text. The LLM text in this paper comes
+from specifications drafted for a project, so the study did not supply the
+prompts. Two of the surveyed studies count grammatical features from a parse,
+as ticfinder does, and they are described next.
 
-Reinhart et al. [25] compared human-written text with continuations generated
+Reinhart et al. [29] compared human-written text with continuations generated
 by GPT-4o and Llama 3 models. They counted Biber's 66 grammatical features
 from a dependency parse. Instruction-tuned models departed substantially further from
 human rates than base models did. GPT-4o used present participial clauses at
@@ -322,7 +334,7 @@ spoken text, but not technical specifications. The unit of analysis is a chunk
 of approximately 500 words, and the feature set contains no features for the
 zero object relative, the corrective contrast or the semicolon clause join.
 
-Muñoz-Ortiz et al. [32] compared New York Times articles with news text
+Muñoz-Ortiz et al. [30] compared New York Times articles with news text
 generated by six open models. Both were parsed with dependency and
 constituency parsers. Relative clauses were slightly more frequent in model text, at 1.26
 to 1.38 percent of words compared with 1.22 percent, whereas appositions were
@@ -333,23 +345,50 @@ clauses with and without "that" nor negated appositions from other appositions.
 Two contrasts with the present work are instructive. Reinhart et al.'s
 instruction-tuned models underuse negation overall, at 36 to 80 percent of the
 human rate, and Muñoz-Ortiz et al.'s models use appositions less often than
-humans do in news text [32]. In the specifications measured here, however, the
+humans do in news text [30]. In the specifications measured here, however, the
 negated apposition, which is both a negation and an apposition, occurs at 19.6
 times the human rate. Although the registers differ, this pattern illustrates
 why constructions must be counted individually: a broad feature can decline
 while a construction within it increases.
 
 Studies of published writing since the introduction of LLMs have tracked
-vocabulary. Kobak et al. [26] identified 454 words with excess frequency in
+vocabulary. Kobak et al. [31] identified 454 words with excess frequency in
 2024 PubMed abstracts and estimated that at least 13.5 percent of those
 abstracts were processed with an LLM. Liang et al. estimated that 17.5 percent
 of sentences in computer science abstracts had been "substantially modified" by
-LLMs by February 2024 [27], and that 6.5 to 16.9 percent of peer review text at
-AI conferences had been similarly modified [28]. Section 4 applies the same
+LLMs by February 2024 [32], and that 6.5 to 16.9 percent of peer review text at
+AI conferences had been similarly modified [33]. Section 4 applies the same
 before-and-after design to grammatical constructions in arXiv computer
 architecture papers. The specifications that form the main subject of this
 paper belong to a register that none of these studies covers. ticfinder, in
 contrast, reports each instance at its location for use by an editor.
+
+Zamaraeva et al. [34] measured "rather than" and a broader family of
+constructions in NLP papers, which they call antithesis: a sentence that
+negates or downplays one alternative and then affirms another. The family
+includes "not X but Y" and the postposed "X, not Y". Matches were found with
+regular expressions over raw text, without a parse. The rate of "rather than"
+in 2026 arXiv papers in ACL style was about seven times its rate in ACL 2019
+papers, and the postposed "X, not Y" rose about fourfold. Papers generated by
+commercial models from the titles and abstracts of ACL 2019 papers used
+"rather than" more often than the originals. Their antithesis spans two
+ticfinder constructions: the corrective contrast (Section 3.1) and "rather
+than" (`af_rather_than`, a pattern of `ALTERNATIVE_FRAMING`). Their pattern
+for "X, not Y" covers both the parallel corrective contrast and the negated
+apposition, which ticfinder counts as separate patterns with different LRs
+(Table 5).
+
+Boggia [35] measured a narrower set of these forms under the classical name
+epanorthosis: "not X, but Y", "not only X but Y" and the sentence-split "Not
+X. Y". The measure is of the same kind as the LR of Section 4.3, the LLM rate
+divided by the human rate, computed for each of seven genres. Texts from
+three sizes of one model family exceeded the human rate in oratory (2.2
+times) and fell below it in informal question-and-answer writing (0.2 times).
+The author reports both results as suggestive, since neither survives a
+correction for seven tests. In academic abstracts, the genre closest to the
+specifications measured here, the ratio was also 2.2, with a p-value of 0.28.
+The three forms leave out "X, not Y", which carries most of the corrective
+contrast in the LLM corpus of this paper (Section 5.1).
 
 ## 3. Design of ticfinder
 
@@ -372,7 +411,9 @@ and user settings retain their meaning.
 
 The corrective contrast illustrates why this separation matters. The same move,
 rejecting one alternative and asserting another, is realized in several
-syntactic forms, and ticfinder provides a pattern for each:
+syntactic forms, and ticfinder provides a pattern for each (Table 1).
+
+**Table 1.** The patterns of the corrective contrast.
 
 | Pattern | Form | Example |
 |---|---|---|
@@ -402,7 +443,9 @@ fetch port reads" and any other noun followed by a relative clause with an
 object gap and no relativizer, regardless of the words involved. A lexical
 pattern, by contrast, matches only the words it lists.
 
-The table below lists 15 of the constructions, each with an example.
+Table 2 lists 15 of the constructions, each with an example.
+
+**Table 2.** Fifteen of the 25 constructions.
 
 | Construction | What it does | Example |
 |---|---|---|
@@ -525,7 +568,9 @@ the mining, and the largest ratios were recomputed on the same documents.
 Waivers allow an editor's decisions to be recovered. For each blog post with a
 waiver file, `harvest.py` runs the current version of ticfinder on the first
 committed draft and on the published version, and assigns each finding in the
-draft one of four labels:
+draft one of four labels (Table 3).
+
+**Table 3.** The labels assigned to draft findings.
 
 | Label | Meaning |
 |---|---|
@@ -572,7 +617,9 @@ model output (Section 9.1).
 The human baseline, which we refer to as the spec pool, comprises 602 documents
 from five public sources. Each document is dated, by version control or by
 publication, to the period 2018 through 2021, before LLM drafting became
-common.
+common (Table 4).
+
+**Table 4.** The spec pool by source.
 
 | Source | Documents | Words |
 |---|---|---|
@@ -681,7 +728,7 @@ discovery half and a held-out half (seed 20020), which leaves 35 LLM files
 and 299 pool documents held out. Candidates were mined and ranked on the
 discovery half. The list was frozen before the held-out half was
 counted. Detectors built from the candidates were then measured on the
-held-out half. The overuse figures of Section 5 were later rerun on the
+held-out half. The overuse ratios of Section 5 were later rerun on the
 same held-out half.
 
 Hand readings drew 20 findings at random under a recorded seed and kept
@@ -701,11 +748,12 @@ constructions identified by subtree mining are reported in Section 8.
 
 ### 5.1 Likelihood ratios
 
-Table 1 lists every hand-written construction and pattern with at least 20
+Table 5 lists every hand-written construction and pattern with at least 20
 findings in both the LLM corpus and the spec pool. Patterns that constitute
-their construction's only pattern are omitted.
+their construction's only pattern are omitted. Figure 1 plots the same LRs
+on a log scale.
 
-**Table 1.** LRs of the LLM corpus relative to the equal-weight spec pool,
+**Table 5.** LRs of the LLM corpus relative to the equal-weight spec pool,
 with the change in arXiv papers (later rate divided by earlier rate, all
 sections).
 
@@ -724,6 +772,14 @@ sections).
 | `PARTICIPIAL_TAIL` | 54 / 1,182 | 0.54 (0.36 to 0.74) | 3.51 (3.25 to 3.82) |
 | `ABSTRACT_ADVERB` | 40 / 947 | 0.45 (0.25 to 0.71) | 1.53 (1.39 to 1.68) |
 | `LLM_DICTION` | 32 / 1,058 | 0.37 (0.07 to 0.94) | 1.37 (1.25 to 1.50) |
+
+![](images/paper/F1.png)
+
+**Figure 1.** The LR of each construction and pattern in Table 5, with its 95%
+interval, on a log scale. Filled circles are constructions and open circles
+are patterns. A pattern's label names its construction on a second line. The
+solid line at 1 and the dashed line at 3 are the cuts for `med` and `high`,
+applied to the lower end of the interval.
 
 The largest ratios belong to two constructions: the negated apposition occurs
 at 19.6 times the pool rate, and the zero object relative at 14.3 times. Both
@@ -754,7 +810,7 @@ full corpora, which also served to develop the detectors. They were therefore
 recomputed on the held-out halves of Section 4.5: 35 LLM files and 299 pool
 documents.
 
-**Table 2.** The three largest pattern LRs on held-out documents.
+**Table 6.** The three largest pattern LRs on held-out documents.
 
 | Pattern | Findings, LLM / pool | Held-out LR (95% CI) | Whole-corpus LR (95% CI) |
 |---|---|---|---|
@@ -767,11 +823,20 @@ whole-corpus interval. The two smaller patterns only narrowly exceed the
 20-finding minimum, so their intervals are wide. The hand-written detectors
 were developed on the whole corpora, which include the held-out halves; for
 the zero object relative, half of the pool findings used to design its guards
-fall in held-out documents (Section 7.2). Table 2 therefore tests the
+fall in held-out documents (Section 7.2). Table 6 therefore tests the
 stability of the three ratios on half of the data. A test on unseen text
-requires new documents (Section 9.3).
+requires new documents (Section 9.3). Figure 2 shows the same comparison for
+these three patterns and for the six mined patterns of Table 12.
 
-**The author's specifications.** Five constructions in Table 1 reach 20
+![](images/paper/F2.png)
+
+**Figure 2.** The LR of each pattern on the whole corpora (filled circles) and
+on the held-out halves (open squares), with 95% intervals. Each label names
+the pattern's construction on a second line. The top three are hand-written
+patterns. The other six come from the mined shapes of Section 8.2. Every
+held-out interval lies above 3.
+
+**The author's specifications.** Five constructions in Table 5 reach 20
 findings in the author's pre-LLM specifications. For all five, the LR against
 these specifications falls on the same side of 1 as the LR against the pool.
 For example, `TRICOLON` yields 1.69 (1.41 to 2.09) against the author's
@@ -779,21 +844,48 @@ specifications and 2.03 against the pool.
 
 ### 5.2 Published papers before and after LLMs
 
-The arXiv column of Table 1 is measured on a different population: papers by
+The arXiv column of Table 5 is measured on a different population: papers by
 many authors, an unknown proportion of which were written with LLM
 assistance. Ten rows rose between the two windows. Of these, six have an LR
 interval above 1 in the specifications, and one, `ALTERNATIVE_FRAMING`, has an
 interval that spans 1. The remaining three are `PARTICIPIAL_TAIL` and the two
 vocabulary rows, for which steering and domain terms account for the
 disagreement. Two patterns rose by a factor of approximately five: the negated
-apposition (5.01) and "rather than" (5.22).
+apposition (5.01) and "rather than" (5.22). In NLP papers, Zamaraeva et al.
+[34] found a sevenfold rise of "rather than" between 2019 and 2026, and a
+fourfold rise of the postposed "X, not Y", which includes the negated
+apposition. Although the field and the method differ, both studies find the
+same two forms among the largest increases.
 
 The abstracts of the same papers show the same direction of change:
 `PARTICIPIAL_TAIL` rose 2.83 times, "rather than" 2.90 times and `TRICOLON`
 1.44 times. Of the ten constructions with sufficient findings in both
 abstracts and bodies, eight have a body ratio within the abstract interval.
 The other two, `PARTICIPIAL_TAIL` and `ABSTRACT_ADVERB`, rose more in bodies
-than in abstracts. The increase is therefore not confined to abstracts.
+than in abstracts. The increase is therefore not confined to abstracts
+(Figure 3).
+
+![](images/paper/F3.png)
+
+**Figure 3.** The change from earlier to later arXiv papers, as a ratio of
+rates, in abstracts (squares) and in bodies (circles), with 95% intervals.
+Starred rows have a body ratio outside the abstract interval. For both, the
+body ratio is above the abstract ratio.
+
+Figure 4 places each row of Table 5 by its LR in the specifications and by
+its change in published papers.
+
+![](images/paper/F4.png)
+
+**Figure 4.** Each row of Table 5 placed by its arXiv change (x) and its LR in
+the specifications (y), both on log scales, with 95% intervals. Filled circles
+are constructions and open circles are patterns, labeled with their
+construction. Rows in the upper right rose in published papers and are
+overused in the LLM corpus. Four rows have an LR below 1 in the specifications
+and an arXiv ratio above 1: `EMPHATIC_REFLEXIVE`, `PARTICIPIAL_TAIL`,
+`ABSTRACT_ADVERB` and `LLM_DICTION`. The last two measure vocabulary in this
+corpus (Section 5.1). The third vocabulary row, `BORROWED_RIGOUR`, has an LR
+of 2.33.
 
 These ratios are correlations in time. The later window also differs in
 topic, with new work on accelerators for LLMs and on LLMs for chip design, and
@@ -801,14 +893,14 @@ part of the change may be attributable to that difference (Section 9.1).
 
 ### 5.3 The object relative
 
-Clark, Martin and Mahowald [9] report that frontier models overuse object
+Clark, Martin and Mahowald [10] report that frontier models overuse object
 relatives without a relativizer, and underuse those with one, in
 conversation. `OBJECT_RELATIVE` was written to test that claim in
 specifications. The zero form matches a relative clause with an object gap and
 no relativizer. The "that" form matches the same clause introduced by "that".
 A third pattern, `aux_object_relative`, matches the clause when the verb
 follows an auxiliary, in either form. It has 10 LLM and 19 pool findings,
-which complete the totals of 48 and 93 in Table 1.
+which complete the totals of 48 and 93 in Table 5.
 
 The LLM corpus contains 37 zero findings and 1 "that" finding. The pool
 contains 32 and 42 respectively: human writers of specifications use the two
@@ -889,6 +981,18 @@ The pool rate is therefore inflated, and the LR for the corrective contrast is
 biased downward. On genuine findings alone, it would be approximately twice as
 high.
 
+Zamaraeva et al. [34] report the same imbalance for a regular expression.
+Their pattern for "X, not Y" was 38 percent precise on ACL 2019 text and 94
+percent on 2026 text, as judged by an LLM, and a human check of a sample
+agreed with that judge (Cohen's κ = 0.79). They attribute much of the
+imprecision to text extracted from PDF files, where a comma before "not" often
+has nothing to do with the construction. Correcting for it made the rise of
+"X, not Y" the steepest in their family. Boggia [35] found the same imbalance
+on an Italian gold standard: the detector was 82 percent precise on model text
+and 17 percent precise on human text, where the same markers mostly served as
+ordinary contrasts. The bias runs in the same direction as here: lower precision in the earlier or human text conceals part of the
+increase.
+
 ### 7.2 Guards for the zero object relative
 
 The zero object relative is defined by the absence of a word, so a parser
@@ -906,7 +1010,9 @@ failure type observed at least twice in the development set: a verb parsed as
 the head after a pronoun or after a noun, a form of "be" parsed as the head,
 an embedded question, a fronted phrase without a comma, and a subordinate
 clause without a comma. Each guard was required to retain 90 percent of the
-genuine held-out findings in each corpus.
+genuine held-out findings in each corpus. Table 7 gives the result.
+
+**Table 7.** The guards on held-out findings of the zero object relative.
 
 | Held-out set | False findings dropped | Genuine findings kept |
 |---|---|---|
@@ -917,14 +1023,14 @@ The guards removed more findings from human text than from LLM
 text. Pool findings fell from 57 to 32, arXiv findings outside the abstracts
 from 751 to 153, and LLM findings from 41 to 37. A subsequent reading found 15
 of 20 pool findings to be genuine, compared with 9 of 20 before. The LR rose
-from 8.70 to 14.32, with the lower bound of its interval at 7.43 (Table 1).
+from 8.70 to 14.32, with the lower bound of its interval at 7.43 (Table 5).
 
 The guards also changed the arXiv result. Before the guards were applied, the
 ratio of zero to "that" object relatives rose by a factor of 1.59 (1.12 to
 2.27) between the two windows; after they were applied, it rose by a factor
 of 3.73 (2.19 to 6.16). The guards removed 359 of the 411 zero findings from
 before LLMs and 239 of the 340 from after, and a reading of the earlier
-findings had found almost all of them to be false. The earlier figure
+findings had found almost all of them to be false. The earlier ratio
 therefore measured parser errors in both windows. In human specifications, the
 zero form now occurs approximately as often as the "that" form, whereas before
 the guards were applied it appeared almost twice as common.
@@ -935,7 +1041,9 @@ ticfinder parses with spaCy's `en_core_web_md`, a convolutional model. The
 transformer model `en_core_web_trf` parses more accurately but at greater
 computational cost. The same held-out findings were parsed with `trf`, which
 retains a finding when it produces a relative-clause arc from the head noun to
-the matched verb.
+the matched verb. Table 8 compares the two parsers.
+
+**Table 8.** `md` with guards and `trf` on the same held-out findings.
 
 | Held-out set | `md` with guards: false dropped, genuine kept | `trf`: false dropped, genuine kept |
 |---|---|---|
@@ -990,7 +1098,9 @@ corrective contrast follows at 0.02 and 0.46 percent.
 
 The blog labels of Section 4.1 test whether density predicts an editor's
 decisions. Each blog post was analyzed as first committed, and each label was
-assigned to its paragraph in the draft.
+assigned to its paragraph in the draft (Table 9).
+
+**Table 9.** Blog labels by paragraph density.
 
 | Paragraphs | Rewritten / deleted / accepted | prec* |
 |---|---|---|
@@ -998,13 +1108,27 @@ assigned to its paragraph in the draft.
 | not dense | 39 / 261 / 25 | 0.61 |
 
 One deleted finding is left out, of `TRAILING_LIGHT_VERB`, which has no pool
-rate, so the table holds 299 of the 300 deleted findings.
+rate, so Table 9 holds 299 of the 300 deleted findings.
 
 The difference is 0.39 (0.25 to 0.53), and the editor retained none of the
 findings in dense paragraphs. Over the same edits, the proportion of
 paragraphs containing a dense construction fell from 4.22 percent of draft
 paragraphs (24 of 569) to 0.74 percent of final paragraphs (4 of 544), and it
-fell in 6 of the 7 blog posts.
+fell in 6 of the 7 blog posts. Figure 5 shows one of the posts as first
+committed and as published.
+
+![](images/paper/F5.png)
+
+**Figure 5.** One blog post as first committed and as published, one cell per
+paragraph in document order. A cell's shade is the paragraph's findings over
+the count expected at the spec pool rate for its length, capped at 6. A white
+cell is a paragraph without findings. An outlined cell is a dense paragraph
+under the Poisson test of Section 8.1, which asks whether one construction
+occurs more often than chance would explain. The shade sums all constructions,
+so a short paragraph with a few findings can be dark and not dense. The draft
+has 83 paragraphs and the published version 95, so cells at the same position
+are different paragraphs. The draft has 10 dense paragraphs and the published
+version has 1.
 
 The evidential base is thin. Of the 132 accepted findings, 107 lie in
 sentences that changed after the first draft and therefore could not be
@@ -1040,10 +1164,27 @@ that of the pool. Candidates were ranked by the log-likelihood statistic G², a
 use of the term distinct from the LR of Section 4.3. A candidate whose
 occurrences shared their root word with those of a higher-ranked candidate in
 80 percent of cases was merged into that candidate. The top 200 candidates
-were written to a file before any held-out or arXiv figure was computed.
+were written to a file before any held-out or arXiv ratio was computed.
+
+The closest prior method is that of Shaib et al. [36], who counted syntactic
+templates in generated text: runs of four to eight consecutive part-of-speech
+tags that recur within a corpus. A subtree differs from a template in three
+respects. A subtree follows dependency arcs, so the words of a subtree need
+not be adjacent. Two shapes with the same tags can also differ in their
+relation to the verb. As tags, "every" on a subject and "every" on the object
+of a preposition are both a determiner followed by a noun, yet the miner
+ranked them as separate candidates (ranks 27 and 11), with held-out LRs of
+11.31 and 6.42 (`every_subject` and `every_object`, Table 12). Candidates here
+are ranked against a human corpus of the same register, whereas templates are
+ranked by frequency within one corpus and then compared with human reference
+texts for the same task. The mined shapes also became detectors that report
+each instance to an editor, while templates serve as a corpus-level measure
+of diversity.
 
 Mining many thousands of shapes guarantees some large ratios by chance alone,
-so the ranking was tested in three ways.
+so the ranking was tested in three ways (Table 10).
+
+**Table 10.** Tests of the mined ranking.
 
 | Test | Threshold | Result |
 |---|---|---|
@@ -1063,12 +1204,25 @@ ticfinder pattern in more than 10 percent of its occurrences. From the 49
 replicated candidates, the author selected four groups to name: semicolon
 clause joins, "every" and "no" on a subject or object, a sentence ending in
 "verb it." together with "its" on a subject, and stacked clauses without a
-linking word.
+linking word. Figure 6 shows the 13 mined subtrees in these groups.
+
+![](images/paper/F6.png)
+
+**Figure 6.** The 13 mined subtrees of the four groups chosen for detectors,
+by group and rank. The left panel gives each subtree's held-out LR and the
+right panel its change in arXiv papers, both with 95% intervals. A row with a pattern name gives the
+subtree's rank and the ticfinder pattern built from it. The five
+stacked-clause rows are five subtrees of one group left for later work
+(Section 8.3), so they carry the rank alone. All 13 held-out intervals lie
+above 1, and all 13 arXiv ratios are above 1.
 
 ### 8.3 Detectors from mined shapes
 
-The first three groups were implemented as constructions with seven
-patterns in all. The fourth, stacked clauses, was left for later work (Section 9.3).
+The first three groups were implemented as constructions with seven patterns
+in all (Table 11). The fourth, stacked clauses, was left for later work
+(Section 9.3).
+
+**Table 11.** Constructions built from the mined groups.
 
 | Construction | Pattern | Matches |
 |---|---|---|
@@ -1085,7 +1239,10 @@ reading of 20 findings per pattern in each corpus found four patterns accurate
 as built. The remaining three received guards, which were evaluated on a fresh
 draw, and each guard retained at least 90 percent of the genuine findings.
 
-The LRs were measured on the held-out halves, which the miner had not ranked.
+The LRs were measured on the held-out halves, which the miner had not ranked
+(Table 12).
+
+**Table 12.** Held-out LRs and arXiv change of the mined patterns.
 
 | Pattern | Findings, LLM / pool | Held-out LR (95% CI) | arXiv change (95% CI) |
 |---|---|---|---|
@@ -1102,6 +1259,14 @@ half for an LR to be computed. Under the levels of Section 3.3, all six are
 classified as `high`. The semicolon clause join rose most in published
 papers, by a factor of 3.05. Detecting it requires a parse, because a
 semicolon alone also separates list items and clauses joined by "however".
+
+The overuse of the semicolon clause join runs against an earlier finding.
+Two studies reviewed by Terčon and Dobrovoljc [28] found fewer semicolons in
+AI-generated text than in human text. Those two studies counted all
+semicolons, including the ones that separate list items. ticfinder counts
+only the semicolon clause join. In the LLM corpus of this paper, the join
+occurs ten times as often per word as in the spec pool (Table 12). The two
+studies also measured earlier models, in genres other than specifications.
 
 Editor labels for these constructions cannot yet be measured. The blog
 waivers all predate the constructions, so none of their findings can count as
@@ -1149,6 +1314,18 @@ authors using unknown tools. The comparison is correlational: it shows that
 the constructions increased, and changes in topic and other developments in
 the field may account for part of that increase.
 
+One account of why LLMs produce such constructions comes from Zamaraeva et
+al. [34], who conjecture that antithesis is a side effect of post-training on
+pairwise preferences. They found that raters of preference data and open
+reward models favor "rather than", and that an instruction to be honest
+promotes it.
+
+Shaib et al. [36] offer a different account for repeated syntax in general.
+They found 76 percent of the templates in model text in pre-training data,
+compared with 35 percent for human-written text, and found that fine-tuning
+and alignment did not remove them. The account concerns tag sequences in
+general and does not single out any construction measured here.
+
 Each measurement is also bounded by the parser. ticfinder uses `md` for speed,
 and Section 7 shows how parse errors in human text can inflate a human rate
 and conceal overuse. Where precision differs between the corpora, the reported
@@ -1159,11 +1336,13 @@ ratios are lower than the ratios for genuine instances.
 A large ratio indicates that a construction is typical of LLM drafts in a
 given register. It does not indicate that any particular instance should be
 rewritten. Every construction that ticfinder reports is legitimate English in
-some context, and the decision rests with the editor. In the blog edits, the
-negated apposition, the pattern with the largest ratio, had 0 rewritten and 8
-accepted findings. A corrective contrast is justified
-when the rejected alternative is one that the reader might plausibly hold, and
-in a debugging narrative it often was (Section 2.2).
+some context, and the decision rests with the editor. Boggia [35] argues for
+the same position on the corrective forms: the target is "calibration to the
+human rate for each genre, not elimination". In the blog edits, the negated
+apposition, the pattern with the largest ratio, had 0 rewritten and 8 accepted
+findings. A corrective contrast is justified when the rejected alternative is
+one that the reader might plausibly hold, and in a debugging narrative it
+often was (Section 2.2).
 
 That observation motivated the concept of licensing: a construction is a
 habit when nothing in its context licenses it. The first test of this concept
@@ -1193,15 +1372,18 @@ construction distributed through a document was retained in 25 of 64 cases.
 **Other models and writers.** Three corpora would test whether the overuse
 holds beyond a single project. Specifications generated by three models from
 different vendors, using fixed prompts and no style rules, can be compared
-with the spec pool. The scientific abstracts in RAID [19] and M4 [20] can be
+with the spec pool. The scientific abstracts in RAID [22] and M4 [23] can be
 compared with arXiv abstracts from before LLMs. Comments in the `pacino` code
 can be compared with comments in open-source projects committed before 2022.
 The test is whether the negated apposition, the zero object relative and the
 six mined patterns retain an LR whose lower bound is above 1.
 
+**Causes.** Whether the preference account of Section 9.1 extends to the
+negated apposition and the zero object relative remains open.
+
 **Other editors.** Two public datasets release LLM drafts together with human
-edits. LAMP [33] contains 1,057 paragraphs from three models, edited by 18
-professional writers, mostly in literary fiction. Beemo [34] contains 2,187
+edits. LAMP [37] contains 1,057 paragraphs from three models, edited by 18
+professional writers, mostly in literary fiction. Beemo [38] contains 2,187
 short outputs from ten open models, edited by 27 editors who were asked to
 make the texts more human-like. Each pair of versions can be labeled in the
 same way that `harvest.py` labels the blog posts. Both datasets bias what
@@ -1253,7 +1435,7 @@ LLM text on held-out documents. An editor receives named, located findings,
 each accompanied by its construction's measured rate, and decides what to
 revise.
 
-ticfinder, the evaluation scripts, the reports underlying each table in this
+ticfinder, the evaluation scripts, the reports underlying each table and figure in this
 paper and the blog labels are released under the Apache 2.0 license at
 https://github.com/uarchlabs/ticfinder. The README identifies the release that
 corresponds to this paper and explains how to reproduce each result. The LLM
@@ -1273,133 +1455,147 @@ doi:10.1207/s15516709cog1202_4
 *Cognition*, vol. 68, no. 1, pp. 1–76, 1998.
 doi:10.1016/S0010-0277(98)00034-1
 
-[3] D. S. Race and M. C. MacDonald, "The use of 'that' in the production and
+[3] Pacino placeholder reference
+
+[4] D. S. Race and M. C. MacDonald, "The use of 'that' in the production and
 comprehension of object relative clauses," in *Proc. 25th Annual Meeting of
 the Cognitive Science Society*, pp. 946–951, 2003.
 https://escholarship.org/uc/item/5n3394p8
 
-[4] J. Hale, "A probabilistic Earley parser as a psycholinguistic model," in
+[5] J. Hale, "A probabilistic Earley parser as a psycholinguistic model," in
 *Proc. 2nd Meeting of the North American Chapter of the Association for
 Computational Linguistics (NAACL)*, 2001. doi:10.3115/1073336.1073357
 
-[5] R. Levy, "Expectation-based syntactic comprehension," *Cognition*,
+[6] R. Levy, "Expectation-based syntactic comprehension," *Cognition*,
 vol. 106, no. 3, pp. 1126–1177, 2008. doi:10.1016/j.cognition.2007.05.006
 
-[6] M. van Schijndel and T. Linzen, "Single-stage prediction models do not
+[7] M. van Schijndel and T. Linzen, "Single-stage prediction models do not
 explain the magnitude of syntactic disambiguation difficulty," *Cognitive
 Science*, vol. 45, no. 6, e12988, 2021. doi:10.1111/cogs.12988
 
-[7] J. Lüdtke, C. K. Friedrich, M. De Filippis, and B. Kaup, "Event-related
+[8] J. Lüdtke, C. K. Friedrich, M. De Filippis, and B. Kaup, "Event-related
 potential correlates of negation in a sentence–picture verification
 paradigm," *Journal of Cognitive Neuroscience*, vol. 20, no. 8,
 pp. 1355–1370, 2008. doi:10.1162/jocn.2008.20093
 
-[8] M. S. Nieuwland and G. R. Kuperberg, "When the truth is not too hard to
+[9] M. S. Nieuwland and G. R. Kuperberg, "When the truth is not too hard to
 handle: An event-related potential study on the pragmatics of negation,"
 *Psychological Science*, vol. 19, no. 12, pp. 1213–1218, 2008.
 doi:10.1111/j.1467-9280.2008.02226.x
 
-[9] T. H. Clark, M. B. Martin, and K. Mahowald, "Why is AI-generated language
+[10] T. H. Clark, M. B. Martin, and K. Mahowald, "Why is AI-generated language
 so hard to understand?," arXiv:2610.29162, 2026.
 
-[10] J. Wu, S. Yang, R. Zhan, Y. Yuan, L. S. Chao, and D. F. Wong, "A survey
+[11] J. Wu, S. Yang, R. Zhan, Y. Yuan, L. S. Chao, and D. F. Wong, "A survey
 on LLM-generated text detection: Necessity, methods, and future directions,"
 *Computational Linguistics*, vol. 51, no. 1, pp. 275–338, 2025.
 doi:10.1162/coli_a_00549
 
-[11] E. Mitchell, Y. Lee, A. Khazatsky, C. D. Manning, and C. Finn,
+[12] E. Mitchell, Y. Lee, A. Khazatsky, C. D. Manning, and C. Finn,
 "DetectGPT: Zero-shot machine-generated text detection using probability
 curvature," in *Proc. 40th Int. Conf. on Machine Learning (ICML)*, PMLR 202,
 pp. 24950–24962, 2023.
 
-[12] A. Hans, A. Schwarzschild, V. Cherepanova, H. Kazemi, A. Saha,
+[13] A. Hans, A. Schwarzschild, V. Cherepanova, H. Kazemi, A. Saha,
 M. Goldblum, J. Geiping, and T. Goldstein, "Spotting LLMs with Binoculars:
 Zero-shot detection of machine-generated text," in *Proc. 41st Int. Conf. on
 Machine Learning (ICML)*, PMLR 235, pp. 17519–17537, 2024.
 
-[13] I. Solaiman et al., "Release strategies and the social impacts of
+[14] I. Solaiman et al., "Release strategies and the social impacts of
 language models," OpenAI report, arXiv:1908.09203, 2019.
 
-[14] V. Verma, E. Fleisig, N. Tomlin, and D. Klein, "Ghostbuster: Detecting
+[15] V. Verma, E. Fleisig, N. Tomlin, and D. Klein, "Ghostbuster: Detecting
 text ghostwritten by large language models," in *Proc. NAACL 2024 (Long
 Papers)*, pp. 1702–1717, 2024. doi:10.18653/v1/2024.naacl-long.95
 
-[15] J. Kirchenbauer, J. Geiping, Y. Wen, J. Katz, I. Miers, and T. Goldstein,
-"A watermark for large language models," in *Proc. 40th Int. Conf. on Machine
-Learning (ICML)*, PMLR 202, pp. 17061–17084, 2023.
-
-[16] P. Wang, L. Li, K. Ren, B. Jiang, D. Zhang, and X. Qiu, "SeqXGPT:
-Sentence-level AI-generated text detection," in *Proc. EMNLP 2023*,
-pp. 1144–1156, 2023. ACL Anthology 2023.emnlp-main.73
-
-[17] Y. Wang et al., "SemEval-2024 Task 8: Multidomain, multimodel and
-multilingual machine-generated text detection," in *Proc. 18th Int. Workshop
-on Semantic Evaluation (SemEval-2024)*, pp. 2057–2079, 2024.
-doi:10.18653/v1/2024.semeval-1.279
-
-[18] S. Gehrmann, H. Strobelt, and A. M. Rush, "GLTR: Statistical detection
-and visualization of generated text," in *Proc. ACL 2019: System
-Demonstrations*, pp. 111–116, 2019. doi:10.18653/v1/P19-3019
-
-[19] L. Dugan et al., "RAID: A shared benchmark for robust evaluation of
-machine-generated text detectors," in *Proc. ACL 2024 (Long Papers)*,
-pp. 12463–12492, 2024. doi:10.18653/v1/2024.acl-long.674
-
-[20] Y. Wang et al., "M4: Multi-generator, multi-domain, and multi-lingual
-black-box machine-generated text detection," in *Proc. EACL 2024 (Long
-Papers)*, pp. 1369–1407, 2024. doi:10.18653/v1/2024.eacl-long.83
-
-[21] R. Roy et al., "A comprehensive dataset for human vs. AI generated text
-detection," Defactify 4 workshop at AAAI 2025, arXiv:2510.22874, 2025.
-
-[22] T. Burns, vale-ai-tells, https://github.com/tbhb/vale-ai-tells (MIT
-license; accessed 2026-12-02).
-
-[23] JMill, deslop, https://github.com/JMill/deslop (MIT license; accessed
-2026-12-02).
-
-[24] K. Sunkam, vale-ai-tells, https://github.com/krishnasunkam/vale-ai-tells
-(MIT license; accessed 2026-12-02).
-
-[25] A. Reinhart, B. Markey, M. Laudenbach, K. Pantusen, R. Yurko,
-G. Weinberg, and D. W. Brown, "Do LLMs write like humans? Variation in
-grammatical and rhetorical styles," *Proceedings of the National Academy of
-Sciences*, vol. 122, no. 8, e2422455122, 2025. doi:10.1073/pnas.2422455122
-
-[26] D. Kobak, R. González-Márquez, E.-Á. Horvát, and J. Lause, "Delving into
-LLM-assisted writing in biomedical publications through excess vocabulary,"
-*Science Advances*, vol. 11, no. 27, eadt3813, 2025.
-doi:10.1126/sciadv.adt3813
-
-[27] W. Liang et al., "Mapping the increasing use of LLMs in scientific
-papers," in *Proc. Conference on Language Modeling (COLM)*, 2024.
-arXiv:2404.01268
-
-[28] W. Liang et al., "Monitoring AI-modified content at scale: A case study on
-the impact of ChatGPT on AI conference peer reviews," in *Proc. 41st Int.
-Conf. on Machine Learning (ICML)*, PMLR 235, pp. 29575–29620, 2024.
-
-[29] Pacino placeholder reference
-
-[30] T. Kumarage, J. Garland, A. Bhattacharjee, K. Trapeznikov, S. Ruston, and
+[16] T. Kumarage, J. Garland, A. Bhattacharjee, K. Trapeznikov, S. Ruston, and
 H. Liu, "Stylometric detection of AI-generated text in Twitter timelines,"
 arXiv:2303.03697, 2023.
 
-[31] Z. M. Kim, K. Lee, P. Zhu, V. Raheja, and D. Kang, "Threads of subtlety:
+[17] Z. M. Kim, K. Lee, P. Zhu, V. Raheja, and D. Kang, "Threads of subtlety:
 Detecting machine-generated texts through discourse motifs," in *Proc. 62nd
 Annu. Meeting of the Association for Computational Linguistics (Vol. 1: Long
 Papers)*, pp. 5449–5474, 2024.
 
-[32] A. Muñoz-Ortiz, C. Gómez-Rodríguez, and D. Vilares, "Contrasting
+[18] J. Kirchenbauer, J. Geiping, Y. Wen, J. Katz, I. Miers, and T. Goldstein,
+"A watermark for large language models," in *Proc. 40th Int. Conf. on Machine
+Learning (ICML)*, PMLR 202, pp. 17061–17084, 2023.
+
+[19] P. Wang, L. Li, K. Ren, B. Jiang, D. Zhang, and X. Qiu, "SeqXGPT:
+Sentence-level AI-generated text detection," in *Proc. EMNLP 2023*,
+pp. 1144–1156, 2023. ACL Anthology 2023.emnlp-main.73
+
+[20] Y. Wang et al., "SemEval-2024 Task 8: Multidomain, multimodel and
+multilingual machine-generated text detection," in *Proc. 18th Int. Workshop
+on Semantic Evaluation (SemEval-2024)*, pp. 2057–2079, 2024.
+doi:10.18653/v1/2024.semeval-1.279
+
+[21] S. Gehrmann, H. Strobelt, and A. M. Rush, "GLTR: Statistical detection
+and visualization of generated text," in *Proc. ACL 2019: System
+Demonstrations*, pp. 111–116, 2019. doi:10.18653/v1/P19-3019
+
+[22] L. Dugan et al., "RAID: A shared benchmark for robust evaluation of
+machine-generated text detectors," in *Proc. ACL 2024 (Long Papers)*,
+pp. 12463–12492, 2024. doi:10.18653/v1/2024.acl-long.674
+
+[23] Y. Wang et al., "M4: Multi-generator, multi-domain, and multi-lingual
+black-box machine-generated text detection," in *Proc. EACL 2024 (Long
+Papers)*, pp. 1369–1407, 2024. doi:10.18653/v1/2024.eacl-long.83
+
+[24] R. Roy et al., "A comprehensive dataset for human vs. AI generated text
+detection," Defactify 4 workshop at AAAI 2025, arXiv:2510.22874, 2025.
+
+[25] T. Burns, vale-ai-tells, https://github.com/tbhb/vale-ai-tells (MIT
+license; accessed 2026-12-02).
+
+[26] JMill, deslop, https://github.com/JMill/deslop (MIT license; accessed
+2026-12-02).
+
+[27] K. Sunkam, vale-ai-tells, https://github.com/krishnasunkam/vale-ai-tells
+(MIT license; accessed 2026-12-02).
+
+[28] L. Terčon and K. Dobrovoljc, "Linguistic characteristics of AI-generated
+text: A survey," arXiv:2510.05136, 2025.
+
+[29] A. Reinhart, B. Markey, M. Laudenbach, K. Pantusen, R. Yurko,
+G. Weinberg, and D. W. Brown, "Do LLMs write like humans? Variation in
+grammatical and rhetorical styles," *Proceedings of the National Academy of
+Sciences*, vol. 122, no. 8, e2422455122, 2025. doi:10.1073/pnas.2422455122
+
+[30] A. Muñoz-Ortiz, C. Gómez-Rodríguez, and D. Vilares, "Contrasting
 linguistic patterns in human and LLM-generated news text," *Artificial
 Intelligence Review*, vol. 57, art. 265, 2024, doi:
 10.1007/s10462-024-10903-2.
 
-[33] T. Chakrabarty, P. Laban, and C.-S. Wu, "Can AI writing be salvaged?
+[31] D. Kobak, R. González-Márquez, E.-Á. Horvát, and J. Lause, "Delving into
+LLM-assisted writing in biomedical publications through excess vocabulary,"
+*Science Advances*, vol. 11, no. 27, eadt3813, 2025.
+doi:10.1126/sciadv.adt3813
+
+[32] W. Liang et al., "Mapping the increasing use of LLMs in scientific
+papers," in *Proc. Conference on Language Modeling (COLM)*, 2024.
+arXiv:2404.01268
+
+[33] W. Liang et al., "Monitoring AI-modified content at scale: A case study on
+the impact of ChatGPT on AI conference peer reviews," in *Proc. 41st Int.
+Conf. on Machine Learning (ICML)*, PMLR 235, pp. 29575–29620, 2024.
+
+[34] O. Zamaraeva, A. Gude, R. Santos-Ríos, and C. Gómez-Rodríguez, "I would
+rather quit NLP than read another paper like this: The rise of antithesis in
+NLP papers," arXiv:2610.10092, 2026.
+
+[35] F. Boggia, "Artificial epanorthosis: Why large language models overuse a
+classical rhetorical figure, and how to mitigate it," arXiv:2607.21498, 2026.
+
+[36] C. Shaib, Y. Elazar, J. J. Li, and B. C. Wallace, "Detection and
+measurement of syntactic templates in generated text," in *Proc. EMNLP 2024*,
+pp. 6416–6431, 2024. doi:10.18653/v1/2024.emnlp-main.368
+
+[37] T. Chakrabarty, P. Laban, and C.-S. Wu, "Can AI writing be salvaged?
 Mitigating idiosyncrasies and improving human-AI alignment in the writing
 process through edits," in *Proc. CHI Conference on Human Factors in
 Computing Systems*, 2025. arXiv:2409.14509.
 
-[34] E. Artemova, J. Lucas, S. Venkatraman, J. Lee, S. Tilga, A. Uchendu, and
+[38] E. Artemova, J. Lucas, S. Venkatraman, J. Lee, S. Tilga, A. Uchendu, and
 V. Mikhailov, "Beemo: Benchmark of expert-edited machine-generated outputs,"
 in *Proc. NAACL*, 2025. arXiv:2411.04032.
