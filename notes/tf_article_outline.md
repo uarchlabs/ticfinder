@@ -139,6 +139,7 @@ AI-text detection.
    70% for the four largest constructions in the TF-019 harvest. Only
    `TRICOLON` (103) and `ALTERNATIVE_FRAMING` (34) have more than 15
    labelled findings, so mark prec* rows that rest on few labels.
+   External editors (LAMP, Beemo): `eval/external-2026-12-04.md`.
 7. **Precision in human text.** Detectors firing on normative spec
    language; guards measured on held-out readings; the `md` and `trf`
    parsers compared.

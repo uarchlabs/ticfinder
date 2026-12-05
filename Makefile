@@ -33,3 +33,4 @@ regress:
 	python3 eval/density.py selftest
 	python3 eval/mine.py selftest
 	python3 eval/figures.py selftest
+	python3 eval/external.py selftest

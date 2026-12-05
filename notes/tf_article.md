@@ -676,14 +676,13 @@ interval: med when it exceeds 1, and high when it is 3 or greater. Because the
 rule depends on the interval, a pattern with few findings cannot attain a level
 on the strength of a large point estimate alone.
 
-Detector precision affects the LR. A false positive in the pool raises the
-pool rate and thereby lowers the LR. The precision of LLM-side findings was
-checked for each construction and pattern with an LR, and that of pool-side
-findings for the main constructions, by reading 20 randomly selected findings
-in each case and recording only the counts (Section 7). A finding is genuine
-when the reading confirms it as an instance of the construction, and false
-otherwise. Where pool findings are genuine less often than LLM findings, as
-for the corrective contrast, the LR understates the overuse.
+Detector precision affects the LR. A false positive in the pool raises the pool
+rate and thereby lowers the LR.  The precision of LLM-side findings was checked
+by reading 20 randomly selected findings for each construction and pattern
+having an LR. Pool-side findings were read for the corrective contrast (82
+findings of the coordinated and cleft patterns), the zero object relative (20),
+and the seven patterns of the mined constructions (20 each), recording only the
+counts (Section 7).
 
 ### 4.4 Published papers before and after LLMs
 

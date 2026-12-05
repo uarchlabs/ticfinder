@@ -391,11 +391,13 @@ Tidied after TF-004. Step numbers are kept stable because task files
 cite them, so they do not give the order of work. The order is listed
 after the steps.
 
-Done: steps 1 to 11, 13 to 23, and 26 to 29. Step 13 was done in two halves:
-density as step 21 and subtree mining as step 22. Planned: steps 12, 24 and 25. The list stays in step
+Done: steps 1 to 11, 13 to 23, 25 to 29 and 31. Step 13 was done in two halves:
+density as step 21 and subtree mining as step 22. Planned: steps 12, 24 and 30. The list stays in step
 order, so the numbers render as written.
 
-The roadmap is done except step 12 (2026-11-30). Step 12 waits on
+The roadmap was marked done except step 12 on 2026-11-30. Steps 24
+to 29 were added later for the article, and step 24 is still
+planned. Step 12 waits on
 blog edits made with the current ticfinder report, which give the
 accepted labels it needs. Debt rows 5 and 9 wait on the same labels.
 Further work (stacked clauses, the `semicolon_join` shape, the eval
@@ -726,18 +728,22 @@ not planned.
        BSD-3-Clause repo, no separate data license). 1,057 paragraphs
        from GPT-4o, Claude 3.5 Sonnet and Llama 3.1 70B, about 217k
        words, edited by 18 professional writers. Mostly literary
-       fiction. 8,035 span edits carry one of 7 categories (Cliche,
-       Purple Prose, Poor Sentence Structure and others): cross-tab
-       findings against them. The file is malformed JSON and needs a
-       repair before it loads. Writers were trained on the categories
-       first, and there is no writer id.
+       fiction. 8,035 span edits carry one of 11 categories (Cliche,
+       Purple Prose, Poor Sentence Structure and others); 7 hold all
+       but 34 of them. Cross-tab findings against them. The file is
+       malformed JSON and needs a repair before it loads. Writers were
+       trained on the categories first. Each item's `id` names its
+       writer and batch (W1 to W18), so a bootstrap over writers is
+       possible as a later check; TF-026 resampled items.
     2. Beemo (Artemova et al., NAACL 2025, arXiv 2411.04032; Hugging
        Face `toloka/beemo`). 2,187 short outputs from 10 open models
        (QA, summaries, rewrites), edited by 27 editors. Prompts are
        CC-BY-NC, edits MIT. Editors were told to make texts "more
        human-like" at a 20 to 40% edit ratio, and texts needing no
        edit were discarded, so rewrite rates run high and the accepted
-       side is thin.
+       side is thin. The edits run heavier than the stated ratio: the
+       median draft-to-edit similarity is about 0.40 (difflib, 300
+       items).
     Rejected: CoAuthor (GPT-3 suggestions), PRELUDE (simulated edits),
     APT-Eval (LLMs editing human text). Wikipedia AI cleanup has no
     released revision set.
@@ -747,7 +753,9 @@ not planned.
     labels on both sides, the ordering agrees with the harvest's prec*.
     Cache the data outside the repo and report counts only. This gives
     the mined constructions their first editor-side numbers (debt row
-    9) and answers the one-editor limit on C10.
+    9) and answers the one-editor limit on C10. Done (TF-026): H1
+    (label check) and H2 failed, H3 gives the mined constructions'
+    first editor-side ratios, H4 is provisional; see section 33.
 26. **Held-out rerun of the C6 rows** (added 2026-12-03). The C6 LRs
     (`cc_negated_apposition`, `zero_object_relative`,
     `cc_parallel_sibling`) are whole-corpus. Recompute them on the
@@ -784,6 +792,24 @@ not planned.
     to match. After a second review, F4's point labels were placed
     again and checked for clashes. No detector, count or report
     changes. Done: see section 32.
+30. **Harvest match fix** (debt row 15, added 2026-12-04).
+    `best_match` in `eval/harvest.py` can replace a better match with
+    a worse one, which moves findings from rewritten to deleted. Fix it
+    with a test row first, re-harvest the 7 blogs and report old and
+    new prec* side by side. Regenerate `eval/labels.jsonl`, and decide
+    whether to turn off difflib's autojunk in both `harvest.py` and
+    `external.py`. Update the blog counts in Sections 4.5 and 8.1 of
+    the article. TF-026's H4 becomes final after this step. It goes
+    before or with step 12, so the new blog labels come from the fixed
+    function.
+31. **Pool reading of two C6 patterns** (added 2026-12-05). The
+    article's claim that pool findings of the corrective contrast are
+    genuine less often than LLM findings rested on the 49% reading of
+    `cc_coordinated` and `cc_cleft` (TF-010). `cc_negated_apposition`
+    and `cc_parallel_sibling` had no pool reading of their own. Read
+    20 pool findings of each from the tables behind the LRs. Done in
+    session, with no task file: 12 of 20 and 10 of 20 genuine; see
+    section 34.
 
 Order: 9 and 10 are done. 11 and 7 do not depend on each other and can
 run side by side. 14 goes after 11, so that one analysis measures the
@@ -816,7 +842,8 @@ After TF-021 the roadmap was marked done except step 12.
 Step 24 was added on 2026-12-01 for the article. It does not depend
 on step 12, and its parts can run in any order. Steps 25 and 26 were
 added on 2026-12-03, also for the article. Neither depends on step 12,
-24 or each other. 26 is the smaller and can go first.
+24 or each other. Both are done. Step 30 was added on 2026-12-04, and
+it goes before or with step 12.
 
 Technical debt outside the steps is in `planning/PROJECT_STATUS.md`,
 and closed rows are in `planning/CLOSED_TECH_DEBT.md`. TF-018 closed
@@ -4955,3 +4982,144 @@ that `check` tests. Six findings in the first drafts were rewritten.
 
 **Verdict.** H1, H2 and H3 hold. The figures are ready to place. None
 is in the article yet.
+
+## 33. TF-026 results (2026-12-04)
+
+Step 25: labels from editors outside this project. ticfinder stayed at
+sha256 94304bee9367 (`en_core_web_md`, default phrase files, code-line
+masker on); no detector, pattern, level, fingerprint, waiver or
+`harvest.py` changed. The new script is `eval/external.py` (sha256
+e0d2d2d42d26). The selftest has 40 rows and runs in `make regress`. The
+report is `eval/external-2026-12-04.md` and `.json`, aggregates only.
+The datasets, a `manifest.json` and the label files with text are
+under `private/external/`.
+
+### Data
+
+| | LAMP | Beemo |
+|---|---|---|
+| source | `salesforce/creativity_eval` 3d029879df68 | `toloka/beemo` 9c014107fe9b |
+| license as found | BSD-3-Clause repo, no data license | MIT edits, model licenses for outputs, CC-BY-NC prompts |
+| items | 1,057 | 2,187 |
+| draft words | 216,897 | 385,588 |
+| findings | 5,435 | 5,820 |
+| sentences with no finding | 6,616 | 19,826 |
+
+All items hold a full draft and a full edited text. LAMP lacked one
+comma between two edit records: 0 items loaded before the repair and
+1,057 after. No parquet reader is installed, so the Beemo rows came as
+JSON from the Hugging Face dataset server, which serves the same
+parquet file (8,345,056 bytes). Six columns were kept, without the
+prompts. Step 25 had three facts wrong, now corrected there: LAMP has
+writer ids, LAMP has 11 edit categories, and Beemo's edits are heavier
+than the stated ratio.
+
+Settled before any label was counted: a row needs 20 findings counted
+as rewritten plus kept; H4 uses construction rows and holds when the
+Spearman correlation is above 0; the LAMP category share counts every
+category a finding overlaps, with a row for sentences without a
+finding added for reference.
+
+### H1: the labels, failed
+
+A reading of 20 findings per dataset (seeds 2602601 and 2602602)
+agreed with the adapter in 12 of 20 for LAMP and 13 of 20 for Beemo,
+under the bar of 18. In all 15 disagreements the reader saw a rewrite
+where the adapter labelled the finding deleted. Two causes:
+
+- `harvest.py`'s `best_match` assigns the full ratio whenever the
+  quick ratio beats the running best, even when the full ratio is
+  lower, so a later sentence can overwrite a better match. It can only
+  move rewritten to deleted. On the full label sets a true maximum
+  moved 807 of 2,157 deleted LAMP findings and 957 of 2,535 deleted
+  LAMP base sentences to rewritten, and 931 of 3,889 and 2,387 of
+  12,360 in Beemo. With it the same draws agree in 16 and 14 of 20.
+- The 0.6 cut labels heavy rewrites deleted, and for edited sentences
+  of 200 or more characters difflib's autojunk lowers the ratio.
+
+The user chose to fix the maximum in `external.py` only, with the 0.6
+cut and the autojunk default unchanged. H1 is recorded as failed on
+the original draws. The ratio cancels the remaining bias only if the
+bias is the same in each row. To show how far rows differ, the report
+gives each row's median sentence length, a descriptive column added
+after H1. Finding sentences are longer than the base in both
+datasets: in Beemo, medians of 96 to 149 characters against 75, and
+in LAMP, 124 to 150 against 108 for 11 of 12 construction rows
+(`PRONOUN_REFERENCE` is 106). The blog harvest uses the same
+function, so the blog rewritten counts are low too: debt row 15.
+
+### Results
+
+Base rewrite rates: LAMP 0.48, Beemo 0.69. Every row's rewrite ratio
+lies between 0.80 and 1.51.
+
+**H2 fails.** Only `CORRECTIVE_CONTRAST` has 20 findings: 1.08 (0.95
+to 1.22) in LAMP and 1.12 (0.99 to 1.24) in Beemo.
+`OBJECT_RELATIVE` (9 and 4), `cc_negated_apposition` (10 and 9) and
+`zero_object_relative` (4 and 1) are too few. Fiction and short
+answers rarely use them.
+
+**H3.** `ABSOLUTE_QUANTIFIER` 1.36 (1.13 to 1.57) in LAMP, the highest
+construction ratio there, and 1.14 (0.99 to 1.29) in Beemo.
+`PRONOUN_REFERENCE` 1.05 (0.86 to 1.26) and 1.15 (0.97 to 1.30).
+`SEMICOLON_JOIN` 0.91 (0.72 to 1.09) in LAMP, too few (14) in Beemo.
+
+**H4, provisional.** In LAMP four constructions qualify:
+`ALTERNATIVE_FRAMING`, `TRICOLON`, `PARTICIPIAL_TAIL` and
+`CORRECTIVE_CONTRAST`. Their Spearman correlation with prec* is 0.80. Their ratios span 1.08 to 1.17 with overlapping intervals, and
+four points carry little weight. In Beemo three qualify, so there is
+no test. The prec* side comes from blog labels made with the unfixed
+`best_match`, so H4 waits on the re-harvest of debt row 15.
+
+In LAMP, 13 to 56% of a construction's rewritten findings touch none
+of the span edits: the editor changed the sentence elsewhere.
+
+**Check.** Five ratios recomputed by hand from the label files match
+the report, primary and secondary.
+
+**Verdict.** H1 and H2 fail, H3 is reported, H4 is provisional. The
+external datasets do not show the paper's most overused constructions
+being rewritten more than other sentences, mostly because they are
+too rare there to test.
+
+## 34. Pool reading of `cc_negated_apposition` and `cc_parallel_sibling` (2026-12-05)
+
+Step 31. Done in a Claude Code session, with no task file. No code,
+count, level or report changed.
+
+**Draw.** The findings are the pool rows of
+`private/specs/findings.jsonl`, the tables at ticfinder sha256
+d35bdf75e9fe that the 2026-12-03 LR report reads: 132
+`cc_negated_apposition` and 37 `cc_parallel_sibling` findings, as in
+the report. For each pattern the findings were taken in file order,
+shuffled with Python's `random.Random(seed)` (seed 30030 for
+`cc_negated_apposition`, 30031 for `cc_parallel_sibling`), and the
+first 20 were read. Counts only. The sentences stay outside the repo.
+
+**Rule.** A finding is genuine when the sentence asserts X and rejects
+Y in its place, the rule TF-009 and TF-010 read by. An additive
+`X, not just Y` keeps Y, so it counts as not genuine, as the TF-010
+split into `cc_additive` treats it.
+
+| pattern | pool genuine | LLM genuine (TF-012) | failure kinds in the pool (count) |
+|---|---|---|---|
+| `cc_negated_apposition` | 12 of 20 | 18 of 20 | additive `not just` (6); a parse with no contrast, such as `while it is not` or a glossary line (2) |
+| `cc_parallel_sibling` | 10 of 20 | 20 of 20 | a negation with no rejected alternative, such as `no longer`, `no matter what`, `has not yet` or `does not change` (7); a restriction with `but not` or a negated modifier (2); a concessive `though not always` (1) |
+
+One `cc_negated_apposition` item is borderline: "there are two traits
+involved, not just one" corrects a count in the form of the additive.
+It is counted as not genuine. Counting it genuine gives 13 of 20.
+
+**Reading.** Both patterns are genuine less often in the pool than in
+the LLM corpus, as the 49% reading found for the coordinated and
+cleft patterns. Both LRs are therefore biased low, and the precision
+flag on these two rows now rests on their own readings. Scaling each
+LR by the ratio of the two genuine shares gives about 29 for
+`cc_negated_apposition` (19.57 times 0.90 over 0.60) and about 20 for
+`cc_parallel_sibling` (9.84 times 1.00 over 0.50). These are rough
+point figures with no interval, from 20 findings a side.
+
+Seven of the ten `cc_parallel_sibling` failures come from a negation
+with no rejected alternative. A guard for them would change pool
+counts and the row's LR, so it waits with debt rows 12 to 14 until the
+article's numbers are fixed.

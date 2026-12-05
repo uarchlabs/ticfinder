@@ -207,3 +207,7 @@ meaning outside this project.
 | near-only pattern | a pattern that holds all but a handful of its construction's findings: its LLM count and its pool count are each within 1 percent of the construction's. A figure that plots the construction leaves it out, as Table 1 does. Only `tricolon` is one | TF-025 |
 | leader line | a thin gray line in F4 from a point label to its point, drawn when the label cannot sit next to the point | TF-025 |
 | label clash | a point label in F4 that touches an interval bar, a marker, another label, a leader line or the legend, or reaches past the axes; `figures.py draw` measures and prints them | TF-025 |
+| kept (external labels) | a draft finding whose fingerprint is still in the edited version. Unlike accepted, it says nothing about intent: the editor may have kept it on purpose or never looked at it | TF-026 |
+| rewrite rate, base rate | rewritten / (rewritten + kept) for a construction's findings; the base rate is the same for draft sentences with no finding, in the same dataset | TF-026 |
+| rewrite ratio | a construction's rewrite rate over the base rate. Above 1 means editors changed its sentences more often than other sentences. It compares rows within one dataset, since each dataset sets its own pressure to edit | TF-026 |
+| span edit | one change in LAMP's edit list: the original words, the new words and one of 11 categories such as Cliche | TF-026 |

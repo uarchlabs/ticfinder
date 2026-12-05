@@ -6,7 +6,7 @@
  FILE:    PROJECT_STATUS.md
  SOURCE:  various
  STATUS:  DRAFT
- UPDATED: 2026-12-03
+ UPDATED: 2026-12-04
  CONTACT: Jeff Nye
 ```
 
@@ -35,7 +35,8 @@ This is a placeholder at present.
 Closed rows are in CLOSED_TECH_DEBT.md, with their numbers; a row
 moves there in the planning update that closes it. Rows 5 and 9 wait
 on step 12, which needs blog edits made with the current ticfinder.
-Row 6 is a standing maintenance note. Rows 8, 10 and 11 moved to
+Row 6 is a standing maintenance note. Row 15 is to be fixed before
+the article is submitted. Rows 8, 10 and 11 moved to
 Future Work on 2026-11-30, when the roadmap was marked done except
 step 12.
 
@@ -43,17 +44,18 @@ step 12.
 |-----|------------------------|-------------------------------------------------------|
 | 5   | density H1 on a thin base | TF-019 H1 holds (prec* 1.00 dense, 0.61 not dense, difference 0.39, 0.25 to 0.53), but only 25 accepted findings could be measured in the draft: 107 of 132 changed sentence after it. The dense side has 0 accepted, and about 10 would remove the difference. Recheck with the cut unchanged on blog labels harvested after TF-019, with step 12's new labels. Evidence: roadmap s.26. |
 | 6   | density rule kept in two places | The paragraph split, the Poisson tail and the dense rule are in `eval/density.py` (with its selftest) and again in `tools/ticfinder.py` for `--density`, to keep ticfinder one script. They agree on the 7 final blogs (TF-019 phase 3). A change to either needs the same change in the other and a rerun of that check. `density.py analyse` and `harvest` are pinned to 572d579f6330 and need `--any-version` at a later ticfinder. |
-| 9   | new constructions untested on the blogs | TF-021 H4 could not be tested: every waiver predates `SEMICOLON_JOIN`, `ABSOLUTE_QUANTIFIER` and `PRONOUN_REFERENCE`, so none of their findings can be accepted, and the editor never saw them (13 rewritten, 0 accepted, 124 open). Retest prec* against existing constructions on blogs edited with these reported, with step 12's labels. Roadmap step 25 (LAMP, Beemo) can give first editor-side numbers before then. Evidence: roadmap s.28. |
+| 9   | new constructions untested on the blogs | TF-021 H4 could not be tested: every waiver predates `SEMICOLON_JOIN`, `ABSOLUTE_QUANTIFIER` and `PRONOUN_REFERENCE`, so none of their findings can be accepted, and the editor never saw them (13 rewritten, 0 accepted, 124 open). Retest prec* against existing constructions on blogs edited with these reported, with step 12's labels. Roadmap step 25 (TF-026) gave first editor-side numbers, as rewrite ratios against sentences with no finding: `ABSOLUTE_QUANTIFIER` 1.36 (1.13 to 1.57) in LAMP and 1.14 (0.99 to 1.29) in Beemo, `PRONOUN_REFERENCE` 1.05 and 1.15 with intervals reaching below 1, `SEMICOLON_JOIN` 0.91 (0.72 to 1.09) in LAMP and too few in Beemo. Read these ratios with care. In LAMP, 10 of 12 construction rows have a ratio between 1.03 and 1.17, whatever the construction. Sentences with a finding are longer than sentences with none: 11 of 12 LAMP construction rows have a median of 124 to 150 characters against a base of 108, and each Beemo row has 96 to 149 against 75. Editors may change long sentences more often, so a ratio near 1.1 may measure length. Cite them only after a rerun against a base rate matched for length. Those editors never saw a ticfinder report, so this does not replace step 12's labels. Evidence: roadmap s.28, s.33. |
 | 12  | `zero_object_relative` misses | Missed: "the constructions this paper measures" (`md` tags `measures`, `counts` as nouns). Also missed on 2026-12-03, in article drafts: "the grammatical constructions a text contains", "several of the constructions ticfinder measures", "a register these studies do not cover". Also missed on 2026-12-03, in the Section 9 draft: "Every construction ticfinder reports" (only `ABSOLUTE_QUANTIFIER` fired, on `every`). As in "several of the constructions ticfinder measures", the clause subject is the proper noun `ticfinder`. Likely cause, from the code (2026-12-03): the pattern needs the clause subject to be a noun phrase opened by a determiner (`tools/ticfinder.py`, the subject walk before `subj_start`), so a bare proper-noun subject never matches. This is a limit of the pattern, not a parse error. A fix changes zero-form counts and the paper's LRs, so it waits until after the article's numbers are fixed. Not misses: "the constructions we measure" and "the LLM-drafted specifications we measured" have a pronoun subject, which `OBJECT_RELATIVE` skips by design (README). Related, not a construction yet: a delayed comparison noun, "apposition occurs 19.57 times and the zero object relative 14.32 times as often per word as in human specifications", rejected by the editor and written by Claude. Add test rows first. Found 2026-12-02. |
 | 13  | `BORROWED_RIGOUR` spelling | The id uses the British spelling. The article prose ("borrowed rigor") and the deslop rule file (`BorrowedRigor.yml`) use American. Rename to `BORROWED_RIGOR`. The id is in `tools/ticfinder-phrases.json`, the README, the eval reports and two waiver files under `waivers/`; fingerprints hash the construction id, so the rename invalidates those waivers and needs a migration (CLAUDE.md, Conventions). `RENAMED_PATTERNS` (`tools/ticfinder.py`) maps pattern names only, as TF-010 used it for `cc_additive`. A construction rename needs the same kind of map so old reports and labels still read. Waits until after the article's numbers are fixed, since the reports and Table 1 name the id. Found 2026-12-03 in a Section 5 review. |
 | 14  | `by construction` phrase false positives | The `BORROWED_RIGOUR` entry `by construction` (`tools/ticfinder-phrases.json`) matches the string anywhere. The borrowed sense is "true by construction", a claim that something holds because of how it was built. In the 2026-12-03 article draft, all five findings are a different sense: the distributive idiom "construction by construction" (lines 37, 91, 285) and "by construction" as "per construction" after a verb or noun ("counts by construction", "grouped by construction", lines 465 and 466). README line 164 has "grouped by construction" too. Possible fix: a guard that skips the phrase when `construction` comes right before it, or when a noun or a verb such as `grouped`, `sorted` or `counts` comes right before it. Add test rows first: yes for "the bound holds by construction", no for the idiom and the grouping sense. A guard changes `BORROWED_RIGOUR` counts and may change Table 1, so it waits until after the article's numbers are fixed, with row 13. Found 2026-12-03 in the article's ticfinder pass. |
+| 15  | `harvest.py` `best_match` keeps a lower match | **Fix before submission.** `best_match` assigns the full difflib ratio whenever the quick ratio beats the running best, even when the full ratio is lower, so a later sentence overwrites a better earlier match. It only ever moves a finding from rewritten to deleted. It undercounts rewritten blog findings, so prec* and the article's blog label counts (Sections 4.5 and 8.1) are affected. On the TF-026 external sets a true maximum moved 807 of 2,157 deleted LAMP findings and 931 of 3,889 deleted Beemo findings to rewritten. `eval/external.py` has the fixed function; `harvest.py` was left as it is. Fix in a new task: correct the function, add a test row first, re-harvest the 7 blogs, report old and new prec* side by side, and decide there whether to turn off difflib's autojunk, which lowers the ratio for sentences of 200 or more characters. TF-026's H4 waits on it. Found 2026-12-04. Evidence: roadmap s.33. |
 
 ---
 
 ## Future Work
 
-Possible work, not planned. The roadmap is done except step 12
-(roadmap s.7). These rows keep their debt numbers.
+Possible work, not planned. The roadmap is done except steps 12
+and 24 (roadmap s.7). These rows keep their debt numbers.
 
 | #   | Item                   | Comments                                              |
 |-----|------------------------|-------------------------------------------------------|
