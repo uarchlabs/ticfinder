@@ -676,13 +676,19 @@ interval: med when it exceeds 1, and high when it is 3 or greater. Because the
 rule depends on the interval, a pattern with few findings cannot attain a level
 on the strength of a large point estimate alone.
 
+Where pool findings are genuine less often than LLM findings, as for the corrective
+contrast, the LR understates the overuse. ticfinder does not correct for this. The
+corrective contrast and its two parallel patterns already have the highest level, 
+so a correction would not change their levels.
+
 Detector precision affects the LR. A false positive in the pool raises the pool
-rate and thereby lowers the LR.  The precision of LLM-side findings was checked
-by reading 20 randomly selected findings for each construction and pattern
-having an LR. Pool-side findings were read for the corrective contrast (82
-findings of the coordinated and cleft patterns), the zero object relative (20),
-and the seven patterns of the mined constructions (20 each), recording only the
-counts (Section 7).
+rate and thereby lowers the LR. LLM-side findings were read for 18 of the 23
+rows with an LR, 20 at random per row. The rows without a reading are TRICOLON
+and its pattern, and three construction rows whose patterns were read.
+Pool-side findings were read for the corrective contrast (82 findings of the
+coordinated and cleft patterns, and 20 each of the apposition and parallel
+patterns), the zero object relative (20) and the seven patterns of the mined
+constructions (20 each). Only the counts were recorded (Section 7).
 
 ### 4.4 Published papers before and after LLMs
 
@@ -703,6 +709,10 @@ are masked in place before ticfinder's own masking is applied. Papers without
 usable LaTeX source were excluded: 177 of the 955 earlier papers and 88 of the
 866 later papers examined. Most were available only as PDF (158 and 62), and
 the rest lacked a main file or held too little text.
+
+For each construction and pattern, the measure is the ratio of its rate in the
+later window to its rate in the earlier window (findings per 1,000 words,
+Section 4.3), with intervals from a bootstrap over papers (2,000 draws).
 
 The measure is the ratio of the later rate to the earlier rate, with intervals
 from a bootstrap over papers (2,000 draws). Given at least 20 findings in each
