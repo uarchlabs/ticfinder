@@ -8,6 +8,12 @@ from the same reports gives byte-identical files. All figures are 3.5
 inches wide, with no text under 7 pt, and none has a title: the caption
 goes in the paper.
 
+File names are not article figure numbers. After the reorder of 2026-12-06
+the article shows F6 as Figure 1, F1 as Figure 2, F2 as Figure 3, F3 as
+Figure 4, F4 as Figure 5 and F5 as Figure 6. The captions in the article are
+current; the "Proposed caption" lines below are the first drafts.
+
+
 ```
 python3 eval/figures.py draw           # all figures; or name some: draw F1 F4
 python3 eval/figures.py check          # plotted values against their report rows, labels against the rule
@@ -27,12 +33,12 @@ tests each one.
   entry for each. A pattern's label has a second line naming its parent
   construction by id: `in CORRECTIVE_CONTRAST`. The id fits 7 pt at 3.5
   inches on its own line.
-- The figures do not code the report's `flag` field. Table 5 of the
+- The figures do not code the report's `flag` field. Table 10 of the
   article has no flag column, and the text after it says which rows read
   low and which measure vocabulary.
 - A figure that plots a construction leaves out a pattern that is the
   construction's only pattern or holds all but a handful of its
-  findings, as Table 5 does. The test: the pattern's LLM count and its
+  findings, as Table 10 does. The test: the pattern's LLM count and its
   pool count in "LRs: construction" and "LRs: pattern" of
   `eval/llm-lr-2026-12-03.json` are each within 1 percent of the
   construction's. A pattern with no row in "LRs: pattern" is its
@@ -65,12 +71,12 @@ corpus.
 ## F1. Likelihood ratios
 
 - Files: `F1.svg`, `F1.png`, `F1.pdf`, `F1.json`
-- Supports: Section 5.1, Table 5.
+- Supports: Section 7.1, Table 10. Article Figure 2.
 - Source: `eval/llm-lr-2026-12-03.json`, tables "LRs: construction" and
-  "LRs: pattern": the 13 rows of Table 5 of the draft, fields `lr`,
+  "LRs: pattern": the 13 rows of Table 10 of the draft, fields `lr`,
   `lr_lo` and `lr_hi`. The report's `flag` field is not plotted and not
   read (TF-025).
-- Proposed caption: The LR of each construction and pattern in Table 5,
+- Proposed caption: The LR of each construction and pattern in Table 10,
   with its 95% interval, on a log scale. Filled circles are constructions
   and open circles are patterns. A pattern's label names its construction
   on a second line. The solid line at 1 and the dashed line at 3 are the
@@ -79,7 +85,7 @@ corpus.
 ## F2. Whole corpus and held-out halves
 
 - Files: `F2.svg`, `F2.png`, `F2.pdf`, `F2.json`
-- Supports: Section 5.1, Table 6, and Section 8.3.
+- Supports: Section 7.1, Table 11, and Section 6.3. Article Figure 3.
 - Source: `eval/llm-lr-2026-12-03.json`. Whole-corpus LRs from "LRs:
   pattern". `SEMICOLON_JOIN` has one pattern, so the report leaves
   `semicolon_join` out of that table, and its whole-corpus LR is the
@@ -89,12 +95,12 @@ corpus.
   circles) and on the held-out halves (open squares), with 95% intervals.
   Each label names the pattern's construction on a second line. The top
   three are hand-written patterns. The other six come from the mined
-  shapes of Section 8.2. Every held-out interval lies above 3.
+  shapes of Section 6.2. Every held-out interval lies above 3.
 
 ## F3. arXiv change in abstracts and bodies
 
 - Files: `F3.svg`, `F3.png`, `F3.pdf`, `F3.json`
-- Supports: Section 5.2.
+- Supports: Section 7.2. Article Figure 4.
 - Source: `eval/arxiv-bodies-full-2026-11-30.json`, table "Abstract
   against body": `ratio_a` (abstracts), `ratio_b` (bodies) and `inside`.
   The table has 10 rows. F3 draws the 9 construction rows. The tenth,
@@ -110,8 +116,8 @@ corpus.
 ## F4. LR against arXiv change
 
 - Files: `F4.svg`, `F4.png`, `F4.pdf`, `F4.json`
-- Supports: Section 5.2.
-- Source: `eval/llm-lr-2026-12-03.json`, the Table 5 rows of "LRs:
+- Supports: Section 7.2. Article Figure 5.
+- Source: `eval/llm-lr-2026-12-03.json`, the Table 10 rows of "LRs:
   construction" and "LRs: pattern": `lr`, `lr_lo`, `lr_hi`, and the
   `arxiv` ratio with its interval. The report's `flag` field is not
   plotted and not read (TF-025). `check` also compares the arXiv
@@ -123,7 +129,7 @@ corpus.
   thin gray leader line. `draw` measures every label against the
   interval bars, the markers, the other labels and leader lines, the
   legend and the axes, and prints the clashes it finds. It finds none.
-- Proposed caption: Each row of Table 5 placed by its arXiv change (x) and
+- Proposed caption: Each row of Table 10 placed by its arXiv change (x) and
   its LR in the specifications (y), both on log scales, with 95% intervals.
   Filled circles are constructions and open circles are patterns,
   labelled with their construction. Rows in the upper right rose in
@@ -136,7 +142,7 @@ corpus.
 ## F5. Density heat strip
 
 - Files: `F5.svg`, `F5.png`, `F5.pdf`, `F5.json`
-- Supports: Section 8.1.
+- Supports: Sections 6.1 and 7.4. Article Figure 6.
 - Source: two ticfinder runs (`tools/ticfinder.py` sha256 94304bee9367,
   `en_core_web_md`, `--density --json --no-waivers`) on
   `blogs/BLOG_bpu_14_directed_validation.md` from `$PACINO`, read with
@@ -151,7 +157,7 @@ corpus.
   same counts as the report.
 - To redraw, run ticfinder on each version and write its JSON to the
   paths above, then `python3 eval/figures.py draw F5`.
-- Colour bar label: "findings over expected" is kept. Section 8.1 does
+- Colour bar label: "findings over expected" is kept. Section 6.1 does
   not name this ratio. The closest phrase there is findings "in excess
   of their expected count", which names a difference. The shade is a
   ratio.
@@ -159,7 +165,7 @@ corpus.
   per paragraph in document order. A cell's shade is the paragraph's
   findings over the count expected at the spec pool rate for its length,
   capped at 6. A white cell is a paragraph without findings. An outlined cell is a dense
-  paragraph under the Poisson test of Section 8.1, which asks whether one
+  paragraph under the Poisson test of Section 6.1, which asks whether one
   construction occurs more often than chance would explain. The shade
   sums all constructions, so a short paragraph with a few findings can be
   dark and not dense. The draft has 83 paragraphs and the published
@@ -169,20 +175,20 @@ corpus.
 ## F6. Mined subtrees of the four chosen groups
 
 - Files: `F6.svg`, `F6.png`, `F6.pdf`, `F6.json`
-- Supports: Section 8.2 and Section 8.3.
+- Supports: Sections 6.2 and 6.3. Article Figure 1.
 - Source: `eval/mine-2026-11-30.json`. The 13 rows of "Candidates:
   primary" in the four groups the user chose (roadmap section 27, "Review
   and the user's choice"): `subtree`, `heldout` and `replicates`. The
   arXiv change comes from "H3: arXiv, primary". All 13 replicate, so each
   has an arXiv point.
-- Order: by group, in the order of Section 8.2, then by rank within a
+- Order: by group, in the order of Section 6.2, then by rank within a
   group. Each group has a header row with its plain name.
 - Row labels: the rank and the ticfinder pattern built from the subtree.
   The five stacked-clause subtrees were not made into patterns, so each
   is labelled by its rank alone, under the "stacked clauses" header
   (TF-025). The mapping comes from the docstrings of the
   detectors in `tools/ticfinder.py`, which cite each TF-020 rank and
-  subtree, and agrees with the article's Section 8.3 table:
+  subtree, and agrees with the article's Section 6.3 table:
 
   | Rank | Subtree | Pattern | Construction |
   |---|---|---|---|
@@ -211,6 +217,6 @@ corpus.
   95% intervals. A row with
   a pattern name gives the subtree's rank and the ticfinder pattern
   built from it. The five stacked-clause rows are five subtrees of one
-  group left for later work (Section 8.3), so they carry the rank alone.
+  group left for later work (Section 6.3), so they carry the rank alone.
   All 13 held-out intervals lie above 1, and all 13 arXiv ratios are
   above 1.
