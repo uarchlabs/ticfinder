@@ -391,10 +391,21 @@ specifications measured here, the ratio was also 2.2, with a p-value of 0.28.
 The three forms leave out `X, not Y`, which carries most of the corrective
 contrast in the LLM corpus of this paper (Section 7.1).
 
+Shaib et al. [36] mined recurring syntax in LLM-generated text. In their
+method, a template is a run of four to eight part-of-speech tags that recurs
+within one corpus of generated text. The subtree miner of Section 6.2 differs
+in three respects. A subtree follows dependency arcs, so the words of a subtree
+need not be adjacent. Shapes merged by a template can also be distinguished:
+"every" on a subject and "every" on the object of a preposition ranked
+separately, with held-out LRs of 11.31 and 6.42 (`every_subject` and
+`every_object`, Table 8). Finally, subtrees are ranked against human text of
+the same register, whereas templates are ranked by frequency within the
+generated text.
+
 ## 3. Design of ticfinder
 
 ticfinder reads Markdown or plain text and parses each sentence with the
-`en_core_web_md` model of spaCy [36]. Each finding names a construction and
+`en_core_web_md` model of spaCy [37]. Each finding names a construction and
 gives its line and a confidence level. For each file, the report also gives the
 rate of each construction per 1,000 words. Sections 3.1 to 3.4 describe the
 parts of the design in turn.
@@ -861,30 +872,26 @@ the HTML report.
 
 ### 6.2 Subtree mining
 
-The manually specified detectors began with a person noticing a habit. Mining
-reverses this order: it counts small units of dependency structure in both
-corpora, ranks them by how much more often the LLM corpus uses them, and a
-person then examines the top of the list.
+With one exception (Section 3.1), manually specified detectors are built based
+on human review of LLM-generated text and the recognition of an artifact,
+otherwise called an LLM habit or 'tic'. Subtree mining begins with analysis of
+LLM-generated text and the spec pool, and ends with a ranked list of candidate
+habits. The mining process counts small units of dependency structure in both
+corpora to form a list ranked by the appearance in the LLM corpus over the spec
+pool, measured by the statistic G².
 
-The miner was fixed before any ranking was seen. A node is a dependency label
-and a part of speech, and a closed-class word also keeps its lemma. A subtree
-is two to four words of one sentence with a single root, written as one key
-per shape. Each corpus was split by document into a discovery half and a
-held-out half (Section 4.5). A candidate needed 20 occurrences in at least 8
-LLM discovery documents and a higher LLM rate than the pool. Candidates were
-ranked by the log-likelihood statistic G², and the top 200 were written to a
-file before any held-out or arXiv ratio was computed.
+A subtree is a connected subgraph of a sentence's dependency tree: two to four
+words with a single root. Each word is represented by its dependency label and
+part of speech, and a closed-class word such as "every" or "it" also keeps the
+word, so that "every" and "no" on a subject count as different shapes.
 
-Shaib et al. [37] counted syntactic templates: runs of four to eight
-part-of-speech tags that recur within a generated corpus. A subtree follows
-dependency arcs, so the words of a subtree need not be adjacent. It separates
-shapes that tags merge: "every" on a subject and "every" on the object of a
-preposition ranked separately, with held-out LRs of 11.31 and 6.42
-(`every_subject` and `every_object`, Table 8). Subtrees are also ranked
-against human text of the same register, and the mined shapes became
-detectors that report each instance.
+Subtrees were counted on the discovery half of each corpus (Section 4.5). A
+candidate needed 20 occurrences in at least 8 LLM documents and a higher rate
+in the LLM corpus than in the pool, and candidates were ranked by the G²
+log-likelihood statistic. The top 200 candidates were recorded blind to the
+held-out and arXiv measurements.
 
-Ranking thousands of shapes produces some large ratios by chance, so the
+However, ranking thousands of shapes produces some large ratios by chance, so the
 ranking was tested in three ways (Table 6).
 
 **Table 6.** Tests of the mined ranking. Domain vocabulary is a shape the
@@ -896,22 +903,20 @@ author's pre-LLM specifications use at least half as often as the LLM corpus.
 | replicated candidates rose in arXiv | half | 37 of 49 |
 | replicated candidates are not domain vocabulary | half | 37 of 49 |
 
-The top of the ranking is mostly register and layout, and none of it overlaps
-an existing ticfinder pattern in more than 10 percent of its occurrences. From
-the 49 replicated candidates, the author named four groups: semicolon clause
-joins, "every" and "no" on a subject or object, a sentence ending in "verb
-it." together with "its" on a subject, and stacked clauses without a linking
-word. Figure 1 shows their 13 subtrees.
+None of the replicated candidates overlaps an existing ticfinder pattern in
+more than 10 percent of its occurrences. From them, the author named four
+groups: semicolon clause joins, "every" and "no" on a subject or object, a
+sentence ending in "verb it." together with "its" on a subject, and stacked
+clauses without a linking word. Figure 1 shows their 13 subtrees.
 
 ![](images/paper/F6.png)
 
-**Figure 1.** The 13 mined subtrees of the four groups chosen for detectors,
-by group and rank. The left panel gives each subtree's held-out LR and the
-right panel its change in arXiv papers. Bars show 95% intervals, and a longer bar is a less precise estimate (Section 4.2). A row with a pattern name gives the
-subtree's rank and the ticfinder pattern built from it. The five
-stacked-clause rows are five subtrees of one group left for later work
-(Section 6.3), so they carry the rank alone. All 13 held-out intervals lie
-above 1, and all 13 arXiv ratios are above 1.
+**Figure 1.** The 13 mined subtrees of the four chosen groups, by group and
+rank, with each subtree's held-out LR (left) and arXiv change (right). Bars
+show 95% intervals, and a longer bar is a less precise estimate (Section 4.2).
+A pattern name marks the ticfinder pattern built from a subtree. The five
+stacked-clause rows belong to the group left for later work (Section 6.3). All
+13 held-out intervals lie above 1, and all 13 arXiv ratios are above 1.
 
 ### 6.3 Detectors from mined shapes
 
@@ -1290,9 +1295,9 @@ authors using unknown tools. The comparison is correlational: it shows that
 the constructions increased, and changes in topic and other developments in
 the field may account for part of that increase.
 
-Each measurement is also bounded by the parser. ticfinder uses `md` for speed,
-and Section 5 shows how parse errors in human text can inflate a human rate
-and conceal overuse. Where precision differs between the corpora, the reported
+Each measurement is also bounded by the parser, spaCy's `en_core_web_md` model
+(Section 3). Section 5 shows how parse errors in human text can inflate a human
+rate and conceal overuse. Where precision differs between the corpora, the reported
 ratios are lower than the ratios for genuine instances.
 
 ### 8.2 Why LLMs may produce these constructions
@@ -1303,7 +1308,7 @@ pairwise preferences. They found that raters of preference data and open
 reward models favor `rather than`, and that an instruction to be honest
 promotes it.
 
-Shaib et al. [37] offer a different account for repeated syntax in general.
+Shaib et al. [36] offer a different account for repeated syntax in general.
 They found 76 percent of the templates in model text in pre-training data,
 compared with 35 percent for human-written text, and found that fine-tuning
 and alignment did not remove them. The account concerns tag sequences in
@@ -1568,13 +1573,13 @@ NLP papers," arXiv:2610.10092, 2026.
 [35] F. Boggia, "Artificial epanorthosis: Why large language models overuse a
 classical rhetorical figure, and how to mitigate it," arXiv:2607.21498, 2026.
 
-[36] M. Honnibal, I. Montani, S. Van Landeghem, and A. Boyd, "spaCy:
-Industrial-strength natural language processing in Python," 2020.
-doi:10.5281/zenodo.1212303
-
-[37] C. Shaib, Y. Elazar, J. J. Li, and B. C. Wallace, "Detection and
+[36] C. Shaib, Y. Elazar, J. J. Li, and B. C. Wallace, "Detection and
 measurement of syntactic templates in generated text," in *Proc. EMNLP 2024*,
 pp. 6416–6431, 2024. doi:10.18653/v1/2024.emnlp-main.368
+
+[37] M. Honnibal, I. Montani, S. Van Landeghem, and A. Boyd, "spaCy:
+Industrial-strength natural language processing in Python," 2020.
+doi:10.5281/zenodo.1212303
 
 [38] T. Chakrabarty, P. Laban, and C.-S. Wu, "Can AI writing be salvaged?
 Mitigating idiosyncrasies and improving human-AI alignment in the writing
