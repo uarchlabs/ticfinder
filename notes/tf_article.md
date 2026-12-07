@@ -515,8 +515,9 @@ a determiner, as in "the fetch port". A short relative clause with a pronoun
 subject, such as "the file you sent", is therefore not matched. Each match is
 labeled with a load score from 0 to 4, with one point each for a noun after a
 preposition, a stacked noun, a clause subject of three or more words, and a
-verb at the end of the clause. Section 7.3 reports overuse by load. Guards
-against parser errors were added on measured evidence: each guard was tested on
+verb at the end of the clause. Section 7.3 reports overuse by load. A guard
+is a check that rejects a match in a context known to produce false findings.
+Guards against parser errors were added on measured evidence: each guard was tested on
 findings from human text that had been labeled before the guard was written
 (Section 5.2).
 
@@ -891,7 +892,7 @@ in the LLM corpus than in the pool, and candidates were ranked by the G²
 log-likelihood statistic. The top 200 candidates were recorded blind to the
 held-out and arXiv measurements.
 
-However, ranking thousands of shapes produces some large ratios by chance, so the
+Ranking thousands of shapes produces some large ratios by chance, so the
 ranking was tested in three ways (Table 6).
 
 **Table 6.** Tests of the mined ranking. Domain vocabulary is a shape the
@@ -907,16 +908,9 @@ None of the replicated candidates overlaps an existing ticfinder pattern in
 more than 10 percent of its occurrences. From them, the author named four
 groups: semicolon clause joins, "every" and "no" on a subject or object, a
 sentence ending in "verb it." together with "its" on a subject, and stacked
-clauses without a linking word. Figure 1 shows their 13 subtrees.
-
-![](images/paper/F6.png)
-
-**Figure 1.** The 13 mined subtrees of the four chosen groups, by group and
-rank, with each subtree's held-out LR (left) and arXiv change (right). Bars
-show 95% intervals, and a longer bar is a less precise estimate (Section 4.2).
-A pattern name marks the ticfinder pattern built from a subtree. The five
-stacked-clause rows belong to the group left for later work (Section 6.3). All
-13 held-out intervals lie above 1, and all 13 arXiv ratios are above 1.
+clauses without a linking word. All 13 subtrees in these groups replicated on
+held-out documents and rose in arXiv papers. Section 6.3 reports the detectors
+built from them.
 
 ### 6.3 Detectors from mined shapes
 
@@ -924,26 +918,28 @@ The first three groups were implemented as constructions with seven patterns
 in all (Table 7). The fourth, stacked clauses, was left for later work
 (Section 10).
 
-**Table 7.** Constructions built from the mined groups.
+**Table 7.** Constructions built from the mined groups, with an example of each
+pattern from the LLM corpus.
 
-| Construction | Pattern | Matches |
-|---|---|---|
-| `SEMICOLON_JOIN` | `semicolon_join` | two clauses joined by a semicolon, with a subject on each side and no linking word |
-| `ABSOLUTE_QUANTIFIER` | `every_subject`, `every_object` | "every" on a subject, or on the object of a preposition |
-| | `no_subject`, `no_object` | "no" on a subject, or on a direct object |
-| `PRONOUN_REFERENCE` | `closing_it` | a sentence ending "verb it.", with "it" the object |
-| | `its_subject` | "its" on a subject noun |
+| Construction | Pattern | Matches | Example |
+|---|---|---|---|
+| `SEMICOLON_JOIN` | `semicolon_join` | two clauses joined by a semicolon, with a subject on each side and no linking word | "No flush event exists; a flush is a redirect." |
+| `ABSOLUTE_QUANTIFIER` | `every_subject` | "every" on a subject | "every resolution now writes its slot" |
+| | `every_object` | "every" on the object of a preposition | "the snapshot is written at p2 for every valid block" |
+| | `no_subject` | "no" on a subject | "No speculative RAM write occurs." |
+| | `no_object` | "no" on a direct object | "ITTAGE has no base table." |
+| `PRONOUN_REFERENCE` | `closing_it` | a sentence ending "verb it.", with "it" the object | "PROJECT_CORE supersedes it." |
+| | `its_subject` | "its" on a subject noun | "Its output is pred_p1" |
 
-Each pattern matches the mined shape and little else. Fixed phrases such as
-"every time", "no longer" and "no matter" are excluded. Test cases were
-written first: 46 positive and 50 negative cases, prepared before the code. A
-reading of 20 findings per pattern in each corpus found four patterns accurate
-as built. The remaining three received guards, which were evaluated on a fresh
-draw of 40 findings per pattern. The guards retained 29 of 31 genuine findings
-(`semicolon_join`), 38 of 38 (`every_subject`) and 38 of 38 (`its_subject`).
+Each pattern matches its mined shape. Fixed phrases such as "every time", "no
+longer" and "no matter" are excluded. In readings of 20 findings per pattern in
+each corpus, six patterns had 17 to 20 genuine findings in both corpora.
+`semicolon_join`, after a guard requiring a clause on each side, had about 89
+percent genuine findings in the pool and 81 percent in the LLM corpus.
+Precision is similar in the two corpora, so false findings do not bias these
+LRs as they bias the corrective contrast (Section 5.1).
 
-The LRs were measured on the held-out halves, which the miner had not ranked
-(Table 8).
+The LRs were measured on the held-out halves (Table 8).
 
 **Table 8.** Held-out LRs and arXiv change of the mined patterns.
 
@@ -966,15 +962,10 @@ semicolon alone also separates list items and clauses joined by "however".
 The overuse of the semicolon clause join runs against an earlier finding.
 Two studies reviewed by Terčon and Dobrovoljc [28] found fewer semicolons in
 AI-generated text than in human text. Those two studies counted all
-semicolons, including the ones that separate list items. ticfinder counts
+semicolons, including those that separate list items. ticfinder counts
 only the semicolon clause join. In the LLM corpus of this paper, the join
 occurs ten times as often per word as in the spec pool (Table 8). The two
-studies also measured earlier models, in genres other than specifications.
-
-Editor labels for these constructions cannot yet be measured. The blog
-waivers all predate the constructions, so none of their findings can count as
-accepted, and the editor never saw these findings while editing. That test
-awaits blog posts edited with the new constructions reported (Section 10).
+studies in [28] also measured earlier models, in genres other than specifications.
 
 ### 6.4 What mining cannot find
 
@@ -1012,7 +1003,7 @@ reported in Section 6.
 Table 9 lists every manually specified construction and pattern with at least
 20 findings in both the LLM corpus and the spec pool. A construction with a
 single pattern has the same counts as that pattern, so the table lists the
-construction alone. Figure 2 plots the same LRs
+construction alone. Figure 1 plots the same LRs
 on a log scale.
 
 **Table 9.** LRs of the LLM corpus relative to the equal-weight spec pool,
@@ -1037,7 +1028,7 @@ sections).
 
 ![](images/paper/F1.png)
 
-**Figure 2.** The LR of each construction and pattern in Table 9, on a log
+**Figure 1.** The LR of each construction and pattern in Table 9, on a log
 scale. Bars show 95% intervals, and a longer bar is a less precise estimate (Section 4.2). Filled circles are constructions and open circles
 are patterns. A pattern's label names its construction on a second line. The
 solid line at 1 and the dashed line at 3 are the cuts for `med` and `high`,
@@ -1100,7 +1091,7 @@ documents, although the two estimates share that half. All three held-out LRs
 are lower, by up to a third for the parallel corrective contrast. The three
 patterns were selected as the largest, so part of each whole-corpus ratio is
 statistically likely to come from chance. A lower held-out value is expected.
-Figure 3 shows the same comparison for these three patterns and for the six
+Figure 2 shows the same comparison for these three patterns and for the six
 mined patterns of Table 8.
 
 The held-out halves are not unseen text for these patterns. Their detectors
@@ -1113,7 +1104,7 @@ their intervals are wide. A test on unseen text requires new documents
 
 ![](images/paper/F2.png)
 
-**Figure 3.** The LR of each pattern on the whole corpora (filled circles) and
+**Figure 2.** The LR of each pattern on the whole corpora (filled circles) and
 on the held-out halves (open squares). Bars show 95% intervals, and a longer bar is a less precise estimate (Section 4.2). Each label names
 the pattern's construction on a second line. The top three are patterns of
 manually specified constructions. The other six come from the mined shapes of Section 6.2. Every
@@ -1146,16 +1137,16 @@ The abstracts of the same papers show the same direction of change:
 abstracts and bodies, eight have a body ratio within the abstract interval.
 The other two, `PARTICIPIAL_TAIL` and `ABSTRACT_ADVERB`, rose more in bodies
 than in abstracts. The increase is therefore not confined to abstracts
-(Figure 4).
+(Figure 3).
 
 ![](images/paper/F3.png)
 
-**Figure 4.** The change from earlier to later arXiv papers, as a ratio of
+**Figure 3.** The change from earlier to later arXiv papers, as a ratio of
 rates, in abstracts (squares) and in bodies (circles). Bars show 95% intervals, and a longer bar is a less precise estimate (Section 4.2).
 Starred rows have a body ratio outside the abstract interval. For both, the
 body ratio is above the abstract ratio.
 
-Figure 5 compares the two measures. Each row of Table 9 is placed by its change
+Figure 4 compares the two measures. Each row of Table 9 is placed by its change
 in published papers (horizontal) and its LR in the specifications (vertical).
 The two measures agree on direction. Ten of the 13 rows rose in published
 papers, and the other three did not change measurably. Six of the ten that
@@ -1166,7 +1157,7 @@ apposition is the one row high on both axes.
 
 ![](images/paper/F4.png)
 
-**Figure 5.** Each row of Table 9 placed by its arXiv change (x) and its LR in
+**Figure 4.** Each row of Table 9 placed by its arXiv change (x) and its LR in
 the specifications (y), both on log scales. Bars show 95% intervals, and a longer bar is a less precise estimate (Section 4.2). Filled circles
 are constructions and open circles are patterns, labeled with their
 construction. A row is assigned to a quadrant only when both of its intervals
@@ -1247,12 +1238,12 @@ The difference is 0.39 (0.25 to 0.53), and the editor retained none of the
 findings in dense paragraphs. Over the same edits, the proportion of
 paragraphs containing a dense construction fell from 4.22 percent of draft
 paragraphs (24 of 569) to 0.74 percent of final paragraphs (4 of 544), and it
-fell in 6 of the 7 blog posts. Figure 6 shows one of the posts as first
+fell in 6 of the 7 blog posts. Figure 5 shows one of the posts as first
 committed and as published.
 
 ![](images/paper/F5.png)
 
-**Figure 6.** One blog post as first committed and as published, one cell per
+**Figure 5.** One blog post as first committed and as published, one cell per
 paragraph in document order. A cell's shade is the paragraph's findings over
 the count expected at the spec pool rate for its length, capped at 6. A white
 cell is a paragraph without findings. An outlined cell is a dense paragraph
