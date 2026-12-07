@@ -377,7 +377,7 @@ ticfinder constructions: the corrective contrast (Section 3.1) and "rather
 than" (`af_rather_than`, a pattern of `ALTERNATIVE_FRAMING`). Their pattern
 for `X, not Y` covers both the parallel corrective contrast and the negated
 apposition, which ticfinder counts as separate patterns with different LRs
-(Table 10).
+(Table 9).
 
 Boggia [35] measured a narrower set of these forms under the classical name
 epanorthosis: `not X, but Y`, `not only X but Y` and the sentence-split `Not X. Y`.
@@ -783,8 +783,7 @@ readings of the spec pool showed three constructions firing on the normative
 language of specifications.
 
 Section 5.1 reports how false positives of the corrective contrast and the two
-other constructions were measured and reduced. Section 5.2 covers the same for the zero object relative. Section 5.3 
-describes how the choice of parser affects the result.
+other constructions were measured and reduced. Section 5.2 covers the same for the zero object relative.
 
 ### 5.1 The corrective contrast in specifications
 
@@ -809,22 +808,12 @@ imbalance, with lower precision on earlier or human text.
 
 ### 5.2 Guards for the zero object relative
 
-The zero object relative is defined by the absence of a word, so a parser
-error can produce a spurious instance. Of 20 pool findings, 9 were genuine,
-and of 80 arXiv findings from before LLMs, 5 were genuine. The most common
-error treats a main verb as the head of a relative clause when a participle
-follows it, as in the constructed example "we use the cache model based on the
-trace".
-
-The evaluation began from 218 labeled findings divided into two sets. Guards
-were designed on a development set. A held-out set, drawn from the pool, the
-arXiv bodies and the LLM corpus, was labeled before any guard was written and
-was used only to evaluate the guards. Six guards resulted, each addressing a
-failure type observed at least twice in the development set: a verb parsed as
-the head after a pronoun or after a noun, a form of "be" parsed as the head,
-an embedded question, a fronted phrase without a comma, and a subordinate
-clause without a comma. Each guard was required to retain 90 percent of the
-genuine held-out findings in each corpus. Table 5 gives the result.
+Nothing marks the start of a zero object relative, so sentences with the same
+word order also match it (`If this raises an error the error propagates up`).
+Of 20 pool findings, 9 were genuine, and of 80 arXiv findings from before
+LLMs, 5. Six guards were designed on one set of labeled findings and evaluated
+on a second set, labeled before any guard was written. Table 5 gives the
+result.
 
 **Table 5.** The guards on held-out findings of the zero object relative.
 
@@ -833,48 +822,12 @@ genuine held-out findings in each corpus. Table 5 gives the result.
 | human (pool and arXiv) | 40 of 56 (71%) | 20 of 21 (95%) |
 | LLM corpus | 2 of 5 | 35 of 36 (97%) |
 
-The guards removed more findings from human text than from LLM
-text. Pool findings fell from 57 to 32, arXiv findings outside the abstracts
-from 751 to 153, and LLM findings from 41 to 37. A subsequent reading found 15
-of 20 pool findings to be genuine, compared with 9 of 20 before. The LR
-reported in Section 7.1 rose from 8.70 to 14.32, with the lower bound of its interval at 7.43 (Table 10).
+After the guards, 15 of 20 pool findings were genuine, and the LR in Section
+7.1 rose from 8.70 to 14.32. The arXiv change in Section 7.3 rose more, from
+1.59 to 3.73, because most zero findings in both windows had been false
+matches.
 
-The guards also changed the arXiv measurement reported in Section 7.3. Before the guards were applied, the
-ratio of zero to "that" object relatives rose by a factor of 1.59 (1.12 to
-2.27) between the two windows; after they were applied, it rose by a factor
-of 3.73 (2.19 to 6.16). The guards removed 359 of the 411 zero findings from
-before LLMs and 239 of the 340 from after, and a reading of 80 of the earlier
-findings had found 75 of them to be false. The earlier ratio
-therefore measured parser errors in both windows. In human specifications, the
-zero form now occurs approximately as often as the "that" form, whereas before
-the guards were applied it appeared almost twice as common.
-
-### 5.3 The choice of parser
-
-ticfinder parses with spaCy's `en_core_web_md`, a convolutional model. The
-transformer model `en_core_web_trf` parses more accurately but at greater
-computational cost. The same held-out findings were parsed with `trf`, which
-retains a finding when it produces a relative-clause arc from the head noun to
-the matched verb. Table 6 compares the two parsers.
-
-**Table 6.** `md` with guards and `trf` on the same held-out findings.
-
-| Held-out set | `md` with guards: false dropped, genuine kept | `trf`: false dropped, genuine kept |
-|---|---|---|
-| human | 40 of 56, 20 of 21 | 55 of 56, 20 of 21 |
-| LLM corpus | 2 of 5, 35 of 36 | 5 of 5, 29 of 36 |
-
-In human text, `trf` removes 15 more false findings than the guards do and
-retains as many genuine ones. In the LLM corpus, however, it loses 7 of 36
-genuine findings, whereas the guards lose 1. On a single thread, `trf` required
-0.63 seconds per sentence, compared with 0.031 seconds for `md`, approximately
-20 times as long. The better parser for a corpus measurement is therefore not
-the better parser for an editor: the human baseline benefits from `trf`, but
-the LLM drafts that an editor reads lose genuine findings to it. ticfinder
-therefore retains `md` with the guards. An optional check with `trf` is left
-for future work.
-
-### 5.4 What the readings show
+### 5.3 What the readings show
 
 Patterns written from LLM text fire on ordinary human prose, and in
 specifications they fire above all on normative phrasing. Measured guards and
@@ -908,44 +861,34 @@ the HTML report.
 
 ### 6.2 Subtree mining
 
-The manually specified detectors were written by a person who had noticed a
-habit. Mining reverses this order. It counts small units of dependency
-structure in both corpora and ranks them by how much more often the LLM corpus
-uses them. A person then examines the top of the ranked list.
+The manually specified detectors began with a person noticing a habit. Mining
+reverses this order: it counts small units of dependency structure in both
+corpora, ranks them by how much more often the LLM corpus uses them, and a
+person then examines the top of the list.
 
-The design of the miner was fixed before any ranking was seen. A node is a
-dependency label combined with a part of speech; a closed-class word, such as
-a determiner, preposition, pronoun or conjunction, also retains its lemma. A
-subtree consists of two to four words from one sentence with a single root,
-and it is written as a string with its parts in a fixed order, so that each
-shape yields a single key. Each corpus was split by document into a discovery
-half and a held-out half (Section 4.5). A candidate required 20 or more
-occurrences across at least 8 LLM discovery documents, and an LLM rate above
-that of the pool. Candidates were ranked by the log-likelihood statistic G², a
-use of the term distinct from the LR of Section 4.2. A candidate whose
-occurrences shared their root word with those of a higher-ranked candidate in
-80 percent of cases was merged into that candidate. The top 200 candidates
-were written to a file before any held-out or arXiv ratio was computed.
+The miner was fixed before any ranking was seen. A node is a dependency label
+and a part of speech, and a closed-class word also keeps its lemma. A subtree
+is two to four words of one sentence with a single root, written as one key
+per shape. Each corpus was split by document into a discovery half and a
+held-out half (Section 4.5). A candidate needed 20 occurrences in at least 8
+LLM discovery documents and a higher LLM rate than the pool. Candidates were
+ranked by the log-likelihood statistic G², and the top 200 were written to a
+file before any held-out or arXiv ratio was computed.
 
-The closest prior method is that of Shaib et al. [37], who counted syntactic
-templates in generated text: runs of four to eight consecutive part-of-speech
-tags that recur within a corpus. A subtree differs from a template in three
-respects. A subtree follows dependency arcs, so the words of a subtree need
-not be adjacent. Two shapes with the same tags can also differ in their
-relation to the verb. As tags, "every" on a subject and "every" on the object
-of a preposition are both a determiner followed by a noun, yet the miner
-ranked them as separate candidates (ranks 27 and 11), with held-out LRs of
-11.31 and 6.42 (`every_subject` and `every_object`, Table 9). Candidates here
-are ranked against a human corpus of the same register, whereas templates are
-ranked by frequency within one corpus and then compared with human reference
-texts for the same task. The mined shapes also became detectors that report
-each instance to an editor, while templates serve as a corpus-level measure
-of diversity.
+Shaib et al. [37] counted syntactic templates: runs of four to eight
+part-of-speech tags that recur within a generated corpus. A subtree follows
+dependency arcs, so the words of a subtree need not be adjacent. It separates
+shapes that tags merge: "every" on a subject and "every" on the object of a
+preposition ranked separately, with held-out LRs of 11.31 and 6.42
+(`every_subject` and `every_object`, Table 8). Subtrees are also ranked
+against human text of the same register, and the mined shapes became
+detectors that report each instance.
 
-Mining many thousands of shapes guarantees some large ratios by chance alone,
-so the ranking was tested in three ways (Table 7).
+Ranking thousands of shapes produces some large ratios by chance, so the
+ranking was tested in three ways (Table 6).
 
-**Table 7.** Tests of the mined ranking.
+**Table 6.** Tests of the mined ranking. Domain vocabulary is a shape the
+author's pre-LLM specifications use at least half as often as the LLM corpus.
 
 | Test | Threshold | Result |
 |---|---|---|
@@ -953,19 +896,12 @@ so the ranking was tested in three ways (Table 7).
 | replicated candidates rose in arXiv | half | 37 of 49 |
 | replicated candidates are not domain vocabulary | half | 37 of 49 |
 
-A candidate was classified as domain vocabulary when the author's pre-LLM
-specifications used it at least half as often as the LLM corpus. Such a shape
-is more likely to reflect the register of hardware specifications than an LLM
-habit.
-
-The top of the ranking consists mostly of register and layout: noun phrases
-standing as sentences, a semicolon before the main verb, the possessive "'s",
-and the quantifiers "every" and "no". None of these overlaps an existing
-ticfinder pattern in more than 10 percent of its occurrences. From the 49
-replicated candidates, the author selected four groups to name: semicolon
-clause joins, "every" and "no" on a subject or object, a sentence ending in
-"verb it." together with "its" on a subject, and stacked clauses without a
-linking word. Figure 1 shows the 13 mined subtrees in these groups.
+The top of the ranking is mostly register and layout, and none of it overlaps
+an existing ticfinder pattern in more than 10 percent of its occurrences. From
+the 49 replicated candidates, the author named four groups: semicolon clause
+joins, "every" and "no" on a subject or object, a sentence ending in "verb
+it." together with "its" on a subject, and stacked clauses without a linking
+word. Figure 1 shows their 13 subtrees.
 
 ![](images/paper/F6.png)
 
@@ -980,10 +916,10 @@ above 1, and all 13 arXiv ratios are above 1.
 ### 6.3 Detectors from mined shapes
 
 The first three groups were implemented as constructions with seven patterns
-in all (Table 8). The fourth, stacked clauses, was left for later work
+in all (Table 7). The fourth, stacked clauses, was left for later work
 (Section 10).
 
-**Table 8.** Constructions built from the mined groups.
+**Table 7.** Constructions built from the mined groups.
 
 | Construction | Pattern | Matches |
 |---|---|---|
@@ -1002,9 +938,9 @@ draw of 40 findings per pattern. The guards retained 29 of 31 genuine findings
 (`semicolon_join`), 38 of 38 (`every_subject`) and 38 of 38 (`its_subject`).
 
 The LRs were measured on the held-out halves, which the miner had not ranked
-(Table 9).
+(Table 8).
 
-**Table 9.** Held-out LRs and arXiv change of the mined patterns.
+**Table 8.** Held-out LRs and arXiv change of the mined patterns.
 
 | Pattern | Findings, LLM / pool | Held-out LR (95% CI) | arXiv change (95% CI) |
 |---|---|---|---|
@@ -1027,13 +963,13 @@ Two studies reviewed by Terčon and Dobrovoljc [28] found fewer semicolons in
 AI-generated text than in human text. Those two studies counted all
 semicolons, including the ones that separate list items. ticfinder counts
 only the semicolon clause join. In the LLM corpus of this paper, the join
-occurs ten times as often per word as in the spec pool (Table 9). The two
+occurs ten times as often per word as in the spec pool (Table 8). The two
 studies also measured earlier models, in genres other than specifications.
 
 Editor labels for these constructions cannot yet be measured. The blog
 waivers all predate the constructions, so none of their findings can count as
 accepted, and the editor never saw these findings while editing. That test
-awaits blog posts edited with the new constructions reported (Section 7.5).
+awaits blog posts edited with the new constructions reported (Section 10).
 
 ### 6.4 What mining cannot find
 
@@ -1068,13 +1004,13 @@ reported in Section 6.
 
 ### 7.1 Likelihood ratios
 
-Table 10 lists every manually specified construction and pattern with at least
+Table 9 lists every manually specified construction and pattern with at least
 20 findings in both the LLM corpus and the spec pool. A construction with a
 single pattern has the same counts as that pattern, so the table lists the
 construction alone. Figure 2 plots the same LRs
 on a log scale.
 
-**Table 10.** LRs of the LLM corpus relative to the equal-weight spec pool,
+**Table 9.** LRs of the LLM corpus relative to the equal-weight spec pool,
 with the change in arXiv papers (later rate divided by earlier rate, all
 sections).
 
@@ -1096,7 +1032,7 @@ sections).
 
 ![](images/paper/F1.png)
 
-**Figure 2.** The LR of each construction and pattern in Table 10, on a log
+**Figure 2.** The LR of each construction and pattern in Table 9, on a log
 scale. Bars show 95% intervals, and a longer bar is a less precise estimate (Section 4.2). Filled circles are constructions and open circles
 are patterns. A pattern's label names its construction on a second line. The
 solid line at 1 and the dashed line at 3 are the cuts for `med` and `high`,
@@ -1141,11 +1077,11 @@ do not demonstrate that LLMs avoid these constructions.
 
 **Held-out documents.** The mined patterns of Section 6 were measured on the
 held-out halves of Section 4.5 (35 LLM files and 299 pool documents), which the
-miner had not ranked. The three largest ratios of Table 10 were recomputed on the
+miner had not ranked. The three largest ratios of Table 9 were recomputed on the
 same halves, so that they can be compared with the mined patterns on the same
-documents and checked for stability on half of the data (Table 11).
+documents and checked for stability on half of the data (Table 10).
 
-**Table 11.** The three largest pattern LRs on held-out documents.
+**Table 10.** The three largest pattern LRs on held-out documents.
 
 | Pattern | Findings, LLM / pool | Held-out LR (95% CI) | Whole-corpus LR (95% CI) |
 |---|---|---|---|
@@ -1153,14 +1089,14 @@ documents and checked for stability on half of the data (Table 11).
 | `zero_object_relative` | 24 / 21 | 14.22 (5.88 to 34.37) | 14.32 (7.43 to 27.90) |
 | `cc_parallel_sibling` | 21 / 25 | 6.66 (3.39 to 13.94) | 9.84 (5.78 to 17.05) |
 
-In Table 11, all three held-out intervals lie above 1, and each held-out LR lies
+In Table 10, all three held-out intervals lie above 1, and each held-out LR lies
 within its whole-corpus interval. Each ratio therefore holds on half of the
 documents, although the two estimates share that half. All three held-out LRs
 are lower, by up to a third for the parallel corrective contrast. The three
 patterns were selected as the largest, so part of each whole-corpus ratio is
 statistically likely to come from chance. A lower held-out value is expected.
 Figure 3 shows the same comparison for these three patterns and for the six
-mined patterns of Table 9.
+mined patterns of Table 8.
 
 The held-out halves are not unseen text for these patterns. Their detectors
 were developed on the whole corpora, and half of the pool findings used to
@@ -1178,7 +1114,7 @@ the pattern's construction on a second line. The top three are patterns of
 manually specified constructions. The other six come from the mined shapes of Section 6.2. Every
 held-out interval lies above 3.
 
-**The author's specifications.** Five constructions in Table 10 reach 20
+**The author's specifications.** Five constructions in Table 9 reach 20
 findings in the author's pre-LLM specifications. For all five, the LR against
 these specifications falls on the same side of 1 as the LR against the pool.
 For example, `TRICOLON` yields 1.69 (1.41 to 2.09) against the author's
@@ -1186,7 +1122,7 @@ specifications and 2.03 against the pool.
 
 ### 7.2 Published papers before and after LLMs
 
-The arXiv column of Table 10 is measured on a different population: papers by
+The arXiv column of Table 9 is measured on a different population: papers by
 many authors, an unknown proportion of which were written with LLM
 assistance. Ten rows rose between the two windows. Of these, six have an LR
 interval above 1 in the specifications, and one, `ALTERNATIVE_FRAMING`, has an
@@ -1214,7 +1150,7 @@ rates, in abstracts (squares) and in bodies (circles). Bars show 95% intervals, 
 Starred rows have a body ratio outside the abstract interval. For both, the
 body ratio is above the abstract ratio.
 
-Figure 5 compares the two measures. Each row of Table 10 is placed by its change
+Figure 5 compares the two measures. Each row of Table 9 is placed by its change
 in published papers (horizontal) and its LR in the specifications (vertical).
 The two measures agree on direction. Ten of the 13 rows rose in published
 papers, and the other three did not change measurably. Six of the ten that
@@ -1225,7 +1161,7 @@ apposition is the one row high on both axes.
 
 ![](images/paper/F4.png)
 
-**Figure 5.** Each row of Table 10 placed by its arXiv change (x) and its LR in
+**Figure 5.** Each row of Table 9 placed by its arXiv change (x) and its LR in
 the specifications (y), both on log scales. Bars show 95% intervals, and a longer bar is a less precise estimate (Section 4.2). Filled circles
 are constructions and open circles are patterns, labeled with their
 construction. A row is assigned to a quadrant only when both of its intervals
@@ -1256,7 +1192,7 @@ available. Clauses with a heavier load have too few pool findings to test.
 no relativizer. The "that" form matches the same clause introduced by "that".
 A third pattern, `aux_object_relative`, matches the clause when the verb
 follows an auxiliary, in either form. It has 10 LLM and 19 pool findings,
-which complete the totals of 48 and 93 in Table 10.
+which complete the totals of 48 and 93 in Table 9.
 
 The LLM corpus contains 37 zero findings and 1 "that" finding. The pool
 contains 32 and 42 respectively: human writers of specifications use the two
@@ -1290,9 +1226,9 @@ corrective contrast follows at 0.02 and 0.46 percent.
 
 The blog labels of Section 4.4 test whether density predicts an editor's
 decisions. Each blog post was analyzed as first committed, and each label was
-assigned to its paragraph in the draft (Table 12).
+assigned to its paragraph in the draft (Table 11).
 
-**Table 12.** Blog labels by paragraph density.
+**Table 11.** Blog labels by paragraph density.
 
 | Paragraphs | Rewritten / deleted / accepted | prec* |
 |---|---|---|
@@ -1300,7 +1236,7 @@ assigned to its paragraph in the draft (Table 12).
 | not dense | 39 / 261 / 25 | 0.61 |
 
 One deleted finding is left out, of `TRAILING_LIGHT_VERB`, which has no pool
-rate, so Table 12 holds 299 of the 300 deleted findings.
+rate, so Table 11 holds 299 of the 300 deleted findings.
 
 The difference is 0.39 (0.25 to 0.53), and the editor retained none of the
 findings in dense paragraphs. Over the same edits, the proportion of
@@ -1331,12 +1267,7 @@ paragraphs, point in the same direction, but with intervals that include
 zero. The blog posts also belong to a different register from the
 specifications that supply the rate. Most constructions occur more often in
 blog posts, so a blog paragraph is dense more often than the 1 percent level
-suggests. The result is promising but requires fresh labels (Section 7.5).
-
-### 7.5 What editors rewrite
-
-[Placeholder. To be drafted after further blog edits (roadmap step 12)
-and the external editor labels (roadmap step 25).]
+suggests. The result is promising but requires fresh labels (Section 10).
 
 ## 8. Discussion
 
@@ -1460,17 +1391,16 @@ editors rewrite, so the measure is each construction's rewrite rate relative
 to the dataset's base rate, and the test is whether the ordering of
 constructions agrees with the blog labels. New blog edits made with the
 current ticfinder will also provide the first labels for the mined
-constructions.
+constructions. The same labels will test licensing (Section 8.3) and
+recheck the density result of Section 7.4.
 
 **Stacked clauses.** The fourth mined group, a clause attached by the parser
 as a complement of the following clause without a linking word, replicated on
 held-out documents (4.02 to 6.15) and rose in arXiv papers (1.24 to 2.02). It
 requires test cases, a construction and an LR before it can be reported.
 
-**Parsing.** The transformer parser removes most false zero object relatives
-in human text but loses genuine ones in LLM text (Section 5.3). An optional
-check with the transformer parser, either for the human baseline or for a
-single construction, is left to a later version.
+**Parsing.** A check with the transformer model `en_core_web_trf`, either for
+the human baseline or for a single construction, is left to a later version.
 
 **Garden paths.** ticfinder does not measure reading difficulty directly, but
 one construction approaches it. `TRAILING_LIGHT_VERB` matches a garden-path

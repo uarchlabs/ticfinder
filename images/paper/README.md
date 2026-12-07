@@ -33,12 +33,12 @@ tests each one.
   entry for each. A pattern's label has a second line naming its parent
   construction by id: `in CORRECTIVE_CONTRAST`. The id fits 7 pt at 3.5
   inches on its own line.
-- The figures do not code the report's `flag` field. Table 10 of the
+- The figures do not code the report's `flag` field. Table 9 of the
   article has no flag column, and the text after it says which rows read
   low and which measure vocabulary.
 - A figure that plots a construction leaves out a pattern that is the
   construction's only pattern or holds all but a handful of its
-  findings, as Table 10 does. The test: the pattern's LLM count and its
+  findings, as Table 9 does. The test: the pattern's LLM count and its
   pool count in "LRs: construction" and "LRs: pattern" of
   `eval/llm-lr-2026-12-03.json` are each within 1 percent of the
   construction's. A pattern with no row in "LRs: pattern" is its
@@ -71,12 +71,12 @@ corpus.
 ## F1. Likelihood ratios
 
 - Files: `F1.svg`, `F1.png`, `F1.pdf`, `F1.json`
-- Supports: Section 7.1, Table 10. Article Figure 2.
+- Supports: Section 7.1, Table 9. Article Figure 2.
 - Source: `eval/llm-lr-2026-12-03.json`, tables "LRs: construction" and
-  "LRs: pattern": the 13 rows of Table 10 of the draft, fields `lr`,
+  "LRs: pattern": the 13 rows of Table 9 of the draft, fields `lr`,
   `lr_lo` and `lr_hi`. The report's `flag` field is not plotted and not
   read (TF-025).
-- Proposed caption: The LR of each construction and pattern in Table 10,
+- Proposed caption: The LR of each construction and pattern in Table 9,
   with its 95% interval, on a log scale. Filled circles are constructions
   and open circles are patterns. A pattern's label names its construction
   on a second line. The solid line at 1 and the dashed line at 3 are the
@@ -85,7 +85,7 @@ corpus.
 ## F2. Whole corpus and held-out halves
 
 - Files: `F2.svg`, `F2.png`, `F2.pdf`, `F2.json`
-- Supports: Section 7.1, Table 11, and Section 6.3. Article Figure 3.
+- Supports: Section 7.1, Table 10, and Section 6.3. Article Figure 3.
 - Source: `eval/llm-lr-2026-12-03.json`. Whole-corpus LRs from "LRs:
   pattern". `SEMICOLON_JOIN` has one pattern, so the report leaves
   `semicolon_join` out of that table, and its whole-corpus LR is the
@@ -117,7 +117,7 @@ corpus.
 
 - Files: `F4.svg`, `F4.png`, `F4.pdf`, `F4.json`
 - Supports: Section 7.2. Article Figure 5.
-- Source: `eval/llm-lr-2026-12-03.json`, the Table 10 rows of "LRs:
+- Source: `eval/llm-lr-2026-12-03.json`, the Table 9 rows of "LRs:
   construction" and "LRs: pattern": `lr`, `lr_lo`, `lr_hi`, and the
   `arxiv` ratio with its interval. The report's `flag` field is not
   plotted and not read (TF-025). `check` also compares the arXiv
@@ -129,7 +129,7 @@ corpus.
   thin gray leader line. `draw` measures every label against the
   interval bars, the markers, the other labels and leader lines, the
   legend and the axes, and prints the clashes it finds. It finds none.
-- Proposed caption: Each row of Table 10 placed by its arXiv change (x) and
+- Proposed caption: Each row of Table 9 placed by its arXiv change (x) and
   its LR in the specifications (y), both on log scales, with 95% intervals.
   Filled circles are constructions and open circles are patterns,
   labelled with their construction. Rows in the upper right rose in
