@@ -772,24 +772,31 @@ contain the code written to test them (Section 8.3).
 
 ## 5. Precision in human text
 
-A likelihood ratio divides the LLM rate by the human rate, so a detector that
-fires on ordinary human prose inflates the denominator and conceals overuse.
-Most of ticfinder's patterns were written from LLM text, and the initial
-readings of the spec pool showed several of them firing on the normative
-language of specifications. This section reports how these false positives
-were measured and reduced for the corrective contrast and for the zero object
-relative, and how the choice of parser affects the result.
+A likelihood ratio is a construction's rate in the LLM corpus divided by the
+construction's rate in the spec pool. Consequently a detector that fires on
+ordinary human prose inflates the denominator and conceals overuse. Twenty of
+the 21 manually specified constructions were written from LLM text. The initial
+readings of the spec pool showed three constructions firing on normative
+language of specifications.  Critical among the three was the corrective
+contrast construction; of 40 randomly selected pool findings of its coordinated
+pattern (cc_coordinated, not X but Y), 8 were genuine.
+
+Section 5.1 reports how false positives of the corrective contrast were measured 
+and reduced. Section 5.2 covers the same for the zero object relative. Section 5.3 
+describes how the choice of parser affects the result.
 
 ### 5.1 The corrective contrast in specifications
 
 A reading of 20 randomly selected pool findings per source found between 2
 and 8 genuine corrective contrasts in each source. A subsequent reading of 40
-findings per pattern classified the false positives by type. Specifications
-use negated pairs to restrict a requirement by means of a negated second
-predicate, to add a second property (`not only X but also Y`) and to concede
-a point (`does not attempt X, but does intend Y`). These forms share their
-surface structure with the corrective contrast but do not reject one claim in
-favor of another.
+findings per pattern classified the false positives by type.
+
+Specifications use negated pairs to restrict a requirement by means of a negated
+second predicate, to add a second property (`not only X but also Y`) and to concede a
+point (`does not attempt X, but does intend Y`). Of the 40 `not X but Y` findings
+read, 23 were restrictions, 6 concessions and 2 additions. These forms share their
+surface structure with the corrective contrast but do not reject one claim in favor
+of another.
 
 Each fix began with test cases for the relevant failure types, written before
 the code was changed. `cc_coordinated` now requires the negation to appear in
@@ -800,40 +807,26 @@ normative negatives, were narrowed in the same manner. On findings read before
 the change, the revised code retained 14 of the 15 genuine findings (93
 percent). The pool's coordinated and cleft findings fell from 1,131 to 243.
 
-A subsequent reading found 40 of 82 remaining pool findings (49 percent) to be
-genuine, below the target of 60 percent. Most of the remaining false positives
-are concessive pairs in which the second conjunct has its own predicate. Five
-cues for identifying these pairs were tested on a development set of 82 findings and
-evaluated on a held-out set of 60 findings, which had been labeled before any
-cue was written. None met the criterion of removing 70 percent of the false
-findings while retaining 90 percent of the genuine ones. One variant passed on
-the held-out set; however, it had been designed after the first held-out
-result was examined, and on arXiv bodies it removed 8 genuine findings in 20,
-against a limit of 2. It was therefore reverted. A concessive pair and a
-corrective pair can have the same parse. The distinction lies in whether the
-second predicate fills the slot opened by the negation, which a dependency
-parse does not represent.
+After the fixes, 40 of 82 remaining pool findings (49 percent) were genuine. Most
+of the remaining false positives are concessive pairs
+(`does not attempt X, but does intend Y`), which can have the same dependency 
+parse as a corrective pair, and rules to separate them failed (Section 8.3).
 
-The remaining imprecision is one-sided. The same construction yields 19
-genuine findings in 20 in the LLM corpus, compared with 40 of 82 (49 percent)
-in the pool. The pool rate is therefore inflated, and the LR for the corrective
-contrast (Section 7.1) is biased downward. On genuine findings alone, it would be
-approximately twice as high. The negated apposition and the parallel
-corrective contrast show the same imbalance. Of 20 pool findings of the
-negated apposition, 12 were genuine, against 18 of 20 in the LLM corpus. For
-the parallel corrective contrast, the counts are 10 of 20 and 20 of 20.
+The remaining imprecision is one-sided. In the LLM corpus, 19 of 20
+corrective contrast findings were genuine, so the pool rate is inflated and
+the LR in Section 7.1 is biased downward. On genuine findings alone, it would
+be about twice as high. The negated apposition (12 of 20 genuine in the pool,
+18 of 20 in the LLM corpus) and the parallel corrective contrast (10 of 20 and
+20 of 20) show the same imbalance.
 
 Zamaraeva et al. [34] report the same imbalance for a regular expression.
 Their pattern for `X, not Y` was 38 percent precise on ACL 2019 text and 94
-percent on 2026 text, as judged by an LLM, and a human check of a sample
-agreed with that judge (Cohen's κ = 0.79). They attribute much of the
-imprecision to text extracted from PDF files, where a comma before "not" often
-has nothing to do with the construction. Correcting for it made the rise of
-`X, not Y` the steepest in their family. Boggia [35] found the same imbalance
-on an Italian gold standard: the detector was 82 percent precise on model text
-and 17 percent precise on human text, where the same markers mostly served as
-ordinary contrasts. The bias runs in the same direction as here: lower precision in the earlier or human text conceals part of the
-increase.
+percent on 2026 text, mostly because of commas before "not" in text extracted
+from PDF files. Corrected for precision, the rise of `X, not Y` was the
+steepest in their family. Boggia [35], working in Italian, found a detector 82
+percent precise on model text and 17 percent precise on human text. In both
+studies, as here, lower precision in the earlier or human text conceals part
+of the increase.
 
 ### 5.2 Guards for the zero object relative
 
