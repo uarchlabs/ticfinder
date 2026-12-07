@@ -441,9 +441,11 @@ differs, so that a user can mute the less precise form alone. One construction
 can thus hold many forms. One setting mutes the whole construction, and a user
 can also mute a single pattern.
 
-ticfinder defines 24 constructions. Twenty-one were specified manually, from
-habits noticed in LLM drafts, and this paper calls them the manually specified
-constructions. The other three, `SEMICOLON_JOIN`, `ABSOLUTE_QUANTIFIER` and
+ticfinder defines 24 constructions. Twenty-one were specified manually, and this paper
+calls them the manually specified constructions. Twenty of them came from
+habits noticed in LLM drafts, and one, `OBJECT_RELATIVE`, was written to test
+a published claim (Section 7.3). The remaining three constructions,
+`SEMICOLON_JOIN`, `ABSOLUTE_QUANTIFIER` and
 `PRONOUN_REFERENCE`, were found by subtree mining (Section 6.2) and are called
 the mined constructions. The detectors for both kinds were written by hand.
 Fourteen constructions are parse-based, implemented by 28
@@ -775,58 +777,35 @@ contain the code written to test them (Section 8.3).
 A likelihood ratio is a construction's rate in the LLM corpus divided by the
 construction's rate in the spec pool. Consequently a detector that fires on
 ordinary human prose inflates the denominator and conceals overuse. Twenty of
-the 21 manually specified constructions were written from LLM text. The initial
-readings of the spec pool showed three constructions firing on normative
-language of specifications.  Critical among the three was the corrective
-contrast construction; of 40 randomly selected pool findings of its coordinated
-pattern (cc_coordinated, not X but Y), 8 were genuine.
+the 21 manually specified constructions were written from habits noticed in
+LLM drafts. The initial
+readings of the spec pool showed three constructions firing on the normative
+language of specifications.
 
-Section 5.1 reports how false positives of the corrective contrast were measured 
-and reduced. Section 5.2 covers the same for the zero object relative. Section 5.3 
+Section 5.1 reports how false positives of the corrective contrast and the two
+other constructions were measured and reduced. Section 5.2 covers the same for the zero object relative. Section 5.3 
 describes how the choice of parser affects the result.
 
 ### 5.1 The corrective contrast in specifications
 
-A reading of 20 randomly selected pool findings per source found between 2
-and 8 genuine corrective contrasts in each source. A subsequent reading of 40
-findings per pattern classified the false positives by type.
+Specifications use negated pairs that share the surface form of the
+corrective contrast but do not reject one claim in favor of another: they
+restrict a requirement by means of a negated second predicate, add a second
+property (`not only X but also Y`) or concede a point
+(`does not attempt X, but does intend Y`). Of 40 randomly selected `not X but Y`
+pool findings, 23 were restrictions, 6 concessions and 2 additions. Test cases
+for each type were written before the code was changed, and the patterns were
+narrowed, as were `af_less_than` and `neg_escalation`. The revised code
+retained 14 of the 15 genuine findings of the first reading, and the pool's
+coordinated and cleft findings fell from 1,131 to 243.
 
-Specifications use negated pairs to restrict a requirement by means of a negated
-second predicate, to add a second property (`not only X but also Y`) and to concede a
-point (`does not attempt X, but does intend Y`). Of the 40 `not X but Y` findings
-read, 23 were restrictions, 6 concessions and 2 additions. These forms share their
-surface structure with the corrective contrast but do not reject one claim in favor
-of another.
-
-Each fix began with test cases for the relevant failure types, written before
-the code was changed. `cc_coordinated` now requires the negation to appear in
-the first conjunct, and the additive form was made a pattern of its own,
-`cc_additive`. `cc_cleft` requires both copulas to head main clauses. Two
-further patterns, which fired on comparisons of counts and on paired
-normative negatives, were narrowed in the same manner. On findings read before
-the change, the revised code retained 14 of the 15 genuine findings (93
-percent). The pool's coordinated and cleft findings fell from 1,131 to 243.
-
-After the fixes, 40 of 82 remaining pool findings (49 percent) were genuine. Most
-of the remaining false positives are concessive pairs
-(`does not attempt X, but does intend Y`), which can have the same dependency 
-parse as a corrective pair, and rules to separate them failed (Section 8.3).
-
-The remaining imprecision is one-sided. In the LLM corpus, 19 of 20
-corrective contrast findings were genuine, so the pool rate is inflated and
-the LR in Section 7.1 is biased downward. On genuine findings alone, it would
-be about twice as high. The negated apposition (12 of 20 genuine in the pool,
-18 of 20 in the LLM corpus) and the parallel corrective contrast (10 of 20 and
-20 of 20) show the same imbalance.
-
-Zamaraeva et al. [34] report the same imbalance for a regular expression.
-Their pattern for `X, not Y` was 38 percent precise on ACL 2019 text and 94
-percent on 2026 text, mostly because of commas before "not" in text extracted
-from PDF files. Corrected for precision, the rise of `X, not Y` was the
-steepest in their family. Boggia [35], working in Italian, found a detector 82
-percent precise on model text and 17 percent precise on human text. In both
-studies, as here, lower precision in the earlier or human text conceals part
-of the increase.
+After the fixes, 40 of 82 remaining pool findings (49 percent) were genuine,
+against 19 of 20 in the LLM corpus. Most of the remaining false positives are
+concessive pairs, which can have the same dependency parse as a corrective
+pair (Section 8.3). The pool rate is therefore inflated, and the LR in
+Section 7.1 is biased downward: on genuine findings alone, it would be about
+twice as high. Zamaraeva et al. [34] and Boggia [35] report the same
+imbalance, with lower precision on earlier or human text.
 
 ### 5.2 Guards for the zero object relative
 
