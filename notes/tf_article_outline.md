@@ -1,10 +1,10 @@
 # ticfinder article: outline and claims
 
-Working draft, 2026-11-30, updated 2026-12-02. This file plans a
+Working draft, 2026-11-30, updated 2026-12-08. This file plans a
 paper about ticfinder and the measurements made with it in TF-001 to
 TF-021. The draft text is in `copy_tf_article.md` (repo root), the
-working copy since 2026-12-02; `notes/tf_article.md` is the earlier
-draft. It
+working copy since 2026-12-02; `notes/tf_article.md` is the committed
+copy. It
 holds an outline and a table of the claims the paper wants to make,
 each tied to its evidence and marked ready or not. The gaps list at the
 end is the plan for the work still needed before the results sections
@@ -50,6 +50,33 @@ can be written.
 - **Title in use:** "Measuring LLM writing habits in technical prose".
   Not formally chosen.
 
+## Decisions (2026-12-07 and 2026-12-08)
+
+The section review changed the structure. The outline below now
+matches `copy_tf_article.md` as of 2026-12-08.
+
+- **Editor results:** C10 is one sentence in Section 8 (the negated
+  apposition, 0 rewritten and 8 accepted). There is no prec* results
+  section and no prec* against LR figure.
+- **Limits are stated where the facts are,** not in a limits section:
+  the generation rules in Section 4.1, precision in Section 5, the
+  density sample size in Section 7.4. Section 8.1 (scope and limits)
+  and 8.2 (others' causal accounts) were deleted.
+- **Cut from the article:** the `md` against `trf` parser section (C12);
+  the placeholder Section 7.5; the figure of mined subtrees (F6); the
+  list of null results (C16, kept in the roadmap); the load paragraph
+  of Section 7.3; the causal caveat paragraph of Section 7.2; the LAMP
+  and Beemo proposal (run as TF-026, not reported).
+- **Moved:** the Shaib et al. comparison with subtree mining to
+  Section 2.5.
+- **Section 10:** one or two sentences per item.
+- **arXiv independence:** later-window arXiv findings and ratios set
+  some confidence levels (TF-006, TF-007, TF-013), and the zero-form
+  guards used earlier-window findings (TF-016). No later-window reading
+  set a count in Table 9, except that the source of 18 TF-010 test rows
+  is not recorded. The article claims blindness only for the mined
+  ranking.
+
 ## Working title and thesis
 
 Candidate titles:
@@ -75,87 +102,49 @@ AI-text detection.
 
 ## Outline
 
-0. **Abstract.** Long and short versions, final drafts (2026-12-02).
-1. **Introduction.** Drafted (2026-12-02): the code and prose analogy
-   (syntax to grammar, testing to comprehension), the problem between
-   grammar and comprehension, cognitive load, and what the paper
-   presents. The contrast with detectors: they give a probability of
-   model authorship, for a document or a sentence; ticfinder names the
-   construction and its rate against human writing. Contributions, as a
-   short list matching sections 3 to 8 below.
-2. **Background and theory.** Opens with the real `pacino` example
-   sentence and its two constructions. Theory: cognitive load and
-   processing difficulty (object relatives; Hale 2001, Levy 2008),
-   which supports C18 with examples. Then prior work:
-   - AI-text detection families: zero-shot statistical (DetectGPT,
-     Binoculars), trained classifiers, watermarking, stylometric
-     features (roadmap s.2).
-   - Prose linters for LLM tells: vale-ai-tells, deslop,
-     vale-llm-slop, slopster (`notes/competitive-review.md`). About
-     85% of the largest rule set is regex; none parses dependencies.
-   - Convergent taxonomy: independent rule sets name the same moves
-     (corrective contrast, tricolon, hedge stacks, borrowed rigour).
-   - Linguistics of LLM style: Clark, Martin and Mahowald (2026) on
-     reduced object relatives; Biber's register features.
-3. **Design of ticfinder.**
-(FIXME: the design of ticfinder should be a front discussion, if ticfinder's design is new, or if it is not new but contributes something to the field, then fine. If neither of these is true the audience for this whitepaper shrinks. Some more thought in the area would help determine the size of the audience. But now that i have been reading further, this measure of contribution might be provided in the claims section.)
-   Decided 2026-12-01: the design stays at the front, after the problem
-   statement and with the context of previous work.
-   - Constructions and patterns: a stable id a user mutes, with one or
-     more parse queries under it, each with its own confidence.
-     Current counts: 25 constructions, 28 syntactic patterns (14
-     constructions) and 163 lexical patterns (26 built-in phrase
-     patterns, 136 phrase-list entries, the em dash check; 11
-     constructions). Generalization over wording is the point (C19).
-   - Masking that keeps character offsets (code, tables, markup).
-   - Content-hash waivers: an editor's "this one is fine" survives
-     edits and line shifts. Precedent in code linters (Psalm, Semgrep,
-     SonarQube); new for prose.
-   - Rates per 1,000 words and levels, with no verdict on the author.
-4. **Measurement method.** The core of the paper.
-   - Labels from edit history (`harvest.py`): a finding the editor
-     rewrote is a true positive, one waived and kept is a false one.
-     prec* = rewritten / (rewritten + accepted).
-   - The LLM corpus: 70 design and interface files from the `pacino`
-     project (pin f88a61b), 140,849 words after masking. They were
-     drafted with an LLM under project rules that ban em dashes and
-     decorative phrasing, so the corpus measures steered output.
-   - A matched human baseline: the spec pool, 602 documents from five
-     public sources dated 2018 to 2021, weighted equally by source.
-   - Likelihood ratios of the LLM rate over the pool rate, with
-     bootstrap intervals; levels set from the lower bound (set C).
-   - arXiv `cs.AR` before and after LLMs, abstracts and bodies, as a
-     corpus that shares no author with the LLM corpus.
-   - Discipline: hypotheses and cuts fixed before data is read,
-     held-out sets, frozen candidate lists, null results recorded.
-5. **Results: constructions LLM drafts overuse.** The LR table, the
-   arXiv changes, and the object relative case study (from paper claim
-   to detector to measured LR 14.3).
-6. **Results: what editors rewrite.** prec* per construction, and the
-   cases where corpus frequency and editor judgment disagree
-   (`TRICOLON`, `cc_negated_apposition`). The prec* table gets a
-   deleted column (or deleted share) per construction, from the
-   harvest current when the section is drafted. Deletions are 48 to
-   70% for the four largest constructions in the TF-019 harvest. Only
-   `TRICOLON` (103) and `ALTERNATIVE_FRAMING` (34) have more than 15
-   labelled findings, so mark prec* rows that rest on few labels.
-   External editors (LAMP, Beemo): `eval/external-2026-12-04.md`.
-7. **Precision in human text.** Detectors firing on normative spec
-   language; guards measured on held-out readings; the `md` and `trf`
-   parsers compared.
-8. **Beyond single findings.** Density against a Poisson null, and
-   subtree mining that finds overused grammar without a hand-written
-   rule, including what it cannot find.
-9. **Discussion and future work** (restructured from Limitations,
-   2026-12-03). 9.1 what was measured: one register, one LLM corpus
-   under its project's rules, one editor, parse errors, correlation in
-   the arXiv comparison, stated once and without apology. 9.2 frequency
-   and judgment: C10, licensing (C17) as an open question, the null
-   results (C16) that Section 4.5 points to, density as a stand-in for
-   judgment. 9.3 future work: other models and writers (step 24),
-   other editors (steps 12 and 25), stacked clauses, a `trf` option.
-10. **Conclusion and availability.** What is released (code, scripts,
-    reports) and what cannot be (private specs, licensed full texts).
+Matches `copy_tf_article.md` as of 2026-12-08.
+
+0. **Abstract.** Long and short versions (2026-12-02).
+1. **Introduction.** Code against prose; detectors give a probability
+   of machine authorship, ticfinder names constructions and their rates.
+   Four contributions: the design, the method for measuring overuse,
+   the evidence of overuse, and subtree mining.
+2. **Background and theory.**
+   - 2.1 An example: the `pacino` sentence and its two constructions.
+   - 2.2 Constructions and processing cost: object relatives,
+     surprisal, Clark, Martin and Mahowald (C18).
+   - 2.3 Detecting machine-generated text.
+   - 2.4 Prose linters for LLM habits (C1, C2).
+   - 2.5 Linguistic studies of LLM style, including Zamaraeva et al.
+     and the Shaib et al. comparison with subtree mining.
+3. **Design of ticfinder.** 3.1 constructions and patterns, guards and
+   the load score; 3.2 masking; 3.3 reporting, with density mode
+   introduced; 3.4 waivers (C3).
+4. **Measurement method.** 4.1 corpora, with the generation rules and
+   the constructions they do not mention; 4.2 likelihood ratios; 4.3
+   arXiv before and after LLMs; 4.4 labels from edit history (C4); 4.5
+   discipline.
+5. **Precision in human text.** 5.1 the corrective contrast in
+   specifications (C11); 5.2 guards for the zero object relative
+   (Table 5); 5.3 what the readings show.
+6. **Beyond single findings.** 6.1 density; 6.2 subtree mining (Table
+   6); 6.3 detectors from mined shapes (Tables 7 and 8); 6.4 what mining
+   cannot find (C15).
+7. **Results.**
+   - 7.1 Likelihood ratios (C6, C7): Table 9 and Figure 1, the
+     vocabulary rows, the em dash, held-out halves (Table 10, Figure 2).
+   - 7.2 Published papers before and after LLMs (C8, C9): Figures 3
+     and 4.
+   - 7.3 The object relative: Clark et al., the three patterns (Table
+     11), the pool and arXiv results.
+   - 7.4 Density on the blog drafts (C13): Table 12, Figure 5.
+8. **Discussion.** No subsections: frequency against editorial
+   judgment (C10, one sentence), licensing as an open question (C17),
+   density as a proxy for the editor's judgment.
+9. **Conclusion.**
+10. **Future work.** Other models and writers (step 24), causes,
+    editor labels (step 12), stacked clauses, parsing, garden paths.
+11. **Data availability.**
 
 ## Claims and evidence
 
@@ -253,9 +242,11 @@ Candidates for section 2, added 2026-12-01. Names and years marked
 - The construction and pattern hierarchy, with levels.
 - The LR table with intervals and set C bands (C6, C7).
 - arXiv post over pre ratios, abstracts and bodies (C8, C9).
-- prec* against LR per construction, to show C10.
+- prec* against LR per construction, to show C10. Dropped 2026-12-08:
+  C10 is one sentence.
 - The density heat strip on a draft and its final version (C13).
 - The top mined subtrees, with held-out and arXiv ratios (C14).
+  Dropped from the article 2026-12-07; Table 8 covers it.
 
 ## Open questions for the author
 
