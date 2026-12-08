@@ -8,10 +8,10 @@ from the same reports gives byte-identical files. All figures are 3.5
 inches wide, with no text under 7 pt, and none has a title: the caption
 goes in the paper.
 
-File names are not article figure numbers. After the reorder of 2026-12-06
-the article shows F6 as Figure 1, F1 as Figure 2, F2 as Figure 3, F3 as
-Figure 4, F4 as Figure 5 and F5 as Figure 6. The captions in the article are
-current; the "Proposed caption" lines below are the first drafts.
+Since 2026-12-07 the file names match the article figure numbers: F1 to F5
+are Figures 1 to 5. F6 was dropped from the article on 2026-12-07, because
+Table 8 reports the detectors built from its subtrees. The captions in the
+article are current; the "Proposed caption" lines below are the first drafts.
 
 
 ```
@@ -71,7 +71,7 @@ corpus.
 ## F1. Likelihood ratios
 
 - Files: `F1.svg`, `F1.png`, `F1.pdf`, `F1.json`
-- Supports: Section 7.1, Table 9. Article Figure 2.
+- Supports: Section 7.1, Table 9. Article Figure 1.
 - Source: `eval/llm-lr-2026-12-03.json`, tables "LRs: construction" and
   "LRs: pattern": the 13 rows of Table 9 of the draft, fields `lr`,
   `lr_lo` and `lr_hi`. The report's `flag` field is not plotted and not
@@ -85,7 +85,7 @@ corpus.
 ## F2. Whole corpus and held-out halves
 
 - Files: `F2.svg`, `F2.png`, `F2.pdf`, `F2.json`
-- Supports: Section 7.1, Table 10, and Section 6.3. Article Figure 3.
+- Supports: Section 7.1, Table 10, and Section 6.3. Article Figure 2.
 - Source: `eval/llm-lr-2026-12-03.json`. Whole-corpus LRs from "LRs:
   pattern". `SEMICOLON_JOIN` has one pattern, so the report leaves
   `semicolon_join` out of that table, and its whole-corpus LR is the
@@ -100,7 +100,7 @@ corpus.
 ## F3. arXiv change in abstracts and bodies
 
 - Files: `F3.svg`, `F3.png`, `F3.pdf`, `F3.json`
-- Supports: Section 7.2. Article Figure 4.
+- Supports: Section 7.2. Article Figure 3.
 - Source: `eval/arxiv-bodies-full-2026-11-30.json`, table "Abstract
   against body": `ratio_a` (abstracts), `ratio_b` (bodies) and `inside`.
   The table has 10 rows. F3 draws the 9 construction rows. The tenth,
@@ -116,7 +116,7 @@ corpus.
 ## F4. LR against arXiv change
 
 - Files: `F4.svg`, `F4.png`, `F4.pdf`, `F4.json`
-- Supports: Section 7.2. Article Figure 5.
+- Supports: Section 7.2. Article Figure 4.
 - Source: `eval/llm-lr-2026-12-03.json`, the Table 9 rows of "LRs:
   construction" and "LRs: pattern": `lr`, `lr_lo`, `lr_hi`, and the
   `arxiv` ratio with its interval. The report's `flag` field is not
@@ -142,7 +142,7 @@ corpus.
 ## F5. Density heat strip
 
 - Files: `F5.svg`, `F5.png`, `F5.pdf`, `F5.json`
-- Supports: Sections 6.1 and 7.4. Article Figure 6.
+- Supports: Sections 6.1 and 7.4. Article Figure 5.
 - Source: two ticfinder runs (`tools/ticfinder.py` sha256 94304bee9367,
   `en_core_web_md`, `--density --json --no-waivers`) on
   `blogs/BLOG_bpu_14_directed_validation.md` from `$PACINO`, read with
@@ -175,7 +175,7 @@ corpus.
 ## F6. Mined subtrees of the four chosen groups
 
 - Files: `F6.svg`, `F6.png`, `F6.pdf`, `F6.json`
-- Supports: Sections 6.2 and 6.3. Article Figure 1.
+- Supports: Sections 6.2 and 6.3. Not in the article since 2026-12-07.
 - Source: `eval/mine-2026-11-30.json`. The 13 rows of "Candidates:
   primary" in the four groups the user chose (roadmap section 27, "Review
   and the user's choice"): `subtree`, `heldout` and `replicates`. The

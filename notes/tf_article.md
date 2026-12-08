@@ -977,7 +977,7 @@ forms, because the shape also matches every object relative introduced by
 "that" or "which". Of the ten patterns of manually specified constructions
 with 20 or more LLM findings, the miner recovered two: `rather than` (`af_rather_than`) and the
 parallel corrective contrast (`cc_parallel_sibling`), the second only in a secondary
-reading of the subtrees. The others probably span more than four
+reading of the subtrees. The others may span more than four
 words, or depend on word order and meaning that a dependency shape does not
 record.
 
@@ -1000,11 +1000,10 @@ reported in Section 6.
 
 ### 7.1 Likelihood ratios
 
-Table 9 lists every manually specified construction and pattern with at least
-20 findings in both the LLM corpus and the spec pool. A construction with a
-single pattern has the same counts as that pattern, so the table lists the
-construction alone. Figure 1 plots the same LRs
-on a log scale.
+Table 9 lists manually specified constructions and patterns with 20 or more
+findings in each of the LLM and spec pool corpora. Shown are the LRs and
+arXiv change for each. Where a construction contains a single pattern the
+construction name is given. Figure 1 plots these LRs.
 
 **Table 9.** LRs of the LLM corpus relative to the equal-weight spec pool,
 with the change in arXiv papers (later rate divided by earlier rate, all
@@ -1034,48 +1033,37 @@ are patterns. A pattern's label names its construction on a second line. The
 solid line at 1 and the dashed line at 3 are the cuts for `med` and `high`,
 applied to the lower end of the interval.
 
-The largest ratios belong to two patterns: the negated apposition occurs at
-19.6 times the pool rate, and the zero object relative at 14.3 times. Both
-intervals lie well above 3. The readings of Section 5 show that both ratios
-understate the overuse. False matches are more common among pool findings than
-among LLM findings: for the negated apposition, 12 of 20 pool findings were
-genuine, against 18 of 20 LLM findings. The false matches raise the pool rate,
-which is the denominator of the ratio, so the ratio for genuine instances alone
-is higher.
+The largest ratios were found in the negated apposition occurring 19.6 times the
+pool rate and in the zero object relative at 14.3 times. However, these ratios
+understate the overuse (Section 5). False matches are more common in the spec
+pool than in the LLM corpus, which inflates the denominator, understating the
+actual overuse. For the negated apposition, 12 of the 20 pool findings were
+genuine vs. 18 of 20 in the LLM corpus.
 
-The LLM corpus favors one form of the corrective contrast. Of its 270
-corrective contrast findings, 213 are negated appositions (`..., not the stored ones`)
-and only 6 are coordinated (`not X but Y`). By contrast, the pool, with 473
-findings, contains 132 negated appositions and 220 coordinated forms. A rule set
-that matches only `not X but Y` would therefore miss almost all of the
-corrective contrasts in the LLM corpus.
+Within the LLM corpus the negated apposition pattern of corrective contrast
+was dominant. Of 270 corrective contrasts, 213 are negated appositions
+(`..., not the stored ones`) and only 6 are the coordinated pattern.
 
-Three constructions, `BORROWED_RIGOUR`, `ABSTRACT_ADVERB` and `LLM_DICTION`,
-measure vocabulary in the LLM corpus. A reading of 20 LLM findings of each
-construction found 4 genuine instances of `BORROWED_RIGOUR`, 2 of
-`ABSTRACT_ADVERB` and none of `LLM_DICTION`. The LLM findings of these
-constructions are concentrated in a few domain terms. Of the 56 findings of
-`BORROWED_RIGOUR`, 54 are `idempotent`, `canonical` or `by construction`. Of
-the 40 findings of `ABSTRACT_ADVERB`, 24 are `mutually exclusive`. Of the 32
-findings of `LLM_DICTION`, 24 are `harness`, used in its software sense of a
-program that drives tests. These 32 findings lie in 10 of the 70 files, so the
-LR interval of `LLM_DICTION` runs from 0.07 to 0.94. The LRs of these three
-constructions measure how often the LLM corpus uses these terms, and they say
-little about its style.
+Three rows in Table 9 measure vocabulary as opposed to LLM habits. These are
+`BORROWED_RIGOUR`, `ABSTRACT_ADVERB` and `LLM_DICTION`, which had 4, 2 and 0
+genuine findings in a sample of 20 LLM findings each. For these constructions
+the findings were domain-specific terms: `idempotent`, `canonical` and
+`by construction` make up 54 of 56, `mutually exclusive` makes up 24 of 40, and
+`harness` makes up 24 of 32, in only 10 of the 70 files.
 
-`PARTICIPIAL_TAIL` occurs at half the pool rate, although it rose 3.5 times in
-arXiv papers. Several
-constructions are absent or nearly absent from the LLM corpus: it contains no em
-dashes, compared with 139 in the pool, and one finding of consultant phrasing,
-compared with 258. The `pacino` rules prohibit em dashes and decorative
-phrasing, and the low and absent rows are consistent with that steering. They
-do not demonstrate that LLMs avoid these constructions.
+The em dash does not appear in the LLM corpus. This is consistent with `pacino`
+project rules, which explicitly ban the em dash before generation, and with
+recent reporting that an explicit prohibition eliminates em dashes in some
+current models [38].
 
-**Held-out documents.** The mined patterns of Section 6 were measured on the
-held-out halves of Section 4.5 (35 LLM files and 299 pool documents), which the
-miner had not ranked. The three largest ratios of Table 9 were recomputed on the
-same halves, so that they can be compared with the mined patterns on the same
-documents and checked for stability on half of the data (Table 10).
+The three largest pattern LRs were recomputed on the held-out halves
+(Table 10). These patterns had LRs which stayed above 1, and each held-out LR
+lies within its whole-corpus interval. The held-out LRs were lower, by up to
+one third (parallel corrective contrast). This is expected when the patterns
+with the largest ratios are selected, since part of each ratio is likely to
+come from chance. Figure 2 shows the same comparison for these three patterns
+and the six mined patterns of Table 8. The held-out halves are not unseen text
+for these patterns, since their detectors were developed on the whole corpora.
 
 **Table 10.** The three largest pattern LRs on held-out documents.
 
@@ -1085,23 +1073,6 @@ documents and checked for stability on half of the data (Table 10).
 | `zero_object_relative` | 24 / 21 | 14.22 (5.88 to 34.37) | 14.32 (7.43 to 27.90) |
 | `cc_parallel_sibling` | 21 / 25 | 6.66 (3.39 to 13.94) | 9.84 (5.78 to 17.05) |
 
-In Table 10, all three held-out intervals lie above 1, and each held-out LR lies
-within its whole-corpus interval. Each ratio therefore holds on half of the
-documents, although the two estimates share that half. All three held-out LRs
-are lower, by up to a third for the parallel corrective contrast. The three
-patterns were selected as the largest, so part of each whole-corpus ratio is
-statistically likely to come from chance. A lower held-out value is expected.
-Figure 2 shows the same comparison for these three patterns and for the six
-mined patterns of Table 8.
-
-The held-out halves are not unseen text for these patterns. Their detectors
-were developed on the whole corpora, and half of the pool findings used to
-design the guards of the zero object relative fall in held-out documents
-(Section 5.2). The zero object relative and the parallel corrective contrast
-also only narrowly exceed the 20-finding minimum on the held-out halves, so
-their intervals are wide. A test on unseen text requires new documents
-(Section 10).
-
 ![](images/paper/F2.png)
 
 **Figure 2.** The LR of each pattern on the whole corpora (filled circles) and
@@ -1109,12 +1080,6 @@ on the held-out halves (open squares). Bars show 95% intervals, and a longer bar
 the pattern's construction on a second line. The top three are patterns of
 manually specified constructions. The other six come from the mined shapes of Section 6.2. Every
 held-out interval lies above 3.
-
-**The author's specifications.** Five constructions in Table 9 reach 20
-findings in the author's pre-LLM specifications. For all five, the LR against
-these specifications falls on the same side of 1 as the LR against the pool.
-For example, `TRICOLON` yields 1.69 (1.41 to 2.09) against the author's
-specifications and 2.03 against the pool.
 
 ### 7.2 Published papers before and after LLMs
 
@@ -1378,8 +1343,8 @@ six mined patterns retain an LR whose lower bound is above 1.
 negated apposition and the zero object relative remains open.
 
 **Other editors.** Two public datasets release LLM drafts together with human
-edits. LAMP [38] contains 1,057 paragraphs from three models, edited by 18
-professional writers, mostly in literary fiction. Beemo [39] contains 2,187
+edits. LAMP [39] contains 1,057 paragraphs from three models, edited by 18
+professional writers, mostly in literary fiction. Beemo [40] contains 2,187
 short outputs from ten open models, edited by 27 editors who were asked to
 make the texts more human-like. Each pair of versions can be labeled in the
 same way that `harvest.py` labels the blog posts. Both datasets bias what
@@ -1572,12 +1537,15 @@ pp. 6416–6431, 2024. doi:10.18653/v1/2024.emnlp-main.368
 Industrial-strength natural language processing in Python," 2020.
 doi:10.5281/zenodo.1212303
 
-[38] T. Chakrabarty, P. Laban, and C.-S. Wu, "Can AI writing be salvaged?
+[38] E. M. Freeburg, "The last fingerprint: How markdown training shapes LLM
+prose," arXiv:2603.27006, 2026.
+
+[39] T. Chakrabarty, P. Laban, and C.-S. Wu, "Can AI writing be salvaged?
 Mitigating idiosyncrasies and improving human-AI alignment in the writing
 process through edits," in *Proc. CHI Conference on Human Factors in
 Computing Systems*, 2025. arXiv:2409.14509.
 
-[39] E. Artemova, J. Lucas, S. Venkatraman, J. Lee, S. Tilga, A. Uchendu, and
+[40] E. Artemova, J. Lucas, S. Venkatraman, J. Lee, S. Tilga, A. Uchendu, and
 V. Mikhailov, "Beemo: Benchmark of expert-edited machine-generated outputs,"
 in *Proc. NAACL*, 2025. arXiv:2411.04032.
 
