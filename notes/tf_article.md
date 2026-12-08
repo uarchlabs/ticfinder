@@ -158,7 +158,7 @@ This paper makes the following contributions:
    editor's decisions across subsequent edits (Section 3).
 2. **A method for measuring overuse.** Rates are compared with a human baseline
    in the same register, and the change observed in published papers after
-   LLMs became available provides an independent check (Section 4).
+   LLMs became available provides a separate check (Section 4).
 3. **Evidence of substantial overuse.** In the LLM-drafted specifications
    measured, the negated apposition occurs 19.6 times as often as in the human
    specifications (95% interval 14.7 to 26.2), and the zero object relative
@@ -679,7 +679,12 @@ pattern, and three construction rows whose patterns were read.
 Pool-side findings were read for the corrective contrast (82 findings of the
 coordinated and cleft patterns, and 20 each of the apposition and parallel
 patterns), the zero object relative (20) and the seven patterns of the mined
-constructions (20 each). Section 5 reports the results.
+constructions (20 each). The author labeled the 77 held-out human findings
+of the zero object relative (Section 5.2) blind to the LLM's judgments.
+First-pass agreement was 69 of 77 (κ = 0.77). Seven of the eight
+disagreements came from an incomplete labeling rule, and after they were
+resolved the labels differed on one finding, which Table 5 counts with the
+author's label. Section 5 reports the results.
 
 Where pool findings are genuine less often than LLM findings, as for the
 corrective contrast, the LR understates the overuse. ticfinder does not correct
@@ -827,7 +832,7 @@ imbalance, with lower precision on earlier or human text.
 Nothing marks the start of a zero object relative, so sentences with the same
 word order also match it (`If this raises an error the error propagates up`).
 Of 20 pool findings, 9 were genuine, and of 80 arXiv findings from before
-LLMs, 5. Six guards were designed on one set of labeled findings and evaluated
+LLMs, 6. Six guards were designed on one set of labeled findings and evaluated
 on a second set, labeled before any guard was written. Table 5 gives the
 result.
 
@@ -835,7 +840,7 @@ result.
 
 | Held-out set | False findings dropped | Genuine findings kept |
 |---|---|---|
-| human (pool and arXiv) | 40 of 56 (71%) | 20 of 21 (95%) |
+| human (pool and arXiv) | 40 of 55 (73%) | 20 of 22 (91%) |
 | LLM corpus | 2 of 5 | 35 of 36 (97%) |
 
 After the guards, 15 of 20 pool findings were genuine, and the LR in Section
