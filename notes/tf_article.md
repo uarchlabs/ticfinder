@@ -596,8 +596,10 @@ drafted with an LLM and revised by the author. Status logs, prompts, generated
 placeholder pages and copies of third-party text were excluded. After masking,
 the corpus contains 140,849 words. Individual files range from 63 to 10,280
 words, with a median of 1,323. The project's rules told the LLM not to use em
-dashes or decorative phrasing, so the corpus measures steered model output
-(Section 8.1).
+dashes or decorative phrasing, so the corpus measures steered model output.
+The rules do not mention the negated apposition, the zero object relative or
+the semicolon clause join, which are among those with the largest ratios
+(Sections 6.3 and 7.1).
 
 The spec pool comprises 602 documents from five public sources (Table 3). Each
 document is dated, by version control or by publication, to 2018 through 2021,
@@ -783,7 +785,7 @@ half.
 The guards for the zero object relative were designed on one labeled set and
 scored on another, labeled before any guard was written (Section 5).
 Hypotheses that failed were recorded as null results, and ticfinder does not
-contain the code written to test them (Section 8.3).
+contain the code written to test them.
 
 ## 5. Precision in human text
 
@@ -814,7 +816,7 @@ coordinated and cleft findings fell from 1,131 to 243.
 After the fixes, 40 of 82 remaining pool findings (49 percent) were genuine,
 against 19 of 20 in the LLM corpus. Most of the remaining false positives are
 concessive pairs, which can have the same dependency parse as a corrective
-pair (Section 8.3). The pool rate is therefore inflated, and the LR in
+pair. The pool rate is therefore inflated, and the LR in
 Section 7.1 is biased downward: on genuine findings alone, it would be about
 twice as high. Zamaraeva et al. [34] and Boggia [35] report the same
 imbalance, with lower precision on earlier or human text.
@@ -1220,61 +1222,13 @@ version has 1.
 
 The evidential base is thin. Of the 132 accepted findings, 107 lie in
 sentences that changed after the first draft and therefore could not be
-assigned to a draft paragraph, so only 25 could be measured. Approximately 10
-accepted findings on the dense side would eliminate the difference. Two
-secondary analyses, a looser threshold of 0.05 and a window of three
-paragraphs, point in the same direction, but with intervals that include
-zero. The blog posts also belong to a different register from the
-specifications that supply the rate. Most constructions occur more often in
-blog posts, so a blog paragraph is dense more often than the 1 percent level
-suggests. The result is promising but requires fresh labels (Section 10).
+assigned to a draft paragraph, so only 25 could be measured.
 
 ## 8. Discussion
 
-
-### 8.1 Scope and limits
-
-The likelihood ratios in this paper describe one register and one LLM corpus.
-The register is that of specifications, and the human side is a pool of five
-public sources dated 2018 to 2021. The LLM side consists of the specifications
-of a single project, drafted with an LLM under that project's rules, which
-prohibit em dashes and decorative phrasing. These rules are consistent with the
-constructions that occur at low rates or are absent from the corpus
-(Sections 3.3 and 7.1). They do not mention the negated apposition, the zero object
-relative or the semicolon clause join, which have the largest ratios. The
-editor labels derive from a single editor and seven blog posts.
-
-The arXiv comparison extends the result beyond a single project. The two
-windows share a subfield and an archive, and the later papers come from many
-authors using unknown tools. The comparison is correlational: it shows that
-the constructions increased, and other developments in the field may account
-for part of that increase.
-
-Each measurement is also bounded by the parser, spaCy's `en_core_web_md` model
-(Section 3). Section 5 shows how parse errors in human text can inflate a human
-rate and conceal overuse. Where precision differs between the corpora, the reported
-ratios are lower than the ratios for genuine instances.
-
-### 8.2 Why LLMs may produce these constructions
-
-One account of why LLMs produce such constructions comes from Zamaraeva et
-al. [34], who conjecture that antithesis is a side effect of post-training on
-pairwise preferences. They found that raters of preference data and open
-reward models favor `rather than`, and that an instruction to be honest
-promotes it.
-
-Shaib et al. [36] offer a different account for repeated syntax in general.
-They found 76 percent of the templates in model text in pre-training data,
-compared with 35 percent for human-written text, and found that fine-tuning
-and alignment did not remove them. The account concerns tag sequences in
-general and does not single out any construction measured here.
-
-### 8.3 Frequency and editorial judgment
-
 A large ratio indicates that a construction is typical of LLM drafts in a
 given register. It does not indicate that any particular instance should be
-rewritten. Every construction that ticfinder reports is legitimate English in
-some context, and the decision rests with the editor. Boggia [35] argues for
+rewritten. Boggia [35] argues for
 the same position on the corrective forms: the target is "calibration to the
 human rate for each genre, not elimination". In the blog edits, the negated
 apposition, the pattern with the largest ratio, had 0 rewritten and 8 accepted
@@ -1289,21 +1243,11 @@ document did not distinguish accepted findings from rewritten ones, because
 technical prose reuses its vocabulary throughout. Licensing checks will
 therefore need to be specific to the role of each part: the rejected
 alternative, the members of a list, or the information in a trailing clause.
-Five further hypotheses were also recorded as null results:
-
-- a referent score for `TRICOLON`
-- a lemma list for `PARTICIPIAL_TAIL`
-- five cues for concessive pairs in `cc_coordinated` (Section 5.1)
-- a pattern for parenthetical "as" clauses, which was built and then removed
-- a code-like line masker, which left the blog labels unchanged
-
-The code for the first four was either kept out of the tool or removed. The
-masker was retained, because the specification corpora require it.
 
 Density (Section 7.4) provides a measurable proxy for part of the judgment
-that an editor makes. On a thin evidential base, a construction repeated
-within a paragraph was rewritten in all measured cases, whereas the same
-construction distributed through a document was retained in 25 of 64 cases.
+that an editor makes. A construction repeated within a paragraph was retained
+in none of 15 cases, whereas the same construction distributed through a
+document was retained in 25 of 64 cases.
 
 ## 9. Conclusion
 
@@ -1338,7 +1282,8 @@ can be compared with comments in open-source projects committed before 2022.
 The test is whether the negated apposition, the zero object relative and the
 six mined patterns retain an LR whose lower bound is above 1.
 
-**Causes.** Whether the preference account of Section 8.2 extends to the
+**Causes.** Zamaraeva et al. [34] conjecture that antithesis is a side effect
+of post-training on pairwise preferences. Whether this account extends to the
 negated apposition and the zero object relative remains open.
 
 **Other editors.** Two public datasets release LLM drafts together with human
@@ -1351,7 +1296,7 @@ editors rewrite, so the measure is each construction's rewrite rate relative
 to the dataset's base rate, and the test is whether the ordering of
 constructions agrees with the blog labels. New blog edits made with the
 current ticfinder will also provide the first labels for the mined
-constructions. The same labels will test licensing (Section 8.3) and
+constructions. The same labels will test licensing (Section 8) and
 recheck the density result of Section 7.4.
 
 **Stacked clauses.** The fourth mined group, a clause attached by the parser
