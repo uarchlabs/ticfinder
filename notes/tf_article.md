@@ -1,8 +1,5 @@
 # Measuring LLM writing habits in technical prose
 
-Draft, 2026-12-03.
-Plan and claims are in `notes/tf_article_outline.md`.
-
 ## Short Abstract
 
 ### (Short) Problem and motivation
@@ -21,7 +18,8 @@ LLM prose constructions relative to human writing in the same register. We
 compare 70 LLM-drafted specifications with 602 human-written specifications
 from 2018 to 2021, and arXiv computer architecture papers from before and after
 LLMs became publicly available. Discriminative subtree mining finds further
-constructions without hand-written rules. Hypotheses were fixed before testing.
+candidate constructions from the data alone, and detectors for three groups of
+them were then written by hand. Hypotheses were fixed before testing.
 
 ### (Short) Key results
 
@@ -66,9 +64,9 @@ labels from one editor's revisions of seven LLM-drafted blog posts.
 We apply discriminative subtree mining to the dependency parses: subtrees of two to
 four words are counted in the LLM documents and the human specifications, and
 ranked by log-likelihood (G²) for overrepresentation in the LLM corpus relative to
-the human specifications. The procedure yields candidate constructions without
-hand-written rules, and three of the resulting candidate groups were implemented as
-detectors comprising seven patterns. Hypotheses were fixed before testing, and the
+the human specifications. The procedure yields candidate constructions from the
+data alone, and detectors comprising seven patterns were then written by hand
+for three of the resulting candidate groups. Hypotheses were fixed before testing, and the
 overrepresentation of the mined constructions replicates on held-out documents (35
 LLM and 299 human).
 
@@ -148,7 +146,8 @@ measured against 602 human-written specifications from 2018 to 2021, a period
 before LLM drafting became common, and the result is checked against arXiv
 computer architecture papers published before and after LLMs became publicly
 available. Discriminative subtree mining over the dependency parses identifies
-further constructions without hand-written rules. Each hypothesis was fixed
+further candidate constructions from the data alone, and detectors for three
+groups of them were then written by hand. Each hypothesis was fixed
 before its test.
 
 This paper makes the following contributions:
@@ -164,9 +163,9 @@ This paper makes the following contributions:
    measured, the negated apposition occurs 19.6 times as often as in the human
    specifications (95% interval 14.7 to 26.2), and the zero object relative
    14.3 times as often (7.4 to 27.9) (Section 7).
-4. **A method for discovering new constructions without hand-written rules.**
-   Discriminative subtree mining identified candidate constructions, and three
-   groups of them were subsequently implemented as detectors. On held-out
+4. **A method for discovering new constructions from the data.**
+   Discriminative subtree mining identified candidate constructions from the
+   data alone, and detectors for three groups of them were then written by hand. On held-out
    documents, six of the resulting patterns occur 6.4 to 11.3 times as often in
    LLM text as in human text, and the frequency of all six increased by factors
    of 1.31 to 3.05 in arXiv papers after LLMs became available (Section 6).
@@ -176,7 +175,7 @@ background and theory. Sections 3 and 4 describe the design and the
 measurement method. Section 5 measures detector precision in human text, and
 Section 6 describes two extensions beyond single findings: density and subtree
 mining. Section 7 reports the results and Section 8 discusses them. Section 9
-concludes, and Section 10 describes future work.
+describes future work, and Section 10 concludes.
 
 ## 2. Background and theory
 
@@ -277,7 +276,7 @@ Detectors are evaluated on benchmarks that pair human-written and
 machine-generated text. RAID [22] and M4 [23] span many domains and generators,
 whereas Defactify [24] spans many generators. RAID and M4 include scientific
 abstracts, the closest of these sources to the register studied here, and
-are planned as a further test of ticfinder (Section 10).
+are planned as a further test of ticfinder (Section 9).
 
 In each case, the detector's output is a judgment of authorship, whether for a
 document, a sentence or a token. ticfinder starts from the same observation,
@@ -592,7 +591,9 @@ definition.
 
 The LLM corpus comprises 70 design, interface, verification and performance
 documents from the `pacino` project (see Data availability). The documents were
-drafted with an LLM and revised by the author. Status logs, prompts, generated
+drafted with Claude Code between May and November 2026 and revised by the
+author. Over that period Claude Code ran Claude Sonnet 4.6, Opus 4.8, Opus 5
+and Opus 5.5 in turn. Status logs, prompts, generated
 placeholder pages and copies of third-party text were excluded. After masking,
 the corpus contains 140,849 words. Individual files range from 63 to 10,280
 words, with a median of 1,323. The project's rules told the LLM not to use em
@@ -919,7 +920,7 @@ built from them.
 
 The first three groups were implemented as constructions with seven patterns
 in all (Table 7). The fourth, stacked clauses, was left for later work
-(Section 10).
+(Section 9).
 
 **Table 7.** Constructions built from the mined groups, with an example of each
 pattern from the LLM corpus.
@@ -1249,29 +1250,7 @@ that an editor makes. A construction repeated within a paragraph was retained
 in none of 15 cases, whereas the same construction distributed through a
 document was retained in 25 of 64 cases.
 
-## 9. Conclusion
-
-Generated code can be verified by compilation and testing, whereas generated
-prose could previously be checked only for grammar. This paper adds a
-measurable check between grammar and comprehension: the rate of each named
-construction in a text, compared with its rate in human writing of the same
-register.
-
-ticfinder parses each sentence and reports 24 constructions, each covering
-many surface wordings. Measured against 602 human-written specifications from
-before LLMs, LLM-drafted specifications use the negated apposition 19.6 times
-as often and the zero object relative 14.3 times as often, and both ratios
-remain stable on the held-out half of the documents. Many of the same
-constructions rose in arXiv computer architecture papers after LLMs became
-available. Guards evaluated on held-out findings remove most of the zero
-object relative's false findings in human prose and keep nearly all genuine
-ones. Subtree mining identifies further overused grammar without hand-written
-rules, and six of the resulting patterns occur 6.4 to 11.3 times as often in
-LLM text on held-out documents. An editor receives named, located findings,
-each accompanied by its construction's measured rate, and decides what to
-revise.
-
-## 10. Future work
+## 9. Future work
 
 **Other models and writers.** Specifications from three models by different
 vendors, the scientific abstracts in RAID [22] and M4 [23], and comments in the
@@ -1298,6 +1277,34 @@ the human baseline or for a single construction, is left to a later version.
 **Garden paths.** `TRAILING_LIGHT_VERB` matches a garden-path form, as in "the
 array write the last primitive made". A surprisal score that ranks such
 findings for the editor is left to a later version.
+
+## 10. Conclusion
+
+Generated code can be verified by compilation and testing, whereas generated
+prose could previously be checked only for grammar. This paper adds a
+measurable check between grammar and comprehension: the rate of each named
+construction in a text, compared with its rate in human writing of the same
+register.
+
+ticfinder parses each sentence and reports 24 constructions, each covering
+many surface wordings. Measured against 602 human-written specifications from
+before LLMs, LLM-drafted specifications use the negated apposition 19.6 times
+as often and the zero object relative 14.3 times as often, and both ratios
+remain stable on the held-out half of the documents. Many of the same
+constructions rose in arXiv computer architecture papers after LLMs became
+available. Guards evaluated on held-out findings remove most of the zero
+object relative's false findings in human prose and keep nearly all genuine
+ones. Subtree mining identifies further overused grammar from the data alone.
+Detectors for three of the mined groups were then written by hand, and six of
+their patterns occur 6.4 to 11.3 times as often in LLM text on held-out
+documents. An editor receives named, located findings,
+each accompanied by its construction's measured rate, and decides what to
+revise.
+
+## Acknowledgments
+
+The text of this paper was edited with the assistance of Claude Code (Claude
+Opus 5.5). No other language models were used.
 
 ## Data availability
 

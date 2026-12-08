@@ -2,9 +2,8 @@
 
 Working draft, 2026-11-30, updated 2026-12-08. This file plans a
 paper about ticfinder and the measurements made with it in TF-001 to
-TF-021. The draft text is in `copy_tf_article.md` (repo root), the
-working copy since 2026-12-02; `notes/tf_article.md` is the committed
-copy. It
+TF-021. The draft text is in `notes/tf_article.md`. The working copy
+`copy_tf_article.md` was retired on 2026-12-08. It
 holds an outline and a table of the claims the paper wants to make,
 each tied to its evidence and marked ready or not. The gaps list at the
 end is the plan for the work still needed before the results sections
@@ -53,7 +52,7 @@ can be written.
 ## Decisions (2026-12-07 and 2026-12-08)
 
 The section review changed the structure. The outline below now
-matches `copy_tf_article.md` as of 2026-12-08.
+matches `notes/tf_article.md` as of 2026-12-08.
 
 - **Editor results:** C10 is one sentence in Section 8 (the negated
   apposition, 0 rewritten and 8 accepted). There is no prec* results
@@ -76,6 +75,18 @@ matches `copy_tf_article.md` as of 2026-12-08.
   set a count in Table 9, except that the source of 18 TF-010 test rows
   is not recorded. The article claims blindness only for the mined
   ranking.
+- **Drafting models:** Section 4.1 names Claude Code, May to November
+  2026, and the models in turn (Claude Sonnet 4.6, Opus 4.8, Opus 5,
+  Opus 5.5), from the Model field of the `pacino` task files.
+- **"Hand-written rules":** replaced throughout. Mining finds candidate
+  constructions from the data alone; detectors for three groups were
+  then written by hand.
+- **End matter:** Future work is Section 9 and the Conclusion Section
+  10. An Acknowledgments section discloses editing with Claude Code
+  (Claude Opus 5.5).
+- **Corpus manifest:** `eval/corpus-manifest-2026-12-08.json` lists the
+  documents of the LLM corpus, the spec pool and the arXiv windows by
+  identifier only.
 
 ## Working title and thesis
 
@@ -102,13 +113,14 @@ AI-text detection.
 
 ## Outline
 
-Matches `copy_tf_article.md` as of 2026-12-08.
+Matches `notes/tf_article.md` as of 2026-12-08.
 
 0. **Abstract.** Long and short versions (2026-12-02).
 1. **Introduction.** Code against prose; detectors give a probability
    of machine authorship, ticfinder names constructions and their rates.
    Four contributions: the design, the method for measuring overuse,
-   the evidence of overuse, and subtree mining.
+   the evidence of overuse, and discovering constructions from the data
+   by subtree mining.
 2. **Background and theory.**
    - 2.1 An example: the `pacino` sentence and its two constructions.
    - 2.2 Constructions and processing cost: object relatives,
@@ -120,8 +132,9 @@ Matches `copy_tf_article.md` as of 2026-12-08.
 3. **Design of ticfinder.** 3.1 constructions and patterns, guards and
    the load score; 3.2 masking; 3.3 reporting, with density mode
    introduced; 3.4 waivers (C3).
-4. **Measurement method.** 4.1 corpora, with the generation rules and
-   the constructions they do not mention; 4.2 likelihood ratios; 4.3
+4. **Measurement method.** 4.1 corpora, with the drafting tool, period
+   and models, the generation rules and the constructions they do not
+   mention; 4.2 likelihood ratios; 4.3
    arXiv before and after LLMs; 4.4 labels from edit history (C4); 4.5
    discipline.
 5. **Precision in human text.** 5.1 the corrective contrast in
@@ -141,10 +154,11 @@ Matches `copy_tf_article.md` as of 2026-12-08.
 8. **Discussion.** No subsections: frequency against editorial
    judgment (C10, one sentence), licensing as an open question (C17),
    density as a proxy for the editor's judgment.
-9. **Conclusion.**
-10. **Future work.** Other models and writers (step 24), causes,
-    editor labels (step 12), stacked clauses, parsing, garden paths.
-11. **Data availability.**
+9. **Future work.** Other models and writers (step 24), causes,
+   editor labels (step 12), stacked clauses, parsing, garden paths.
+10. **Conclusion.**
+11. **Acknowledgments** (editing with Claude Code, Claude Opus 5.5) and
+    **Data availability.**
 
 ## Claims and evidence
 
@@ -167,7 +181,7 @@ more work is needed first (see the gaps list).
 | C11 | Pattern rules written from LLM text fire on ordinary human prose, and measured guards fix much of it. | `CORRECTIVE_CONTRAST` read 49% real in the pool against 19 of 20 in the LLM corpus; zero-form guards raised pool real findings from 9 of 20 to 15 of 20. | roadmap s.17, s.19, s.23 | ready |
 | C12 | A parser choice trades precision for speed in a measurable way, and the trade depends on the corpus. | Human text: `trf` keeps 20 of 21 real zero-form findings against 16 for `md`, and drops 55 of 56 not real. LLM corpus: `trf` keeps only 29 of 36 real findings (81%), against 22 for plain `md` and 35 for `md` with the six guards. `trf` costs about 20 times as much per sentence. | roadmap s.23 | ready; report both corpora |
 | C13 | Clusters of one construction are a stronger signal than single findings. | Under a Poisson null at the pool rate: 0.81% of pool paragraphs dense against 1.92% of LLM paragraphs; in blog drafts prec* 1.00 in dense paragraphs against 0.61 elsewhere. | roadmap s.26 | not yet: rests on 25 accepted findings (G2) |
-| C14 | Mining dependency subtrees finds overused constructions without hand-written rules, and the constructions it finds hold up as detectors. | Mining: 49 of the top 50 replicate on held-out documents, 37 of those rose in arXiv, 37 are not the author's domain register. Detectors (TF-021): six mined patterns have held-out LRs of 6.42 to 11.31 (lower ends 4.28 to 8.15) and rose 1.31 to 3.05 times in arXiv bodies. `closing_it` has too few findings to measure. | roadmap s.27, s.28, `eval/mine-2026-11-30.md`, `eval/llm-lr-2026-11-30.md` | qualify: no editor labels yet (step 12); one LLM corpus (G1); the limit in C15 goes with it |
+| C14 | Mining dependency subtrees finds overused constructions from the data alone, and the constructions it finds hold up as detectors. | Mining: 49 of the top 50 replicate on held-out documents, 37 of those rose in arXiv, 37 are not the author's domain register. Detectors (TF-021): six mined patterns have held-out LRs of 6.42 to 11.31 (lower ends 4.28 to 8.15) and rose 1.31 to 3.05 times in arXiv bodies. `closing_it` has too few findings to measure. | roadmap s.27, s.28, `eval/mine-2026-11-30.md`, `eval/llm-lr-2026-11-30.md` | qualify: no editor labels yet (step 12); one LLM corpus (G1); the limit in C15 goes with it |
 | C15 | Subtree mining cannot find a construction defined by a missing word. | The zero object relative's shape ranks 648; only 6% of its occurrences are zero forms. | roadmap s.27 | ready, as a stated limit |
 | C16 | Recording null results changed what the tool does. | Six null results: the first licensing test (content-word recurrence), referent-score licensing for `TRICOLON`, the `PARTICIPIAL_TAIL` lemma list, concessive cues for `cc_coordinated`, `as_parenthetical` (built, then removed when it found nothing in the corpora), and the TF-002 code masker's effect on blog prec* (no change, since it blanked nothing in the 7 blogs; the masker stayed for the spec corpora). The first five were kept out of the code or removed. | roadmap s.4, s.9, s.10, s.14, s.18, s.23 | ready |
 | C17 | A construction is a tic only when nothing in its context licenses it, and that can be measured. | The roadmap's founding idea (s.1). The first licensing test was null; the rest are planned (step 12). | roadmap s.1, s.10 | not yet: no positive result (G4) |
@@ -184,7 +198,7 @@ more work is needed first (see the gaps list).
 | G4 | The licensing idea has no positive result. | C17 | Step 12. If it stays null, the paper drops C17 as a claim and states it as an open question. |
 | G5 | No head-to-head with other tools. | C1 | Run vale-ai-tells and deslop on the pool and the LLM corpus; compare finding rates and a precision reading. |
 | G6 | Waiver durability is asserted, not counted. | C3 | Count waivers that survived real blog revisions in the `pacino` history. |
-| G7 | Release plan. | section 10 | Decide what can be published: code and scripts (Apache-2.0), reports and JSON, the pool's source list and rebuild script. The author's specs and arXiv full texts stay out. |
+| G7 | Release plan. | Data availability | Decide what can be published: code and scripts (Apache-2.0), reports and JSON, the pool's source list and rebuild script. The author's specs and arXiv full texts stay out. |
 
 ## Data and quoting rules for the paper
 
@@ -258,6 +272,7 @@ Candidates for section 2, added 2026-12-01. Names and years marked
 - Which models and versions drafted the `pacino` files, and over what
   dates, for the corpus description in section 4.
   (FIXME: there are blog generation session handoffs in the pacino directory which have this information)
+  Decided 2026-12-08: from the `pacino` task files; see Decisions.
 - Whether to frame the tool as an editor's aid only, and say plainly
   that it is not meant to evade detectors (roadmap s.2 already does). (FIXME: I think framing as a solution to an interesting new problem (new: LLM generated prose is relatively new) , and it also helps when you are creating documentation for your project. The ghist of this is code generation is fast, and documentation creation does not benefit as much because of the quirks in LLM prose. Good open project have good/well written documentation, that is a lenghty process made more stark w/ AI generated code, ticfinder helps)
 - Which claims are the headline. My suggestion: C6 with C10 (what LLMs
