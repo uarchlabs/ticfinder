@@ -245,8 +245,9 @@ Clark, Martin and Mahowald [10] ask directly why AI-generated language is hard
 to understand. They report that frontier models overuse features linked to
 processing difficulty, among them inanimate subjects with animate verbs,
 stacked nouns and long dependencies. In conversation, most models also
-overuse object relatives without a relativizer and underuse those with
-one. We argue that frequency adds a further cost beyond that of a single
+use more object relatives without a relativizer than human text does.
+Compared with paraphrases of their own output, models overuse object relatives
+without a relativizer and underuse those with one. We argue that frequency adds a further cost beyond that of a single
 instance: a construction used at many times its usual rate in a register draws
 the reader's attention to form at the expense of content.
 
@@ -515,7 +516,7 @@ a determiner, as in "the fetch port". A short relative clause with a pronoun
 subject, such as "the file you sent", is therefore not matched. Each match is
 labeled with a load score from 0 to 4, with one point each for a noun after a
 preposition, a stacked noun, a clause subject of three or more words, and a
-verb at the end of the clause. Section 7.3 reports overuse by load. A guard
+verb at the end of the clause. A guard
 is a check that rejects a match in a context known to produce false findings.
 Guards against parser errors were added on measured evidence: each guard was tested on
 findings from human text that had been labeled before the guard was written
@@ -1086,10 +1087,10 @@ held-out interval lies above 3.
 The arXiv column of Table 9 is measured on a different population: papers by
 many authors, an unknown proportion of which were written with LLM
 assistance. Ten rows rose between the two windows. Of these, six have an LR
-interval above 1 in the specifications, and one, `ALTERNATIVE_FRAMING`, has an
+interval above 1, and one, `ALTERNATIVE_FRAMING`, has an
 interval that spans 1. The remaining three are `PARTICIPIAL_TAIL` and the two
-vocabulary rows, for which steering and domain terms account for the
-disagreement. Two patterns rose by a factor of approximately five: the negated
+vocabulary rows, for which the disagreement is consistent with the writing
+rules of the LLM corpus (Section 3.3) and with domain terms (Section 7.1). Two patterns rose by a factor of approximately five: the negated
 apposition (5.01) and `rather than` (5.22). In NLP papers, Zamaraeva et al.
 [34] found a sevenfold rise of `rather than` between 2019 and 2026, and a
 fourfold rise of the postposed `X, not Y`, which includes the negated
@@ -1112,18 +1113,17 @@ Starred rows have a body ratio outside the abstract interval. For both, the
 body ratio is above the abstract ratio.
 
 Figure 4 compares the two measures. Each row of Table 9 is placed by its change
-in published papers (horizontal) and its LR in the specifications (vertical).
-The two measures agree on direction. Ten of the 13 rows rose in published
-papers, and the other three did not change measurably. Six of the ten that
-rose are also overused in the LLM corpus. The two measures do not agree on size.
+in published papers (horizontal) and its LR (vertical).
+The two measures agree on direction. The three rows that did not rise did not
+change measurably. The two measures do not agree on size.
 The largest rise, `rather than` (5.22), has a modest LR (2.26), and the rank
 correlation between the two measures across the 13 rows is weak. The negated
 apposition is the one row high on both axes.
 
 ![](images/paper/F4.png)
 
-**Figure 4.** Each row of Table 9 placed by its arXiv change (x) and its LR in
-the specifications (y), both on log scales. Bars show 95% intervals, and a longer bar is a less precise estimate (Section 4.2). Filled circles
+**Figure 4.** Each row of Table 9 placed by its arXiv change (x) and its LR
+(y), both on log scales. Bars show 95% intervals, and a longer bar is a less precise estimate (Section 4.2). Filled circles
 are constructions and open circles are patterns, labeled with their
 construction. A row is assigned to a quadrant only when both of its intervals
 exclude 1. Rows in the upper right rose in published papers and are overused in
@@ -1134,46 +1134,45 @@ rules of the LLM corpus. `ABSTRACT_ADVERB` and `LLM_DICTION` measure vocabulary
 `BORROWED_RIGOUR`, `ALTERNATIVE_FRAMING` and `EMPHATIC_REFLEXIVE` each have an
 interval that includes 1, so they are not assigned to a quadrant.
 
-The arXiv changes measure a rise over time. They do not show that LLMs caused
-the rise. The later arXiv papers, dated 2025 to 2026, also differ in topic from
-the earlier ones, with new work on accelerators for LLMs and on LLMs for chip
-design, and part of each change can come from that difference in topic
-(Section 8.1).
-
 ### 7.3 The object relative
 
-The measurements in this section agree with Clark, Martin and Mahowald [10],
-who report that frontier models overuse object relatives without a
-relativizer, and underuse those with one, in conversation. In specifications,
-the LLM corpus uses the zero form at 14.3 times the human rate and almost never
-uses the "that" form. The arXiv papers show the same shift after LLMs became
-available. Clauses with a heavier load have too few pool findings to test.
+Clark, Martin and Mahowald [10] report that frontier models overuse object
+relatives without a relativizer, in a study based on round-trip paraphrased
+conversations between models. [10] also tested object relatives with a
+relativizer. These were found to be underused in the same comparison.
 
-`OBJECT_RELATIVE` was written to test the claim in specifications. The zero form matches a relative clause with an object gap and
-no relativizer. The "that" form matches the same clause introduced by "that".
-A third pattern, `aux_object_relative`, matches the clause when the verb
-follows an auxiliary, in either form. It has 10 LLM and 19 pool findings,
-which complete the totals of 48 and 93 in Table 9.
+The `OBJECT_RELATIVE` construction was written to test for a similar effect
+in the LLM and spec pool corpora as well as the arXiv papers.
 
-The LLM corpus contains 37 zero findings and 1 "that" finding. The pool
-contains 32 and 42 respectively: human writers of specifications use the two
-forms approximately equally, with a zero-to-"that" ratio of 1.03 (0.56 to
-1.77), with the five sources weighted equally. The LLM corpus has too few
-"that" findings for a ratio to be computed, but the imbalance is evident: the
-LLM corpus almost always omits the relativizer.
+The zero form matches an object relative clause with an object gap and without
+a relativizer. The "that" form matches the object relative clause with a
+relativizer.
 
-The arXiv papers show the same shift in human-authored text. Before LLMs
-became available, the zero form occurred at 0.37 (0.25 to 0.50) times the
-rate of the "that" form. Afterwards, it occurred at 1.36 (0.89 to 1.95) times
-that rate, an increase by a factor of 3.73 (2.19 to 6.16). The zero form rose
-2.52 times, while the "that" form fell to 0.68 (0.47 to 0.94) of its earlier
-rate.
+A third pattern was added, `aux_object_relative`, which covers clauses whose
+verb follows an auxiliary, in either form. The `aux_object_relative` findings,
+10 in the LLM corpus and 19 in the pool, complete the totals in Table 9.
 
-The zero form's findings are scored by load (Section 3.1). Findings with a
-load of 0 or 1 yield an LR of 16.55 (8.67 to 34.59). Those with a load of 2 or
-more are too few in the pool for an LR to be computed. The overuse is thus
-measurable in the short clauses, while the heavier clauses, which carry the
-processing cost described in Section 2.2, remain an open question.
+Table 11 shows examples.
+
+**Table 11.** Examples of the three `OBJECT_RELATIVE` patterns.
+
+| Pattern | Example |
+|---|---|
+| `zero_object_relative` | Check every register the decode stage writes. |
+| `that_object_relative` | Check every register that the decode stage writes. |
+| `aux_object_relative` | Check every register (that) the decode stage does not write. |
+
+For the human pool there is no significant difference between the rates of
+`zero_object_relative` and `that_object_relative`, with 32 and 42 findings
+respectively and a zero-to-"that" ratio of 1.03 (0.56 to 1.77) when the five
+sources are weighted equally. In contrast, the LLM corpus has 37
+`zero_object_relative` findings and 1 `that_object_relative` finding.
+
+For the arXiv papers there is a significant shift toward the zero form, with a
+zero-to-"that" ratio of 0.37 (0.25 to 0.50) before LLMs became available and
+1.36 (0.89 to 1.95) afterwards, an increase by a factor of 3.73 (2.19 to 6.16).
+The zero form rose 2.52 times, while the "that" form fell to 0.68 (0.47 to
+0.94) of its earlier rate.
 
 ### 7.4 Density on the blog drafts
 
@@ -1187,9 +1186,9 @@ corrective contrast follows at 0.02 and 0.46 percent.
 
 The blog labels of Section 4.4 test whether density predicts an editor's
 decisions. Each blog post was analyzed as first committed, and each label was
-assigned to its paragraph in the draft (Table 11).
+assigned to its paragraph in the draft (Table 12).
 
-**Table 11.** Blog labels by paragraph density.
+**Table 12.** Blog labels by paragraph density.
 
 | Paragraphs | Rewritten / deleted / accepted | prec* |
 |---|---|---|
@@ -1197,7 +1196,7 @@ assigned to its paragraph in the draft (Table 11).
 | not dense | 39 / 261 / 25 | 0.61 |
 
 One deleted finding is left out, of `TRAILING_LIGHT_VERB`, which has no pool
-rate, so Table 11 holds 299 of the 300 deleted findings.
+rate, so Table 12 holds 299 of the 300 deleted findings.
 
 The difference is 0.39 (0.25 to 0.53), and the editor retained none of the
 findings in dense paragraphs. Over the same edits, the proportion of
@@ -1239,17 +1238,17 @@ The likelihood ratios in this paper describe one register and one LLM corpus.
 The register is that of specifications, and the human side is a pool of five
 public sources dated 2018 to 2021. The LLM side consists of the specifications
 of a single project, drafted with an LLM under that project's rules, which
-prohibit em dashes and decorative phrasing. These rules account for the
+prohibit em dashes and decorative phrasing. These rules are consistent with the
 constructions that occur at low rates or are absent from the corpus
-(Section 7.1). They do not mention the negated apposition, the zero object
+(Sections 3.3 and 7.1). They do not mention the negated apposition, the zero object
 relative or the semicolon clause join, which have the largest ratios. The
 editor labels derive from a single editor and seven blog posts.
 
 The arXiv comparison extends the result beyond a single project. The two
 windows share a subfield and an archive, and the later papers come from many
 authors using unknown tools. The comparison is correlational: it shows that
-the constructions increased, and changes in topic and other developments in
-the field may account for part of that increase.
+the constructions increased, and other developments in the field may account
+for part of that increase.
 
 Each measurement is also bounded by the parser, spaCy's `en_core_web_md` model
 (Section 3). Section 5 shows how parse errors in human text can inflate a human
