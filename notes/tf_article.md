@@ -97,78 +97,151 @@ models and writers is planned.
 
 
 
+
 ## 1. Introduction
 
+PPP
 Large language models (LLMs) generate code and prose with equal speed.
 Generated code can be verified deterministically: it either compiles or it
 does not, and it either passes its tests or it does not.
 
+PPP
 Consider an analogy: Syntax is to generated code what
 grammar is to generated prose, and testing is to generated code what
 comprehension is to generated prose. LLM prose reliably passes a grammar check,
 just as generated code reliably compiles. Whereas the outcome of testing is
 direct and immediate, comprehension is subjective.
 
+x PPP
+x Between grammar and comprehension lies a problem of lesser consequence in code.
+x Unreadable code impairs maintenance, but code that passes its tests remains, at
+x some level, functional. Unreadable or incomprehensible prose, by contrast, is
+x not useful: in terms of the analogy, it is not functional. Comprehension of
+x prose is commonly analyzed in terms of cognitive load, the mental effort a
+x reader expends to process a text [1].
+
+PPP-f
 Between grammar and comprehension lies a problem of lesser consequence in code.
-Unreadable code impairs maintenance, but code that passes its tests remains, at
-some level, functional. Unreadable or incomprehensible prose, by contrast, is
-not useful: in terms of the analogy, it is not functional. Comprehension of
-prose is commonly analyzed in terms of cognitive load, the mental effort a
-reader expends to process a text [1].
+Code that is hard to read but passes its test set has a measured level of
+functionality and serves a purpose.  Unreadable or incomprehensible prose, by
+contrast, is not useful: in terms of the analogy, it is not functional.
+Comprehension of prose is commonly analyzed in terms of cognitive load, the
+mental effort a reader expends to process a text [1].
 
-This paper examines characteristics that recur in LLM-generated prose and that,
-we argue, increase cognitive load and impede comprehension. For one of them,
-the object relative clause, the processing cost is well established [2]. We
-describe methods for detecting these artifacts and for measuring their
-frequency in LLM prose relative to human writing in the same register. These
-methods provide generated prose with a measurable check between grammatical
-correctness and comprehension. The detectors are implemented in a reference
-tool, ticfinder, which supports the editing of LLM-generated prose by detecting
-and characterizing these artifacts automatically.
+x PPP
+x This paper examines characteristics that recur in LLM-generated prose and that,
+x we argue, increase cognitive load and impede comprehension. For one of them,
+x the object relative clause, the processing cost is well established [2]. We
+x describe methods for detecting these artifacts and for measuring their
+x frequency in LLM prose relative to human writing in the same register. These
+x methods provide generated prose with a measurable check between grammatical
+x correctness and comprehension. The detectors are implemented in a reference
+x tool, ticfinder, which supports the editing of LLM-generated prose by detecting
+x and characterizing these artifacts automatically.
 
-An editor revising an LLM draft requires three pieces of information: which
-sentences carry these constructions, which construction each sentence carries,
-and whether the draft uses that construction more often than a human writer
-would. Existing tools address different questions. Detectors of
-machine-generated text estimate the probability that a document, or an
-individual sentence, was produced by a model. A high score indicates where the
-editor should look. It neither names the construction nor indicates how often
-human writers in the same register use it. Prose linters that target LLM habits
-do name their findings, but they match fixed strings and word lists, which
-cannot express a missing "that" or a correction placed in apposition.
+In this work we examine constructions that recur in LLM-generated prose.  A
+number of these constructions are associated in the literature with increased
+processing cost.  The object relative clause is more difficult to process than
+the subject relative clause. Gibson [2] attributes the difficulty to the effort
+required to integrate distant syntactic dependents.
 
-ticfinder parses each sentence with a dependency parser and matches named
-constructions against the resulting parse. ticfinder's 24 constructions generalize over
-surface wording: 28 syntactic patterns and 161 lexical patterns map the many
-realizations of each construction onto a single name. Code, tables and markup
-are masked before parsing, so that only prose is counted. Each construction is
-measured against 602 human-written specifications from 2018 to 2021, a period
-before LLM drafting became common, and the result is checked against arXiv
-computer architecture papers published before and after LLMs became publicly
-available. Discriminative subtree mining over the dependency parses identifies
-further candidate constructions from the data alone, and detectors for three
-groups of them were then written by hand. Each hypothesis was fixed
-before its test.
+We describe methods to detect constructions in text and compare their
+occurrence rates in LLM-generated and human-written text in the same register. 
+The comparison provides a metric per construction.
 
-This paper makes the following contributions:
+Detection is implemented in a tool called ticfinder. ticfinder supports
+editing LLM-generated prose through automated detection and characterization
+of these constructions.
 
-1. **A design for detecting constructions in prose.** Named constructions
-   generalize over wording, each defined by one or more patterns. Masking
-   preserves character offsets, and waivers keyed to a content hash retain an
-   editor's decisions across subsequent edits (Section 3).
-2. **A method for measuring overuse.** Rates are compared with a human baseline
-   in the same register, and the change observed in published papers after
-   LLMs became available provides a separate check (Section 4).
-3. **Evidence of substantial overuse.** In the LLM-drafted specifications
-   measured, the negated apposition occurs 19.6 times as often as in the human
-   specifications (95% interval 14.7 to 26.2), and the zero object relative
-   14.3 times as often (7.4 to 27.9) (Section 7).
-4. **A method for discovering new constructions from the data.**
-   Discriminative subtree mining identified candidate constructions from the
-   data alone, and detectors for three groups of them were then written by hand. On held-out
-   documents, six of the resulting patterns occur 6.4 to 11.3 times as often in
-   LLM text as in human text, and the frequency of all six increased by factors
-   of 1.31 to 3.05 in arXiv papers after LLMs became available (Section 6).
+x PPP
+x An editor revising an LLM draft requires three pieces of information: which
+x sentences carry these constructions, which construction each sentence carries,
+x and whether the draft uses that construction more often than a human writer
+x would. Existing tools address different questions. Detectors of
+x machine-generated text estimate the probability that a document, or an
+x individual sentence, was produced by a model. A high score indicates where the
+x editor should look. It neither names the construction nor indicates how often
+x human writers in the same register use it. Prose linters that target LLM habits
+x do name their findings, but they match fixed strings and word lists, which
+x cannot express a missing "that" or a correction placed in apposition.
+
+Detectors of machine-generated text estimate the degree of human or AI
+authorship, but they do not report individual constructions.  Prose linters name
+their findings by matching surface strings and word lists.  Linters can not
+detect variations defined by structure, such as a missing 'that' in object
+relative clauses, or a correction placed in apposition.  Distinguishing common
+use from overuse requires baseline rates from human writing in the same
+register, which existing tools do not provide.  When revising drafts it is
+useful to know the names of constructions, their locations, and their expected
+frequency relative to human-written text.
+
+ticfinder uses dependency parsing to extract the structure of sentences, then
+matches these structures or word lists to known constructions.  There are 24
+constructions in ticfinder which generalize over surface wording. In all, 28
+syntactic patterns and 161 lexical patterns map multiple realizations of a
+construction onto a single name. 
+
+The human baseline is 602 specifications from 5 public projects, written
+between 2018 and 2021. A second comparison uses arXiv computer architecture
+papers from 2018 to 2021 and 2025 to 2026, before and after LLM text generation
+became common.
+
+Subtree mining of the dependency parses produces a ranked list of shapes that
+are more common in LLM text than human. The ranked list is blind tested on
+held-out documents. Detectors for three groups of these shapes were then
+written by hand.
+
+
+PPP
+x This paper makes the following contributions:
+x 
+x 1. **A design for detecting constructions in prose.** Named constructions
+x    generalize over wording, each defined by one or more patterns. Masking
+x    preserves character offsets, and waivers keyed to a content hash retain an
+x    editor's decisions across subsequent edits (Section 3).
+x 2. **A method for measuring overuse.** Rates are compared with a human baseline
+x    in the same register, and the change observed in published papers after
+x    LLMs became available provides a separate check (Section 4).
+x 3. **Evidence of substantial overuse.** In the LLM-drafted specifications
+x    measured, the negated apposition occurs 19.6 times as often as in the human
+x    specifications (95% interval 14.7 to 26.2), and the zero object relative
+x    14.3 times as often (7.4 to 27.9) (Section 7).
+x 4. **A method for discovering new constructions from the data.**
+x    Discriminative subtree mining identified candidate constructions from the
+x    data alone, and detectors for three groups of them were then written by hand. On held-out
+x    documents, six of the resulting patterns occur 6.4 to 11.3 times as often in
+x    LLM text as in human text, and the frequency of all six increased by factors
+x    of 1.31 to 3.05 in arXiv papers after LLMs became available (Section 6).
+
+Contributions of this work:
+
+We disclose a detection method using named text constructions formed from sets
+of underlying text patterns. One purpose of the tool is to assist prose
+editing to improve comprehension therefore we implement a practical method that
+masks code, table data, equations, markdown etc but yet retains the original
+character positions for reporting to the human editor. In conjunction we
+implement a waiver system that is robust in the face of edits to the
+surrounding text. This is reported in Section 3.
+
+We show a method for measuring overuse of phrasing structures using a human
+baseline, with before and after comparison to an arXiv corpus. This is
+discussed in Section 4.
+
+With this baseline out evidence shows substantial overuse in LLM-drafted
+technical specifications. Our measurements show the negated apposition
+occurring 19.6 times as often when compared against human written
+specifications (14.7 to 26.2 95% interval). Our results also show the zero
+object relative occurred 14.3 times as often ((7.4 to 27.9 95% interval). This
+is discussed in Section 7.
+
+Finally we investigate a method to automate construction discovery using
+discriminative subtree mining over the input corpora. A ranked list is returned
+from the mining process. From this list we wrote detectors for three groups of
+the mined shapes test these detectors on held-out documents.  We observed that
+six patterns from these detectors occur 6.4 to 11.3 times as often in
+LLM-drafted specifications as in human specifications. Also all six rose in
+occurrence by factors of 1.31 to 3.05 in arXiv papers selected from a range
+after LLMs became publicly available. This is discussed in Section 6.
 
 The remainder of the paper is organized as follows. Section 2 presents
 background and theory. Sections 3 and 4 describe the design and the
@@ -177,29 +250,35 @@ Section 6 describes two extensions beyond single findings: density and subtree
 mining. Section 7 reports the results and Section 8 discusses them. Section 9
 describes future work, and Section 10 concludes.
 
+==========================
+
 ## 2. Background and theory
 
 ### 2.1 An example
 
-Many of the constructions examined in this paper are grammatical: they
-concern how a sentence is structured. The following sentence, taken from a
-specification drafted with an LLM for the `pacino` processor [3], contains
-two target constructions:
+PPP 
+x Many of the constructions examined in this paper are grammatical: they concern
+x how a sentence is structured. The following sentence, taken from a
+x specification drafted with an LLM for the `pacino` processor [3], contains two
+x target constructions:
+x 
+x > When p3 writes the slots of the entry the fetch port reads in the
+x > same cycle, the fetch port returns the slots being written, not the
+x > stored ones.
+x 
+x The first, "the entry the fetch port reads", is an object relative clause from
+x which the relativizer "that" has been omitted. We call this construction a zero
+x object relative. The second, "not the stored ones", is a negated noun phrase in
+x apposition, which we call a negated apposition. It corrects the preceding noun
+x phrase and is one of four corrective forms of what we call the corrective
+x contrast (Section 3). Both constructions are grammatical English, and both
+x occur in human writing. Relative to human specifications of the same register,
+x the LLM-drafted specifications in our corpus use the negated apposition 19.6
+x times as often per word, and the zero object relative 14.3 times as often
+x (Section 7).
 
-> When p3 writes the slots of the entry the fetch port reads in the
-> same cycle, the fetch port returns the slots being written, not the
-> stored ones.
 
-The first, "the entry the fetch port reads", is an object relative clause from
-which the relativizer "that" has been omitted. We call this construction a
-zero object relative. The second, "not the stored ones", is a negated noun
-phrase in apposition, which we call a negated apposition. It corrects the
-preceding noun phrase and is one of four corrective forms of what we call the
-corrective contrast (Section 3). Both constructions are grammatical English, and both
-occur in human writing. Relative to human specifications of the same register,
-the LLM-drafted specifications in our corpus use the negated apposition 19.6
-times as often per word, and the zero object relative 14.3 times as often
-(Section 7).
+==========================
 
 ### 2.2 Constructions and processing cost
 

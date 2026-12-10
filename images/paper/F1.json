@@ -312,7 +312,7 @@
   "groups": [],
   "rows": [
    {
-    "text": "cc_negated_apposition\nin CORRECTIVE_CONTRAST",
+    "text": "cc_negated_apposition",
     "family": "DejaVu Sans Mono",
     "fills": [
      "open"
@@ -322,7 +322,7 @@
     ]
    },
    {
-    "text": "zero_object_relative\nin OBJECT_RELATIVE",
+    "text": "zero_object_relative",
     "family": "DejaVu Sans Mono",
     "fills": [
      "open"
@@ -332,7 +332,7 @@
     ]
    },
    {
-    "text": "cc_parallel_sibling\nin CORRECTIVE_CONTRAST",
+    "text": "cc_parallel_sibling",
     "family": "DejaVu Sans Mono",
     "fills": [
      "open"
@@ -372,7 +372,7 @@
     ]
    },
    {
-    "text": "af_rather_than\nin ALTERNATIVE_FRAMING",
+    "text": "af_rather_than",
     "family": "DejaVu Sans Mono",
     "fills": [
      "open"

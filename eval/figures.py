@@ -714,8 +714,8 @@ def mixed(items):
 def row_label(it, parent=True):
     """A row's label: the id or pattern name, and for a pattern a second
     line naming its parent construction."""
-    if parent and kind(it) == "pattern":
-        return f"{it['label']}\n{PARENT}{it['key'].split('|')[0]}"
+#    if parent and kind(it) == "pattern":
+#        return f"{it['label']}\n{PARENT}{it['key'].split('|')[0]}"
     return it["label"]
 
 
